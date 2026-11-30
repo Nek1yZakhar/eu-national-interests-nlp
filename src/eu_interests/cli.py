@@ -13,7 +13,7 @@ from eu_interests.ingestion.plenary_ep import fetch_plenary_speeches
 from eu_interests.ingestion.worldbank import fetch_worldbank_indicators
 from eu_interests.nlp.classifier import run_llm_classification
 from eu_interests.nlp.embedder import run_embedding_pipeline
-from eu_interests.viz.plots import render_all_figures
+from eu_interests.viz.plots import build_perplexity_brief, render_all_figures
 
 app = typer.Typer(
     name="eu-interests",
@@ -24,30 +24,48 @@ console = Console()
 
 
 @app.command("fetch-macro")
-def fetch_macro() -> None:
+def fetch_macro(
+    force: bool = typer.Option(
+        False,
+        "--force",
+        help="Re-download macro datasets even when cached files exist.",
+    ),
+) -> None:
     """Fetch Eurostat (9 datasets), World Bank (5 indicators), and EC Budget (2000-2025)."""
     settings = get_settings()
     console.print("[bold cyan]Stage:[/bold cyan] fetch-macro (TICKET-02)")
-    console.print(f"  -> {fetch_eurostat_datasets(settings)}")
-    console.print(f"  -> {fetch_worldbank_indicators(settings)}")
-    console.print(f"  -> {fetch_ec_budget(settings)}")
+    console.print(f"  -> {fetch_eurostat_datasets(settings, force=force)}")
+    console.print(f"  -> {fetch_worldbank_indicators(settings, force=force)}")
+    console.print(f"  -> {fetch_ec_budget(settings, force=force)}")
 
 
 @app.command("fetch-votes")
-def fetch_votes() -> None:
+def fetch_votes(
+    force: bool = typer.Option(
+        False,
+        "--force",
+        help="Re-download Council and EP10 voting datasets even when cached.",
+    ),
+) -> None:
     """Fetch EuropeScope Council alliances/votes, EP10 CSVs, and compute QMV weights."""
     settings = get_settings()
     console.print("[bold cyan]Stage:[/bold cyan] fetch-votes (TICKET-03)")
-    console.print(f"  -> {fetch_votes_and_coalitions(settings)}")
+    console.print(f"  -> {fetch_votes_and_coalitions(settings, force=force)}")
 
 
 @app.command("fetch-corpus")
-def fetch_corpus() -> None:
+def fetch_corpus(
+    force: bool = typer.Option(
+        False,
+        "--force",
+        help="Re-download PlenaryEP and CELLAR corpora even when cached.",
+    ),
+) -> None:
     """Stream PlenaryEP speeches and extract EUR-Lex CELLAR legislative acts."""
     settings = get_settings()
     console.print("[bold cyan]Stage:[/bold cyan] fetch-corpus (TICKET-04)")
-    console.print(f"  -> {fetch_plenary_speeches(settings)}")
-    console.print(f"  -> {fetch_cellar_acts(settings)}")
+    console.print(f"  -> {fetch_plenary_speeches(settings, force=force)}")
+    console.print(f"  -> {fetch_cellar_acts(settings, force=force)}")
 
 
 @app.command("embed")
@@ -60,7 +78,7 @@ def embed() -> None:
 
 @app.command("classify")
 def classify() -> None:
-    """Run resumable local Ollama structured JSON classification."""
+    """Run resumable structured JSON classification via OpenRouter (or local Ollama fallback)."""
     settings = get_settings()
     console.print("[bold cyan]Stage:[/bold cyan] classify (TICKET-05)")
     console.print(f"  -> {run_llm_classification(settings)}")
@@ -76,18 +94,25 @@ def analyze() -> None:
 
 @app.command("plot")
 def plot() -> None:
-    """Render publication-grade figures (01..06) in 300 DPI PNG and SVG."""
+    """Render publication-grade figures (01..06) in 300 DPI PNG/SVG and Perplexity brief."""
     settings = get_settings()
     console.print("[bold cyan]Stage:[/bold cyan] plot (TICKET-06)")
     console.print(f"  -> {render_all_figures(settings)}")
+    console.print(f"  -> {build_perplexity_brief(settings)}")
 
 
 @app.command("all")
-def run_all() -> None:
+def run_all(
+    force: bool = typer.Option(
+        False,
+        "--force",
+        help="Force re-download of cached ingestion datasets.",
+    ),
+) -> None:
     """Execute the full end-to-end research pipeline."""
-    fetch_macro()
-    fetch_votes()
-    fetch_corpus()
+    fetch_macro(force=force)
+    fetch_votes(force=force)
+    fetch_corpus(force=force)
     embed()
     classify()
     analyze()

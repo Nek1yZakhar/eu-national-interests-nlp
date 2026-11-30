@@ -34,8 +34,14 @@
 5. `05_demography_migration_replacement.{png,svg}` — СКР (`demo_find`) vs. доля рождённых за рубежом (`migr_pop3ctb`) и прошения об убежище (`migr_asyappctza`) из `eurostat_macro.csv`.
 6. `06_tech_tax_paradox.{png,svg}` — НИОКР (% ВВП) и искажение ВВП/ВНД (`B1GQ` vs `B5GQ` для `IE`) в сравнении `FR/IE/BE/AT/EE` с `EU27_2020`, `USA, CHN, RUS` (из `eurostat_macro.csv` и `worldbank_indicators.csv`).
 
+### Дайджест для Perplexity (`outputs/PERPLEXITY_BRIEF.md`)
+- Отдельная функция / шаг после генерации графиков собирает компактный Markdown-брифинг `outputs/PERPLEXITY_BRIEF.md` на русском языке из `outputs/summary_report.json`, `outputs/validation_metrics.json`, ключевых таблиц `outputs/tables/*.csv` и `outputs/tables/evidence_quotes.csv`:
+  - Итоги проверки гипотез **H1** и **H2** (с точными p-value, Спирменом/Пирсоном и 95% бутстрап-ДИ).
+  - Сводка макропоказателей и весов QMV / коалиций Совета ЕС для `FR, IE, BE, AT, EE` и `EU27_2020`, `USA, CHN, RUS`.
+  - 15–20 репрезентативных дословных цитат политиков ЕП и актов CELLAR с `doc_id`, страной, датой и оценками осей.
+
 ### Тесты
-- [`tests/test_plots_smoke.py`](../../tests/test_plots_smoke.py) (NEW): проверка инициализации темы и генерации непустых PNG + SVG (на синтетических минимальных фикстурах только в `tests/`).
+- [`tests/test_plots_smoke.py`](../../tests/test_plots_smoke.py) (NEW): проверка инициализации темы, генерации непустых PNG + SVG и сборки `PERPLEXITY_BRIEF.md` (на синтетических минимальных фикстурах только в `tests/`).
 
 ---
 
@@ -43,5 +49,6 @@
 
 - [ ] `uv run pytest` (включая `tests/test_plots_smoke.py`) проходит 100%.
 - [ ] `uv run python -m eu_interests.cli plot` создаёт все 12 файлов (6 PNG 300 DPI + 6 SVG) в `outputs/figures/` без предупреждений о шрифтах.
+- [ ] Сформирован `outputs/PERPLEXITY_BRIEF.md` с реальными метриками и 15–20 цитатами с `doc_id`.
 - [ ] Таблица эмпирических результатов в `README.md` заполнена точными числами из `outputs/summary_report.json` и `outputs/tables/*.csv`.
 - [ ] `uv run ruff check .` проходит без ошибок.
