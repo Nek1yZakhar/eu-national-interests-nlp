@@ -32,6 +32,7 @@ data/processed/*
 !outputs/figures/*.svg
 !outputs/summary_report.json
 !outputs/validation_metrics.json
+!outputs/PERPLEXITY_BRIEF.md
 
 # OS & Temp
 .DS_Store
