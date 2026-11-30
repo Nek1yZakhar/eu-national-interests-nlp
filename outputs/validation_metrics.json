@@ -1,0 +1,228 @@
+{
+  "n_total_docs": 615,
+  "n_embedded": 615,
+  "n_classified": 612,
+  "n_failed_classification": 3,
+  "embedding_model": "microsoft/harrier-oss-v1-0.6b",
+  "llm_model": "nvidia/nemotron-3.5-super-vl:free",
+  "random_seed": 42,
+  "convergent_validity": {
+    "axis_x_vs_llm_reg": {
+      "spearman_rho": 0.4362370481758504,
+      "spearman_p": 8.03186612854541e-30,
+      "pearson_r": 0.4768199283557346,
+      "pearson_p": 4.590695322922061e-36,
+      "n": 612
+    },
+    "axis_y_vs_llm_fed": {
+      "spearman_rho": 0.4930738281321187,
+      "spearman_p": 8.259091791881869e-39,
+      "pearson_r": 0.4640882276265555,
+      "pearson_p": 5.145352790400465e-34,
+      "n": 612
+    }
+  },
+  "kruskal_wallis": {
+    "axis_x_by_country": {
+      "h_stat": 4.346914491017969,
+      "p_value": 0.3610872579147314
+    },
+    "axis_y_by_country": {
+      "h_stat": 25.75562634730545,
+      "p_value": 0.000035445233063694615
+    }
+  },
+  "pairwise_mann_whitney": [
+    {
+      "axis": "axis_x",
+      "group_a": "FR",
+      "group_b": "IE",
+      "u_stat": 4778.0,
+      "p_raw": 0.5883624055865182,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "FR",
+      "group_b": "BE",
+      "u_stat": 5204.0,
+      "p_raw": 0.6190271230439996,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "FR",
+      "group_b": "AT",
+      "u_stat": 5287.0,
+      "p_raw": 0.48390799726891964,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "FR",
+      "group_b": "EE",
+      "u_stat": 4615.0,
+      "p_raw": 0.3474828025256529,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "IE",
+      "group_b": "BE",
+      "u_stat": 5483.0,
+      "p_raw": 0.23842400457111723,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "IE",
+      "group_b": "AT",
+      "u_stat": 5545.0,
+      "p_raw": 0.1833782001076576,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "IE",
+      "group_b": "EE",
+      "u_stat": 4876.0,
+      "p_raw": 0.7628361481051218,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "BE",
+      "group_b": "AT",
+      "u_stat": 5065.0,
+      "p_raw": 0.8747731200482236,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "BE",
+      "group_b": "EE",
+      "u_stat": 4342.0,
+      "p_raw": 0.10815790547975426,
+      "p_holm": 0.9734211493177883,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_x",
+      "group_a": "AT",
+      "group_b": "EE",
+      "u_stat": 4283.0,
+      "p_raw": 0.07999964386620634,
+      "p_holm": 0.7999964386620634,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "FR",
+      "group_b": "IE",
+      "u_stat": 5887.0,
+      "p_raw": 0.030306277701952856,
+      "p_holm": 0.21214394391367,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "FR",
+      "group_b": "BE",
+      "u_stat": 4958.0,
+      "p_raw": 0.9192324293875613,
+      "p_holm": 1.0,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "FR",
+      "group_b": "AT",
+      "u_stat": 4182.0,
+      "p_raw": 0.045774105179034644,
+      "p_holm": 0.2746446310742079,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "FR",
+      "group_b": "EE",
+      "u_stat": 4189.0,
+      "p_raw": 0.047662339706949115,
+      "p_holm": 0.2746446310742079,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "IE",
+      "group_b": "BE",
+      "u_stat": 4010.0,
+      "p_raw": 0.015617518683048639,
+      "p_holm": 0.12494014946438911,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "IE",
+      "group_b": "AT",
+      "u_stat": 3219.0,
+      "p_raw": 0.000013585600773414184,
+      "p_holm": 0.00012227040696072766,
+      "significant_05": true
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "IE",
+      "group_b": "EE",
+      "u_stat": 3166.0,
+      "p_raw": 7.465929383448583e-6,
+      "p_holm": 0.00007465929383448583,
+      "significant_05": true
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "BE",
+      "group_b": "AT",
+      "u_stat": 4219.0,
+      "p_raw": 0.05651216744453084,
+      "p_holm": 0.2746446310742079,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "BE",
+      "group_b": "EE",
+      "u_stat": 4278.0,
+      "p_raw": 0.0779164997764631,
+      "p_holm": 0.2746446310742079,
+      "significant_05": false
+    },
+    {
+      "axis": "axis_y",
+      "group_a": "AT",
+      "group_b": "EE",
+      "u_stat": 5045.0,
+      "p_raw": 0.9134160074646397,
+      "p_holm": 1.0,
+      "significant_05": false
+    }
+  ],
+  "clustering": {
+    "n_clusters": 4,
+    "n_noise": 15,
+    "noise_pct": 2.44,
+    "cluster_labels": {
+      "0": "european_president_europe",
+      "1": "products_regulation_union",
+      "2": "european_union_council",
+      "3": "european_member_union"
+    }
+  }
+}

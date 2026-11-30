@@ -1,0 +1,339 @@
+{
+  "generated_at_utc": "2026-11-30T15:40:12Z",
+  "corpus_counts": {
+    "total": 615,
+    "by_source": {
+      "cellar_eu_law": 115,
+      "plenary_ep": 500
+    },
+    "by_country": {
+      "AT": 100,
+      "BE": 100,
+      "EE": 100,
+      "EU27_2020": 115,
+      "FR": 100,
+      "IE": 100
+    },
+    "by_domain": {
+      "economy_tax_competitiveness": 265,
+      "migration_demography_identity": 74,
+      "other": 38,
+      "sovereignty_institutions_foreign": 162,
+      "tech_regulation_ai": 73
+    }
+  },
+  "country_profiles": [
+    {
+      "country": "FR",
+      "source": "plenary_ep",
+      "n_docs": 100,
+      "axis_x_mean": -0.11620730978218427,
+      "axis_x_ci_low": -0.32300327915920385,
+      "axis_x_ci_high": 0.08128052906118677,
+      "axis_y_mean": -0.35166430782745395,
+      "axis_y_ci_low": -0.5154545242936088,
+      "axis_y_ci_high": -0.18639226152687433,
+      "llm_reg_mean": 0.102020202020202,
+      "llm_fed_mean": -0.06868686868686869
+    },
+    {
+      "country": "IE",
+      "source": "plenary_ep",
+      "n_docs": 100,
+      "axis_x_mean": -0.11265656444407396,
+      "axis_x_ci_low": -0.321519504659187,
+      "axis_x_ci_high": 0.0845960035524609,
+      "axis_y_mean": -0.6001030415836116,
+      "axis_y_ci_low": -0.7286318090522254,
+      "axis_y_ci_high": -0.46181216579633844,
+      "llm_reg_mean": 0.08700000000000001,
+      "llm_fed_mean": 0.04200000000000001
+    },
+    {
+      "country": "BE",
+      "source": "plenary_ep",
+      "n_docs": 100,
+      "axis_x_mean": -0.19712745875868226,
+      "axis_x_ci_low": -0.38742292059837985,
+      "axis_x_ci_high": -0.0008767380526379697,
+      "axis_y_mean": -0.3767988167731857,
+      "axis_y_ci_low": -0.5421168531438775,
+      "axis_y_ci_high": -0.20076630460268066,
+      "llm_reg_mean": 0.057999999999999996,
+      "llm_fed_mean": 0.10500000000000002
+    },
+    {
+      "country": "AT",
+      "source": "plenary_ep",
+      "n_docs": 100,
+      "axis_x_mean": -0.26150315437249805,
+      "axis_x_ci_low": -0.46621075166788006,
+      "axis_x_ci_high": -0.06268100877654399,
+      "axis_y_mean": -0.13223148660902237,
+      "axis_y_ci_low": -0.2903073281135784,
+      "axis_y_ci_high": 0.018647267677881454,
+      "llm_reg_mean": 0.009999999999999995,
+      "llm_fed_mean": 0.252
+    },
+    {
+      "country": "EE",
+      "source": "plenary_ep",
+      "n_docs": 100,
+      "axis_x_mean": -0.02654497412636413,
+      "axis_x_ci_low": -0.2070914034735685,
+      "axis_x_ci_high": 0.1472405976553464,
+      "axis_y_mean": -0.12124623955587972,
+      "axis_y_ci_low": -0.26978510122683286,
+      "axis_y_ci_high": 0.04351498904386801,
+      "llm_reg_mean": -0.07979797979797978,
+      "llm_fed_mean": 0.17272727272727278
+    },
+    {
+      "country": "EU27_2020",
+      "source": "cellar_eu_law",
+      "n_docs": 115,
+      "axis_x_mean": 0.6209038795511332,
+      "axis_x_ci_low": 0.4773353193665776,
+      "axis_x_ci_high": 0.7690282780802055,
+      "axis_y_mean": 1.3756903411731767,
+      "axis_y_ci_low": 1.3012265793949356,
+      "axis_y_ci_high": 1.45014533742101,
+      "llm_reg_mean": 0.16666666666666666,
+      "llm_fed_mean": 0.5956140350877194
+    }
+  ],
+  "hypotheses": {
+    "H1": {
+      "status": "partially_supported",
+      "summary": "Core/CELLAR Axis X mean=0.127 vs IE/EE mean=-0.070 (CELLAR=0.621, FR+BE=-0.157; KW p=0.3611, MW p=0.06219).",
+      "evidence": {
+        "cellar_axis_x_mean": 0.6209,
+        "fr_be_axis_x_mean": -0.1567,
+        "ie_ee_axis_x_mean": -0.0696,
+        "core_vs_innov_mannwhitney_p": 0.062191,
+        "kruskal_x_h": 4.3469,
+        "kruskal_x_p": 0.361087,
+        "convergent_x_spearman_rho": 0.4362,
+        "convergent_x_spearman_p": 0.0
+      }
+    },
+    "H2": {
+      "status": "supported",
+      "summary": "HDBSCAN found 4 clusters (noise=2.44%); Axis Y Kruskal-Wallis H=25.756, p=3.545e-05; 2 Holm-significant Axis Y country pairs.",
+      "evidence": {
+        "kruskal_y_h": 25.7556,
+        "kruskal_y_p": 0.000035,
+        "n_clusters": 4,
+        "noise_pct": 2.44,
+        "significant_axis_y_pairs": [
+          "IE-AT",
+          "IE-EE"
+        ],
+        "convergent_y_spearman_rho": 0.4931,
+        "convergent_y_spearman_p": 0.0
+      }
+    }
+  },
+  "top_quotes": [
+    {
+      "doc_id": "ep_AT_201007-13-9",
+      "source": "plenary_ep",
+      "country": "AT",
+      "date": "2020-10-07",
+      "primary_domain": "economy_tax_competitiveness",
+      "regulatory_vs_innovation_score": 0.8,
+      "sovereignty_vs_supranational_score": 0.9,
+      "evidence_quote": "Without direct and uniform European supervision, the next accounting scandal won't be long in coming."
+    },
+    {
+      "doc_id": "ep_AT_260121-19-69",
+      "source": "plenary_ep",
+      "country": "AT",
+      "date": "2026-01-21",
+      "primary_domain": "migration_demography_identity",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": -1.0,
+      "evidence_quote": "There is still no talk of effective external border protection, a real turnaround, a fortress Europe, as we demand."
+    },
+    {
+      "doc_id": "ep_AT_260211-22-17",
+      "source": "plenary_ep",
+      "country": "AT",
+      "date": "2026-02-11",
+      "primary_domain": "other",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.2,
+      "evidence_quote": "A European education area must therefore ensure equal access to education and lifelong learning for everyone, regardless of social and economic conditions, place of residence, age or gender."
+    },
+    {
+      "doc_id": "ep_AT_260310-36-54",
+      "source": "plenary_ep",
+      "country": "AT",
+      "date": "2026-03-10",
+      "primary_domain": "sovereignty_institutions_foreign",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": -1.0,
+      "evidence_quote": "Because defense is and remains a core competence of sovereign states."
+    },
+    {
+      "doc_id": "ep_AT_240917-3-41",
+      "source": "plenary_ep",
+      "country": "AT",
+      "date": "2024-09-17",
+      "primary_domain": "tech_regulation_ai",
+      "regulatory_vs_innovation_score": -0.9,
+      "sovereignty_vs_supranational_score": -0.8,
+      "evidence_quote": "This is one of the most anti-freedom and authoritarian laws in the history of the EU"
+    },
+    {
+      "doc_id": "ep_BE_230509-4-43",
+      "source": "plenary_ep",
+      "country": "BE",
+      "date": "2023-05-09",
+      "primary_domain": "economy_tax_competitiveness",
+      "regulatory_vs_innovation_score": 0.7,
+      "sovereignty_vs_supranational_score": -0.8,
+      "evidence_quote": "It’s austerity 2.0, more power for the European Commission, easier sanctions and a permanent bargain between neoliberal reforms and budget cuts."
+    },
+    {
+      "doc_id": "ep_BE_260121-19-31",
+      "source": "plenary_ep",
+      "country": "BE",
+      "date": "2026-01-21",
+      "primary_domain": "migration_demography_identity",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": -1.0,
+      "evidence_quote": "stop immigration and start remigration: that is the heart of the matter here. Europe is in an existential crisis. Our unique civilization is in danger of being wiped out."
+    },
+    {
+      "doc_id": "ep_BE_211005-13-3",
+      "source": "plenary_ep",
+      "country": "BE",
+      "date": "2021-10-05",
+      "primary_domain": "other",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.0,
+      "evidence_quote": "it is important, and you said it, that we call for an immediate ceasefire, that we give humanitarian access to the people who need it most"
+    },
+    {
+      "doc_id": "ep_BE_201123-21-1",
+      "source": "plenary_ep",
+      "country": "BE",
+      "date": "2020-11-23",
+      "primary_domain": "sovereignty_institutions_foreign",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.8,
+      "evidence_quote": "We need to reduce our dependency on third countries in strategic sectors."
+    },
+    {
+      "doc_id": "ep_BE_220119-16-29",
+      "source": "plenary_ep",
+      "country": "BE",
+      "date": "2022-01-19",
+      "primary_domain": "tech_regulation_ai",
+      "regulatory_vs_innovation_score": 0.8,
+      "sovereignty_vs_supranational_score": 0.6,
+      "evidence_quote": "Big tech will no longer be able to operate without rules and without accountability. Safety over economic profit."
+    },
+    {
+      "doc_id": "ep_EE_250709-4-27",
+      "source": "plenary_ep",
+      "country": "EE",
+      "date": "2025-07-09",
+      "primary_domain": "economy_tax_competitiveness",
+      "regulatory_vs_innovation_score": -0.8,
+      "sovereignty_vs_supranational_score": -0.9,
+      "evidence_quote": "own resources means new taxes. So, what very many of you want here is to have new taxes. So, it means to open the Treaties to more federalise the financial policy for the EU to get taxes directly from companies to the EU budget, not to Member States."
+    },
+    {
+      "doc_id": "ep_EE_221123-2-31",
+      "source": "plenary_ep",
+      "country": "EE",
+      "date": "2022-11-23",
+      "primary_domain": "migration_demography_identity",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": -0.8,
+      "evidence_quote": "no, the border is closed. You are not refugees, you’re illegal migrants who are tried to enter the EU and there is no right for that."
+    },
+    {
+      "doc_id": "ep_EE_210915-11-6",
+      "source": "plenary_ep",
+      "country": "EE",
+      "date": "2021-09-15",
+      "primary_domain": "other",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.5,
+      "evidence_quote": "This report asks for the inclusion of gender—based violence in the list of crimes under Article 83(1) TFEU."
+    },
+    {
+      "doc_id": "ep_EE_251216-38-17",
+      "source": "plenary_ep",
+      "country": "EE",
+      "date": "2025-12-16",
+      "primary_domain": "sovereignty_institutions_foreign",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.8,
+      "evidence_quote": "This is a conscious, hostile and cynical hybrid attack on the European Union."
+    },
+    {
+      "doc_id": "ep_EE_260616-2-42",
+      "source": "plenary_ep",
+      "country": "EE",
+      "date": "2026-06-16",
+      "primary_domain": "tech_regulation_ai",
+      "regulatory_vs_innovation_score": 0.2,
+      "sovereignty_vs_supranational_score": 0.8,
+      "evidence_quote": "Recent developments in artificial intelligence, including restrictions on access to the most advanced models, have shown how quickly Europe can become dependent on technology beyond our control."
+    },
+    {
+      "doc_id": "cellar_32022R2554",
+      "source": "cellar_eu_law",
+      "country": "EU27_2020",
+      "date": "2022-12-14",
+      "primary_domain": "economy_tax_competitiveness",
+      "regulatory_vs_innovation_score": 0.6,
+      "sovereignty_vs_supranational_score": 0.8,
+      "evidence_quote": "Having regard to the Treaty on the Functioning of the European Union, and in particular Article 114 thereof"
+    },
+    {
+      "doc_id": "cellar_32024R1356",
+      "source": "cellar_eu_law",
+      "country": "EU27_2020",
+      "date": "2024-05-14",
+      "primary_domain": "migration_demography_identity",
+      "regulatory_vs_innovation_score": 0.6,
+      "sovereignty_vs_supranational_score": 0.4,
+      "evidence_quote": "Border control should help to reduce illegal migration, to combat the smuggling and trafficking of human beings, and to prevent any threat to the Member States’ internal security, public policy, public health and international relations."
+    },
+    {
+      "doc_id": "cellar_32024R1719",
+      "source": "cellar_eu_law",
+      "country": "EU27_2020",
+      "date": "2024-06-20",
+      "primary_domain": "other",
+      "regulatory_vs_innovation_score": 0.0,
+      "sovereignty_vs_supranational_score": 0.0,
+      "evidence_quote": "correcting the Spanish language version of Regulation (EU) No 142/2011"
+    },
+    {
+      "doc_id": "cellar_32023R2844",
+      "source": "cellar_eu_law",
+      "country": "EU27_2020",
+      "date": "2023-12-13",
+      "primary_domain": "sovereignty_institutions_foreign",
+      "regulatory_vs_innovation_score": 0.3,
+      "sovereignty_vs_supranational_score": 0.7,
+      "evidence_quote": "In order to achieve a fully functional area of freedom, security and justice, it is important that all Member States seek to reduce any existing disparities regarding digitalisation of systems."
+    },
+    {
+      "doc_id": "cellar_32022R1925",
+      "source": "cellar_eu_law",
+      "country": "EU27_2020",
+      "date": "2022-09-14",
+      "primary_domain": "tech_regulation_ai",
+      "regulatory_vs_innovation_score": 0.8,
+      "sovereignty_vs_supranational_score": 0.9,
+      "evidence_quote": "A small number of large undertakings providing core platform services have emerged with considerable economic power that could qualify them to be designated as gatekeepers pursuant to this Regulation."
+    }
+  ]
+}
