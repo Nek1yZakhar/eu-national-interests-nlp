@@ -3,6 +3,6 @@
 from eu_interests.config import AppSettings
 
 
-def fetch_worldbank_indicators(settings: AppSettings) -> str:
+def fetch_worldbank_indicators(settings: AppSettings, force: bool = False) -> str:
     """Stub for World Bank ingestion (implemented in TICKET-02)."""
-    return f"Stub ready (target dir: {settings.data_raw_dir})"
+    return f"Stub ready (target dir: {settings.data_raw_dir}, force={force})"
