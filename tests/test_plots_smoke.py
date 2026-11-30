@@ -36,6 +36,9 @@ EXPECTED_FIGURE_STEMS: tuple[str, ...] = (
     "04_eu_budget_net_balances",
     "05_demography_migration_replacement",
     "06_tech_tax_paradox",
+    "07_nlp_validation",
+    "08_council_clustermap",
+    "09_country_parallel_profile",
 )
 
 
@@ -552,21 +555,21 @@ def test_theme_initialization_and_footer() -> None:
     apply_academic_theme()
     assert plt.rcParams["figure.facecolor"] == "#FFFFFF"
     assert plt.rcParams["axes.facecolor"] == "#FFFFFF"
-    assert plt.rcParams["grid.color"] == "#E5E7EB"
-    assert plt.rcParams["axes.unicode_minus"] is False
-    assert "DejaVu Sans" in plt.rcParams["font.family"]
+    assert plt.rcParams["grid.color"] == "#DDDDDD"
+    assert plt.rcParams["axes.unicode_minus"] is True
+    assert "DejaVu Sans" in plt.rcParams["font.sans-serif"]
     assert "DejaVu Sans" in plt.rcParams["font.sans-serif"]
 
     expected_palette = {
-        "FR": "#2563EB",
-        "BE": "#7C3AED",
-        "IE": "#059669",
-        "EE": "#0891B2",
-        "AT": "#DC2626",
-        "EU27_2020": "#4B5563",
-        "USA": "#1D4ED8",
-        "CHN": "#B91C1C",
-        "RUS": "#92400E",
+        "FR": "#0072B2",
+        "IE": "#009E73",
+        "BE": "#E69F00",
+        "AT": "#D55E00",
+        "EE": "#CC79A7",
+        "EU27_2020": "#000000",
+        "USA": "#56B4E9",
+        "CHN": "#B45309",
+        "RUS": "#6B7280",
     }
     assert expected_palette == COUNTRY_PALETTE
 
@@ -594,7 +597,7 @@ def test_render_all_figures_and_perplexity_brief_offline(tmp_path: Path) -> None
         if any(tok in str(w.message) for tok in ("findfont", "missing from font", "Glyph"))
     ]
     assert not font_warnings, f"Unexpected Matplotlib font warnings: {font_warnings}"
-    assert "6/6" in render_msg
+    assert "9/9" in render_msg
     assert "PERPLEXITY_BRIEF.md" in brief_msg
 
     for stem in EXPECTED_FIGURE_STEMS:
@@ -640,7 +643,7 @@ def test_render_and_brief_skip_gracefully_when_inputs_missing(tmp_path: Path) ->
     render_msg = render_all_figures(settings)
     brief_msg = build_perplexity_brief(settings)
 
-    assert "0/6" in render_msg
+    assert "0/9" in render_msg
     assert "PERPLEXITY_BRIEF.md" in brief_msg
     assert not (settings.outputs_dir / "PERPLEXITY_BRIEF.md").exists()
     assert not settings.figures_dir.exists()

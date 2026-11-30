@@ -1,4 +1,11 @@
-"""Academic light theme and Russian typography helpers for Matplotlib/Seaborn (TICKET-06)."""
+"""Academic light theme and Russian typography helpers for Matplotlib/Seaborn (TICKET-06).
+
+Implements Political Analysis / Nature Research Figure Guide invariants:
+- Okabe-Ito colorblind-safe palette (deuteranopia & protanopia safe)
+- Double encoding (color + linestyle + marker) for B&W print legibility
+- Editable vector text in SVG (svg.fonttype = 'none') and TrueType in PDF (42)
+- DejaVu Sans Cyrillic support with proper typographic minus (axes.unicode_minus = True)
+"""
 
 from __future__ import annotations
 
@@ -6,18 +13,20 @@ import textwrap
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from cycler import cycler
 from matplotlib.figure import Figure
 
+# Okabe-Ito colorblind-safe palette (deuteranopia + protanopia safe)
 COUNTRY_PALETTE: dict[str, str] = {
-    "FR": "#2563EB",
-    "BE": "#7C3AED",
-    "IE": "#059669",
-    "EE": "#0891B2",
-    "AT": "#DC2626",
-    "EU27_2020": "#4B5563",
-    "USA": "#1D4ED8",
-    "CHN": "#B91C1C",
-    "RUS": "#92400E",
+    "FR": "#0072B2",       # Blue
+    "IE": "#009E73",       # Bluish green
+    "BE": "#E69F00",       # Orange
+    "AT": "#D55E00",       # Vermilion
+    "EE": "#CC79A7",       # Reddish purple
+    "EU27_2020": "#000000",  # Black legislative benchmark
+    "USA": "#56B4E9",      # Sky blue
+    "CHN": "#B45309",      # Dark amber (high contrast on white)
+    "RUS": "#6B7280",      # Neutral slate
 }
 
 COUNTRY_LABELS_RU: dict[str, str] = {
@@ -26,7 +35,7 @@ COUNTRY_LABELS_RU: dict[str, str] = {
     "IE": "Ирландия (IE)",
     "EE": "Эстония (EE)",
     "AT": "Австрия (AT)",
-    "EU27_2020": "ЕС-27 (EU27_2020)",
+    "EU27_2020": "ЕС-27 (ориентир)",
     "USA": "США (USA)",
     "CHN": "Китай (CHN)",
     "RUS": "Россия (RUS)",
@@ -34,32 +43,44 @@ COUNTRY_LABELS_RU: dict[str, str] = {
 
 COUNTRY_MARKERS: dict[str, str] = {
     "FR": "o",
-    "BE": "s",
-    "IE": "^",
-    "EE": "D",
+    "IE": "s",
+    "BE": "^",
     "AT": "v",
-    "EU27_2020": "P",
+    "EE": "P",
+    "EU27_2020": "D",
     "USA": "X",
     "CHN": "*",
     "RUS": "h",
 }
 
+# Double encoding linestyles for B&W print legibility (Nature / Political Analysis)
+COUNTRY_LINESTYLES: dict[str, str | tuple[int, tuple[int, ...]]] = {
+    "FR": "-",
+    "IE": "--",
+    "BE": "-.",
+    "AT": ":",
+    "EE": (0, (3, 1, 1, 1)),
+    "EU27_2020": "-",
+    "USA": "--",
+    "CHN": "-.",
+    "RUS": ":",
+}
+
+# Okabe-Ito cluster palette (noise -1 uses #A6A6A6 separately)
 CLUSTER_PALETTE: tuple[str, ...] = (
-    "#2563EB",
-    "#059669",
-    "#7C3AED",
-    "#D97706",
-    "#DC2626",
-    "#0891B2",
-    "#DB2777",
-    "#4F46E5",
-    "#65A30D",
-    "#EA580C",
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#CC79A7",
+    "#56B4E9",
+    "#D55E00",
+    "#000000",
+    "#B45309",
 )
 
 
 def apply_academic_theme() -> None:
-    """Configure a clean academic light Matplotlib theme with DejaVu Sans Cyrillic support."""
+    """Configure an academic light Matplotlib theme with DejaVu Sans & editable SVG text."""
     mpl.use("Agg", force=False)
     plt.rcParams.update(
         {
@@ -68,34 +89,47 @@ def apply_academic_theme() -> None:
             "savefig.facecolor": "#FFFFFF",
             "savefig.edgecolor": "#FFFFFF",
             "savefig.dpi": 300,
-            "axes.edgecolor": "#D1D5DB",
-            "axes.linewidth": 0.8,
+            "savefig.bbox": "tight",
+            "axes.edgecolor": "#333333",
+            "axes.linewidth": 0.9,
             "axes.grid": True,
             "axes.axisbelow": True,
-            "grid.color": "#E5E7EB",
-            "grid.linestyle": "-",
+            "grid.color": "#DDDDDD",
+            "grid.linestyle": ":",
             "grid.linewidth": 0.7,
             "axes.spines.top": False,
             "axes.spines.right": False,
-            "font.family": "DejaVu Sans",
+            "font.family": "sans-serif",
             "font.sans-serif": ["DejaVu Sans"],
             "mathtext.fontset": "dejavusans",
-            "axes.unicode_minus": False,
+            "axes.unicode_minus": True,
+            "svg.fonttype": "none",
+            "pdf.fonttype": 42,
+            "axes.prop_cycle": cycler(
+                color=[
+                    COUNTRY_PALETTE["FR"],
+                    COUNTRY_PALETTE["IE"],
+                    COUNTRY_PALETTE["BE"],
+                    COUNTRY_PALETTE["AT"],
+                    COUNTRY_PALETTE["EE"],
+                    COUNTRY_PALETTE["EU27_2020"],
+                ]
+            ),
             "text.color": "#111827",
             "axes.labelcolor": "#1F2937",
             "xtick.color": "#374151",
             "ytick.color": "#374151",
             "axes.titleweight": "bold",
-            "axes.titlesize": 12.5,
+            "axes.titlesize": 12.0,
             "axes.titlepad": 10,
-            "axes.labelsize": 10.0,
-            "xtick.labelsize": 9.0,
-            "ytick.labelsize": 9.0,
+            "axes.labelsize": 9.8,
+            "xtick.labelsize": 8.8,
+            "ytick.labelsize": 8.8,
             "legend.frameon": True,
             "legend.facecolor": "#FFFFFF",
-            "legend.edgecolor": "#E5E7EB",
+            "legend.edgecolor": "#DDDDDD",
             "legend.framealpha": 0.95,
-            "legend.fontsize": 8.8,
+            "legend.fontsize": 8.5,
         }
     )
 
