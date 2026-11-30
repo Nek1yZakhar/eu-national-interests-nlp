@@ -27,6 +27,9 @@ class AppSettings(BaseSettings):
 
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3:8b"
+    llm_provider: Literal["openrouter", "ollama"] = "openrouter"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_model: str = "qwen/qwen3-8b"
     openrouter_api_key: str = ""
 
     random_seed: int = 42

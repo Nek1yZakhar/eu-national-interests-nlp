@@ -71,6 +71,6 @@ flowchart LR
 - **Решение**: Использовать `https://api.europescope.eu/v1/*` (ODC-By) с резервными источниками `HowTheyVote/data` и `openrcv.eu`.
 - **Обоснование**: Сервис `data.consilium.europa.eu` закрыт, а `cadmus.eui.eu` возвращает HTTP 403. EuropeScope предоставляет готовые матрицы альянсов 27×27, 646 актов / 17 415 голосований и CSV Европарламента 10-го созыва.
 
-### ADR-003: Локальные CUDA-эмбеддинги и Ollama Structured Output вместо облачных API
-- **Решение**: Запускать `microsoft/harrier-oss-v1-0.6b` (или `Qwen/Qwen3-Embedding-*`) строго на локальной видеокарте NVIDIA CUDA (`REQUIRE_CUDA=true`) и `qwen3:8b` через локальный Ollama `/api/chat` (`temperature=0.0`, `think=false`, `format=DocumentAnnotation.model_json_schema()`).
-- **Обоснование**: Обеспечивает полную воспроизводимость при нулевой стоимости, строгую валидацию схемы JSON и устойчивость к сбоям за счёт построчного сохранения в JSONL.
+### ADR-003: Локальные CUDA-эмбеддинги и гибридная LLM-разметка (OpenRouter / Ollama)
+- **Решение**: Запускать эмбеддер `microsoft/harrier-oss-v1-0.6b` (`fp16`, ~1.2 GB VRAM) строго на локальной видеокарте NVIDIA CUDA (`REQUIRE_CUDA=true`), а семантическую разметку `DocumentAnnotation` выполнять через воспроизводимый клиент OpenRouter / OpenAI-compatible API (`LLM_PROVIDER=openrouter`, с опциональным переключением на локальный `ollama`) и построчным сохранением в `data/processed/llm_annotations_raw.jsonl`.
+- **Обоснование**: Эмбеддинги 0.6B идеально помещаются в 4 GB VRAM (RTX 3050 Laptop), тогда как запуск 8B LLM локально вызывает свопинг в RAM; внешний API со строгой JSON-схемой и JSONL-кэшем сохраняет воспроизводимость и устойчивость к сбоям.

@@ -73,7 +73,7 @@ flowchart LR
 
 ## Быстрый старт и воспроизведение (3 шага)
 
-> **Требования**: Python `3.12+`, менеджер пакетов [`uv`](https://docs.astral.sh/uv/), видеокарта NVIDIA с поддержкой **CUDA** (`REQUIRE_CUDA=true` по умолчанию) и локальный [Ollama](https://ollama.com/).
+> **Требования**: Python `3.12+`, менеджер пакетов [`uv`](https://docs.astral.sh/uv/), видеокарта NVIDIA с поддержкой **CUDA** (`REQUIRE_CUDA=true` по умолчанию) и ключ **OpenRouter API** (либо локальный [Ollama](https://ollama.com/) при `LLM_PROVIDER=ollama`).
 
 1. **Клонирование и синхронизация зависимостей (`uv` + PyTorch CUDA 12.6)**:
    ```bash
@@ -82,10 +82,9 @@ flowchart LR
    cp .env.example .env
    uv sync
    ```
-2. **Загрузка локальной LLM в Ollama**:
-   ```bash
-   ollama pull qwen3:8b
-   ```
+2. **Настройка LLM-провайдера в `.env`**:
+   - По умолчанию: указать `OPENROUTER_API_KEY` (`LLM_PROVIDER=openrouter`, `OPENROUTER_MODEL=qwen/qwen3-8b`).
+   - Локальный вариант (для GPU $\ge 8$ GB VRAM): `LLM_PROVIDER=ollama` и `ollama pull qwen3:8b`.
 3. **Запуск полного воспроизводимого пайплайна**:
    ```bash
    uv run python -m eu_interests.cli all

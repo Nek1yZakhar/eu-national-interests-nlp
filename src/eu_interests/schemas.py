@@ -8,7 +8,7 @@ CountryCode = Literal["FR", "IE", "BE", "AT", "EE", "EU27_2020", "USA", "CHN", "
 
 
 class DocumentAnnotation(BaseModel):
-    """Structured LLM annotation schema enforced via Ollama JSON-schema output."""
+    """Structured LLM annotation schema enforced via OpenRouter/Ollama JSON-schema output."""
 
     primary_domain: Literal[
         "tech_regulation_ai",
@@ -34,6 +34,12 @@ class DocumentAnnotation(BaseModel):
     ]
     evidence_quote: str = Field(max_length=250, description="Verbatim quote <= 25 words")
     confidence: float = Field(ge=0.0, le=1.0)
+
+
+class AnnotationRecord(DocumentAnnotation):
+    """Crash-resumable JSONL record binding DocumentAnnotation to CorpusDocument.doc_id."""
+
+    doc_id: str
 
 
 class CorpusDocument(BaseModel):
