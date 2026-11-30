@@ -22,6 +22,22 @@
       "n": 612
     }
   },
+  "convergent_validity_ep": {
+    "axis_x_vs_llm_reg": {
+      "spearman_rho": 0.39895017770854285,
+      "spearman_p": 1.8937603924639988e-20,
+      "pearson_r": 0.453262710396311,
+      "pearson_p": 1.332849691202599e-26,
+      "n": 498
+    },
+    "axis_y_vs_llm_fed": {
+      "spearman_rho": 0.3301989952211037,
+      "spearman_p": 3.9284924181747173e-14,
+      "pearson_r": 0.3134368815333803,
+      "pearson_p": 8.173407129334136e-13,
+      "n": 498
+    }
+  },
   "kruskal_wallis": {
     "axis_x_by_country": {
       "h_stat": 4.346914491017969,
@@ -215,14 +231,15 @@
     }
   ],
   "clustering": {
-    "n_clusters": 4,
-    "n_noise": 15,
-    "noise_pct": 2.44,
+    "n_clusters": 5,
+    "n_noise": 14,
+    "noise_pct": 2.8,
     "cluster_labels": {
-      "0": "european_president_europe",
-      "1": "products_regulation_union",
-      "2": "european_union_council",
-      "3": "european_member_union"
+      "0": "tax | money | corruption",
+      "1": "energy | commissioner | climate",
+      "2": "ukraine | war | russia",
+      "3": "data | digital | artificial",
+      "4": "media | online | women"
     }
   }
 }

@@ -39,6 +39,7 @@ EXPECTED_FIGURE_STEMS: tuple[str, ...] = (
     "07_nlp_validation",
     "08_council_clustermap",
     "09_country_parallel_profile",
+    "10_llm_stances_migration_tech",
 )
 
 
@@ -548,6 +549,54 @@ def _populate_synthetic_outputs(root: Path) -> AppSettings:
         index=False,
         encoding="utf-8",
     )
+
+    stance_rows = []
+    for code in (*TARGET_COUNTRIES, "EU27_2020"):
+        stance_rows.append(
+            {
+                "field": "migration_identity_stance",
+                "country": code,
+                "stance": "security_border_control",
+                "count": 20,
+                "share_all_pct": 20.0,
+                "share_applicable_pct": 60.0,
+            }
+        )
+        stance_rows.append(
+            {
+                "field": "migration_identity_stance",
+                "country": code,
+                "stance": "economic_integration",
+                "count": 13,
+                "share_all_pct": 13.0,
+                "share_applicable_pct": 40.0,
+            }
+        )
+        stance_rows.append(
+            {
+                "field": "us_tech_dependency_frame",
+                "country": code,
+                "stance": "promotes_eu_autonomy",
+                "count": 18,
+                "share_all_pct": 18.0,
+                "share_applicable_pct": 65.0,
+            }
+        )
+        stance_rows.append(
+            {
+                "field": "us_tech_dependency_frame",
+                "country": code,
+                "stance": "favorable_to_us_capital",
+                "count": 10,
+                "share_all_pct": 10.0,
+                "share_applicable_pct": 35.0,
+            }
+        )
+    pd.DataFrame(stance_rows).to_csv(
+        settings.tables_dir / "llm_stances_by_country.csv",
+        index=False,
+        encoding="utf-8",
+    )
     return settings
 
 
@@ -597,7 +646,7 @@ def test_render_all_figures_and_perplexity_brief_offline(tmp_path: Path) -> None
         if any(tok in str(w.message) for tok in ("findfont", "missing from font", "Glyph"))
     ]
     assert not font_warnings, f"Unexpected Matplotlib font warnings: {font_warnings}"
-    assert "9/9" in render_msg
+    assert "10/10" in render_msg
     assert "PERPLEXITY_BRIEF.md" in brief_msg
 
     for stem in EXPECTED_FIGURE_STEMS:
@@ -643,7 +692,7 @@ def test_render_and_brief_skip_gracefully_when_inputs_missing(tmp_path: Path) ->
     render_msg = render_all_figures(settings)
     brief_msg = build_perplexity_brief(settings)
 
-    assert "0/9" in render_msg
+    assert "0/10" in render_msg
     assert "PERPLEXITY_BRIEF.md" in brief_msg
     assert not (settings.outputs_dir / "PERPLEXITY_BRIEF.md").exists()
     assert not settings.figures_dir.exists()

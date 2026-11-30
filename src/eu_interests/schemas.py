@@ -158,6 +158,7 @@ class ValidationMetricsReport(BaseModel):
     llm_model: str
     random_seed: int
     convergent_validity: ConvergentValidity
+    convergent_validity_ep: ConvergentValidity | None = None
     kruskal_wallis: KruskalWallisSummary
     pairwise_mann_whitney: list[PairwiseMannWhitneyResult]
     clustering: ClusteringSummary
@@ -191,6 +192,12 @@ class CountryNLPProfile(BaseModel):
     axis_y_mean: FiniteFloat
     axis_y_ci_low: FiniteFloat
     axis_y_ci_high: FiniteFloat
+    axis_x_ep_mean: FiniteFloat | None = None
+    axis_x_ep_ci_low: FiniteFloat | None = None
+    axis_x_ep_ci_high: FiniteFloat | None = None
+    axis_y_ep_mean: FiniteFloat | None = None
+    axis_y_ep_ci_low: FiniteFloat | None = None
+    axis_y_ep_ci_high: FiniteFloat | None = None
     llm_reg_mean: FiniteFloat
     llm_fed_mean: FiniteFloat
 
@@ -227,6 +234,10 @@ class EvidenceQuoteItem(BaseModel):
     regulatory_vs_innovation_score: FiniteFloat = Field(ge=-1.0, le=1.0)
     sovereignty_vs_supranational_score: FiniteFloat = Field(ge=-1.0, le=1.0)
     evidence_quote: str
+    speaker: str | None = None
+    political_group: str | None = None
+    migration_identity_stance: str | None = None
+    us_tech_dependency_frame: str | None = None
 
 
 class SummaryReport(BaseModel):

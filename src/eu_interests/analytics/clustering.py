@@ -1,13 +1,109 @@
-"""2D UMAP + HDBSCAN + c-TF-IDF clustering (TICKET-05)."""
+"""BERTopic-style 5D+2D UMAP + HDBSCAN + c-TF-IDF clustering (TICKET-05, TICKET-07)."""
 
 from dataclasses import dataclass
 
 import hdbscan
 import numpy as np
 import umap
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 
 from eu_interests.schemas import ClusteringSummary
+
+EP_PROCEDURAL_STOP_WORDS: frozenset[str] = frozenset(
+    {
+        "european",
+        "union",
+        "europe",
+        "president",
+        "member",
+        "members",
+        "state",
+        "states",
+        "commission",
+        "council",
+        "parliament",
+        "thank",
+        "mr",
+        "mrs",
+        "ms",
+        "madam",
+        "dear",
+        "colleagues",
+        "colleague",
+        "today",
+        "need",
+        "needs",
+        "must",
+        "also",
+        "want",
+        "would",
+        "could",
+        "should",
+        "make",
+        "people",
+        "country",
+        "countries",
+        "year",
+        "years",
+        "new",
+        "one",
+        "two",
+        "like",
+        "know",
+        "think",
+        "say",
+        "said",
+        "well",
+        "many",
+        "much",
+        "time",
+        "way",
+        "work",
+        "right",
+        "rights",
+        "policy",
+        "policies",
+        "europeans",
+        "regulation",
+        "directive",
+        "article",
+        "shall",
+        "pursuant",
+        "however",
+        "therefore",
+        "order",
+        "really",
+        "very",
+        "just",
+        "now",
+        "even",
+        "still",
+        "get",
+        "take",
+        "come",
+        "going",
+        "see",
+        "let",
+        "believe",
+        "important",
+        "clear",
+        "first",
+        "second",
+        "last",
+        "part",
+        "point",
+        "question",
+        "issue",
+        "issues",
+        "debate",
+        "report",
+        "proposal",
+        "decision",
+        "support",
+        "million",
+        "billion",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -47,8 +143,11 @@ def compute_ctfidf_labels(
     if not any(cluster_docs):
         return {str(cid): f"cluster_{cid}" for cid in valid_clusters}
 
+    combined_stop_words = sorted(ENGLISH_STOP_WORDS | EP_PROCEDURAL_STOP_WORDS)
     vectorizer = CountVectorizer(
-        stop_words="english",
+        stop_words=combined_stop_words,
+        ngram_range=(1, 2),
+        min_df=1,
         max_features=5000,
         token_pattern=r"(?u)\b[a-zA-Z]{3,}\b",
     )
@@ -81,9 +180,21 @@ def compute_ctfidf_labels(
         if not np.any(scores > 0.0):
             labels[str(cid)] = f"cluster_{cid}"
             continue
-        top_indices = np.argsort(scores)[::-1][:top_k]
-        chosen_terms = [str(terms[i]) for i in top_indices if scores[i] > 0.0]
-        labels[str(cid)] = "_".join(chosen_terms) if chosen_terms else f"cluster_{cid}"
+        sorted_indices = np.argsort(scores)[::-1]
+        chosen_terms: list[str] = []
+        used_tokens: set[str] = set()
+        for idx in sorted_indices:
+            if scores[idx] <= 0.0:
+                break
+            term = str(terms[idx])
+            tokens = set(term.split())
+            if tokens & used_tokens:
+                continue
+            chosen_terms.append(term.replace(" ", "_"))
+            used_tokens.update(tokens)
+            if len(chosen_terms) >= top_k:
+                break
+        labels[str(cid)] = " | ".join(chosen_terms) if chosen_terms else f"cluster_{cid}"
     return labels
 
 
@@ -93,11 +204,11 @@ def run_umap_hdbscan(
     *,
     random_seed: int = 42,
     n_neighbors: int = 15,
-    min_dist: float = 0.1,
+    min_dist: float = 0.08,
     min_cluster_size: int = 15,
     min_samples: int = 5,
 ) -> ClusteringResult:
-    """Run 2D cosine UMAP + HDBSCAN clustering and assign c-TF-IDF cluster labels."""
+    """Run BERTopic-style 5D UMAP + HDBSCAN clustering, 2D UMAP projection, and c-TF-IDF."""
     matrix = np.asarray(embeddings, dtype=np.float32)
     if matrix.ndim != 2 or matrix.shape[0] == 0:
         raise ValueError("embeddings must be a non-empty 2D matrix.")
@@ -110,20 +221,44 @@ def run_umap_hdbscan(
         cluster_ids = np.full(n_docs, -1, dtype=int)
     else:
         effective_neighbors = min(n_neighbors, n_docs - 1)
-        reducer = umap.UMAP(
+        cluster_dim = min(5, max(2, n_docs - 2))
+        cluster_reducer = umap.UMAP(
+            n_components=cluster_dim,
+            metric="cosine",
+            n_neighbors=effective_neighbors,
+            min_dist=0.0,
+            random_state=random_seed,
+        )
+        cluster_coords = np.asarray(cluster_reducer.fit_transform(matrix), dtype=np.float64)
+
+        clusterer = hdbscan.HDBSCAN(
+            min_cluster_size=min_cluster_size,
+            min_samples=min_samples,
+            metric="euclidean",
+        )
+        cluster_ids = np.asarray(clusterer.fit_predict(cluster_coords), dtype=int)
+
+        n_clusters_init = len({int(c) for c in cluster_ids if int(c) >= 0})
+        noise_pct_init = 100.0 * float(np.sum(cluster_ids == -1)) / n_docs
+        if (n_clusters_init < 3 or noise_pct_init > 35.0) and min_cluster_size > 12:
+            fallback_clusterer = hdbscan.HDBSCAN(
+                min_cluster_size=12,
+                min_samples=min(4, min_samples),
+                metric="euclidean",
+            )
+            fb_ids = np.asarray(fallback_clusterer.fit_predict(cluster_coords), dtype=int)
+            fb_clusters = len({int(c) for c in fb_ids if int(c) >= 0})
+            if fb_clusters >= n_clusters_init:
+                cluster_ids = fb_ids
+
+        vis_reducer = umap.UMAP(
             n_components=2,
             metric="cosine",
             n_neighbors=effective_neighbors,
             min_dist=min_dist,
             random_state=random_seed,
         )
-        coords = np.asarray(reducer.fit_transform(matrix), dtype=np.float64)
-
-        clusterer = hdbscan.HDBSCAN(
-            min_cluster_size=min_cluster_size,
-            min_samples=min_samples,
-        )
-        cluster_ids = np.asarray(clusterer.fit_predict(coords), dtype=int)
+        coords = np.asarray(vis_reducer.fit_transform(matrix), dtype=np.float64)
 
     cluster_labels = compute_ctfidf_labels(texts, cluster_ids)
     doc_labels = [

@@ -6,13 +6,11 @@ from pathlib import Path
 from typing import Any
 
 import matplotlib.pyplot as plt
-import networkx as nx
 import numpy as np
 import pandas as pd
 import seaborn as sns
 from adjustText import adjust_text
 from matplotlib.figure import Figure
-from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 
 from eu_interests.config import (
@@ -85,7 +83,7 @@ def _draw_empty_notice(ax: plt.Axes, message: str) -> None:
 
 
 def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]:
-    """01_discursive_axes_scatter: Country and CELLAR positioning on X/Y axes with 95% CIs."""
+    """01_discursive_axes_scatter: 2-panel global (z_all) vs EP-only (z_ep) positioning."""
     profile_path = settings.tables_dir / "country_nlp_profile.csv"
     summary_path = settings.outputs_dir / "summary_report.json"
     metrics_path = settings.outputs_dir / "validation_metrics.json"
@@ -94,172 +92,255 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
     summary = SummaryReport.model_validate_json(summary_path.read_text(encoding="utf-8"))
     metrics = ValidationMetricsReport.model_validate_json(metrics_path.read_text(encoding="utf-8"))
 
-    fig, ax = plt.subplots(figsize=(10.6, 7.2))
-    ax.axvline(0.0, color="#9CA3AF", linestyle="--", linewidth=1.0, zorder=1)
-    ax.axhline(0.0, color="#9CA3AF", linestyle="--", linewidth=1.0, zorder=1)
+    fig, (ax_all, ax_ep) = plt.subplots(1, 2, figsize=(14.4, 7.0))
+    for ax in (ax_all, ax_ep):
+        ax.axvline(0.0, color="#9CA3AF", linestyle="--", linewidth=1.0, zorder=1)
+        ax.axhline(0.0, color="#9CA3AF", linestyle="--", linewidth=1.0, zorder=1)
 
     if df.empty:
-        _draw_empty_notice(ax, "Недостаточно данных в country_nlp_profile.csv")
+        _draw_empty_notice(ax_all, "Недостаточно данных в country_nlp_profile.csv")
+        _draw_empty_notice(ax_ep, "Недостаточно данных в country_nlp_profile.csv")
     else:
-        country_offsets: dict[str, tuple[int, int]] = {
-            "AT": (-68, 16),
-            "EE": (14, 16),
-            "FR": (14, -14),
-            "BE": (-68, -18),
-            "IE": (14, -10),
-            "EU27_2020": (12, -26),
+        offsets_all: dict[str, tuple[int, int]] = {
+            "AT": (-64, 14),
+            "EE": (12, 14),
+            "FR": (12, -16),
+            "BE": (-64, -18),
+            "IE": (12, -12),
+            "EU27_2020": (-95, -24),
         }
-        for _idx, row in df.iterrows():
-            country = str(row["country"])
-            source = str(row["source"])
-            n_docs = int(row["n_docs"])
-            x = float(row["axis_x_mean"])
-            y = float(row["axis_y_mean"])
-            x_low = max(0.0, x - float(row["axis_x_ci_low"]))
-            x_high = max(0.0, float(row["axis_x_ci_high"]) - x)
-            y_low = max(0.0, y - float(row["axis_y_ci_low"]))
-            y_high = max(0.0, float(row["axis_y_ci_high"]) - y)
+        offsets_ep: dict[str, tuple[int, int]] = {
+            "AT": (-58, -18),
+            "EE": (12, 14),
+            "FR": (12, -16),
+            "BE": (-58, 14),
+            "IE": (12, -12),
+        }
 
-            is_eu = source == "cellar_eu_law" or country == EU_AGGREGATE
-            color = COUNTRY_PALETTE.get(country, "#4B5563")
-            marker = "D" if is_eu else COUNTRY_MARKERS.get(country, "o")
-            size = 140 if is_eu else 110
+        def _draw_panel(
+            ax: plt.Axes,
+            sub_df: pd.DataFrame,
+            x_col: str,
+            x_lo_col: str,
+            x_hi_col: str,
+            y_col: str,
+            y_lo_col: str,
+            y_hi_col: str,
+            offsets: dict[str, tuple[int, int]],
+            *,
+            collect_legend: bool,
+        ) -> None:
+            for _idx, row in sub_df.iterrows():
+                country = str(row["country"])
+                source = str(row["source"])
+                n_docs = int(row["n_docs"])
+                if pd.isna(row[x_col]) or pd.isna(row[y_col]):
+                    continue
+                x = float(row[x_col])
+                y = float(row[y_col])
+                x_low = max(0.0, x - float(row[x_lo_col]))
+                x_high = max(0.0, float(row[x_hi_col]) - x)
+                y_low = max(0.0, y - float(row[y_lo_col]))
+                y_high = max(0.0, float(row[y_hi_col]) - y)
 
-            ax.errorbar(
-                x,
-                y,
-                xerr=[[x_low], [x_high]],
-                yerr=[[y_low], [y_high]],
-                fmt="none",
-                ecolor=color,
-                elinewidth=1.4,
-                capsize=3.5,
-                capthick=1.2,
-                alpha=0.80,
-                zorder=2,
-            )
-            label_base = (
-                "EU27 (законодательный ориентир)"
-                if is_eu
-                else country_label_ru(country)
-            )
-            ax.scatter(
-                [x],
-                [y],
-                s=size,
-                c=color,
-                marker=marker,
-                edgecolors="#FFFFFF",
-                linewidths=1.0,
-                zorder=5 if is_eu else 4,
-                label=f"{label_base} (n={n_docs})",
-            )
-            short_tag = (
-                f"EU27 ориентир (n={n_docs})" if is_eu else f"{country} (n={n_docs})"
-            )
-            dx, dy = country_offsets.get(country, (12, 12))
-            ax.annotate(
-                short_tag,
-                (x, y),
-                xytext=(dx, dy),
-                textcoords="offset points",
-                fontsize=9.0,
-                fontweight="bold" if is_eu else "normal",
-                color=color,
-                bbox={
-                    "boxstyle": "round,pad=0.22",
-                    "facecolor": "#FFFFFF",
-                    "alpha": 0.92,
-                    "edgecolor": color if is_eu else "#D1D5DB",
-                    "linewidth": 0.8,
-                },
-                arrowprops={"arrowstyle": "-", "color": color, "lw": 0.8, "alpha": 0.7},
-                zorder=6,
-            )
+                is_eu = source == "cellar_eu_law" or country == EU_AGGREGATE
+                color = COUNTRY_PALETTE.get(country, "#4B5563")
+                marker = "D" if is_eu else COUNTRY_MARKERS.get(country, "o")
+                size = 135 if is_eu else 110
 
-        x_vals = pd.concat(
-            [df["axis_x_ci_low"], df["axis_x_ci_high"], pd.Series([0.0])],
-            ignore_index=True,
+                ax.errorbar(
+                    x,
+                    y,
+                    xerr=[[x_low], [x_high]],
+                    yerr=[[y_low], [y_high]],
+                    fmt="none",
+                    ecolor=color,
+                    elinewidth=1.4,
+                    capsize=3.5,
+                    capthick=1.2,
+                    alpha=0.82,
+                    zorder=2,
+                )
+                label_base = (
+                    "EU27 (законы CELLAR)" if is_eu else country_label_ru(country)
+                )
+                ax.scatter(
+                    [x],
+                    [y],
+                    s=size,
+                    c=color,
+                    marker=marker,
+                    edgecolors="#FFFFFF",
+                    linewidths=1.0,
+                    zorder=5 if is_eu else 4,
+                    label=f"{label_base} (n={n_docs})" if collect_legend else None,
+                )
+                short_tag = (
+                    f"EU27 CELLAR (n={n_docs})" if is_eu else f"{country} (n={n_docs})"
+                )
+                dx, dy = offsets.get(country, (12, 12))
+                ax.annotate(
+                    short_tag,
+                    (x, y),
+                    xytext=(dx, dy),
+                    textcoords="offset points",
+                    fontsize=8.6,
+                    fontweight="bold" if is_eu else "normal",
+                    color=color,
+                    bbox={
+                        "boxstyle": "round,pad=0.20",
+                        "facecolor": "#FFFFFF",
+                        "alpha": 0.92,
+                        "edgecolor": color if is_eu else "#D1D5DB",
+                        "linewidth": 0.8,
+                    },
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 0.8, "alpha": 0.7},
+                    zorder=6,
+                )
+
+            x_vals = pd.concat(
+                [sub_df[x_lo_col].dropna(), sub_df[x_hi_col].dropna(), pd.Series([0.0])],
+                ignore_index=True,
+            )
+            y_vals = pd.concat(
+                [sub_df[y_lo_col].dropna(), sub_df[y_hi_col].dropna(), pd.Series([0.0])],
+                ignore_index=True,
+            )
+            x_span = max(0.4, float(x_vals.max() - x_vals.min()))
+            y_span = max(0.4, float(y_vals.max() - y_vals.min()))
+            ax.set_xlim(float(x_vals.min()) - 0.24 * x_span, float(x_vals.max()) + 0.24 * x_span)
+            ax.set_ylim(float(y_vals.min()) - 0.36 * y_span, float(y_vals.max()) + 0.26 * y_span)
+
+        _draw_panel(
+            ax_all,
+            df,
+            "axis_x_mean",
+            "axis_x_ci_low",
+            "axis_x_ci_high",
+            "axis_y_mean",
+            "axis_y_ci_low",
+            "axis_y_ci_high",
+            offsets_all,
+            collect_legend=True,
         )
-        y_vals = pd.concat(
-            [df["axis_y_ci_low"], df["axis_y_ci_high"], pd.Series([0.0])],
-            ignore_index=True,
-        )
-        x_span = max(0.5, float(x_vals.max() - x_vals.min()))
-        y_span = max(0.5, float(y_vals.max() - y_vals.min()))
-        ax.set_xlim(float(x_vals.min()) - 0.22 * x_span, float(x_vals.max()) + 0.20 * x_span)
-        ax.set_ylim(float(y_vals.min()) - 0.24 * y_span, float(y_vals.max()) + 0.22 * y_span)
 
-    quadrants = (
-        (0.98, 0.97, "right", "top", "Регулирование + Федерализм"),
-        (0.02, 0.97, "left", "top", "Дерегулирование/рост + Федерализм"),
-        (0.98, 0.03, "right", "bottom", "Регулирование + Суверенитет"),
-        (0.02, 0.03, "left", "bottom", "Дерегулирование/рост + Суверенитет"),
-    )
-    for qx, qy, ha, va, qtext in quadrants:
-        ax.text(
-            qx,
-            qy,
-            qtext,
-            transform=ax.transAxes,
-            ha=ha,
-            va=va,
-            fontsize=8.3,
-            color="#6B7280",
-            style="italic",
+        ep_df = df[df["source"] == "plenary_ep"].copy()
+        has_ep_cols = (
+            "axis_x_ep_mean" in ep_df.columns
+            and ep_df["axis_x_ep_mean"].notna().any()
+            and ep_df["axis_y_ep_mean"].notna().any()
         )
+        if ep_df.empty:
+            _draw_empty_notice(ax_ep, "Нет данных plenary_ep")
+        elif has_ep_cols:
+            _draw_panel(
+                ax_ep,
+                ep_df,
+                "axis_x_ep_mean",
+                "axis_x_ep_ci_low",
+                "axis_x_ep_ci_high",
+                "axis_y_ep_mean",
+                "axis_y_ep_ci_low",
+                "axis_y_ep_ci_high",
+                offsets_ep,
+                collect_legend=False,
+            )
+        else:
+            _draw_panel(
+                ax_ep,
+                ep_df,
+                "axis_x_mean",
+                "axis_x_ci_low",
+                "axis_x_ci_high",
+                "axis_y_mean",
+                "axis_y_ci_low",
+                "axis_y_ci_high",
+                offsets_ep,
+                collect_legend=False,
+            )
+
+        quadrants = (
+            (0.98, 0.97, "right", "top", "Регулирование + Федерализм"),
+            (0.02, 0.97, "left", "top", "Дерегулирование + Федерализм"),
+            (0.98, 0.03, "right", "bottom", "Регулирование + Суверенитет"),
+            (0.02, 0.03, "left", "bottom", "Дерегулирование + Суверенитет"),
+        )
+        for ax in (ax_all, ax_ep):
+            for qx, qy, ha, va, qtext in quadrants:
+                ax.text(
+                    qx,
+                    qy,
+                    qtext,
+                    transform=ax.transAxes,
+                    ha=ha,
+                    va=va,
+                    fontsize=7.8,
+                    color="#6B7280",
+                    style="italic",
+                )
+
+        handles, labels = ax_all.get_legend_handles_labels()
+        if handles:
+            fig.legend(
+                handles,
+                labels,
+                loc="upper center",
+                bbox_to_anchor=(0.5, 0.915),
+                ncol=min(6, len(handles)),
+                fontsize=8.3,
+                frameon=True,
+            )
 
     cv_x = metrics.convergent_validity.axis_x_vs_llm_reg
     cv_y = metrics.convergent_validity.axis_y_vs_llm_fed
+    cv_ep = metrics.convergent_validity_ep
     kw_x = metrics.kruskal_wallis.axis_x_by_country
     kw_y = metrics.kruskal_wallis.axis_y_by_country
-    stats_text = (
-        f"Конвергентная валидность (n={cv_x.n}):\n"
-        f"• Ось X vs LLM: ρ={cv_x.spearman_rho:.2f} "
-        f"(p={cv_x.spearman_p:.2e}), r={cv_x.pearson_r:.2f}\n"
-        f"• Ось Y vs LLM: ρ={cv_y.spearman_rho:.2f} "
-        f"(p={cv_y.spearman_p:.2e}), r={cv_y.pearson_r:.2f}\n"
-        f"Kruskal–Wallis: H_X={kw_x.h_stat:.2f} (p={kw_x.p_value:.2e}); "
-        f"H_Y={kw_y.h_stat:.2f} (p={kw_y.p_value:.2e})\n"
-        f"Статус гипотез: H1={summary.hypotheses.H1.status} | "
-        f"H2={summary.hypotheses.H2.status}"
+    ep_line = (
+        f" | ЕП (n={cv_ep.axis_x_vs_llm_reg.n}): ρ_X={cv_ep.axis_x_vs_llm_reg.spearman_rho:.2f}, "
+        f"ρ_Y={cv_ep.axis_y_vs_llm_fed.spearman_rho:.2f}"
+        if cv_ep is not None
+        else ""
     )
-    ax.text(
-        0.02,
-        0.88,
+    stats_text = (
+        f"Валидность (n={cv_x.n}): ρ_X={cv_x.spearman_rho:.2f} (p={cv_x.spearman_p:.1e}), "
+        f"ρ_Y={cv_y.spearman_rho:.2f} (p={cv_y.spearman_p:.1e}){ep_line}\n"
+        f"KW (ЕП): H_X={kw_x.h_stat:.2f} (p={kw_x.p_value:.1e}), "
+        f"H_Y={kw_y.h_stat:.2f} (p={kw_y.p_value:.1e}) | "
+        f"H1={summary.hypotheses.H1.status}, H2={summary.hypotheses.H2.status}"
+    )
+    ax_ep.text(
+        0.50,
+        0.09,
         stats_text,
-        transform=ax.transAxes,
-        ha="left",
-        va="top",
-        fontsize=8.1,
+        transform=ax_ep.transAxes,
+        ha="center",
+        va="bottom",
+        fontsize=7.5,
         color="#1F2937",
         bbox={
-            "boxstyle": "round,pad=0.45",
+            "boxstyle": "round,pad=0.35",
             "facecolor": "#F9FAFB",
             "edgecolor": "#D1D5DB",
             "alpha": 0.94,
         },
-        zorder=6,
+        zorder=7,
     )
 
-    ax.set_title(
+    ax_all.set_title("Общая шкала: законы CELLAR (EU27) vs речи ЕП", fontsize=11.0, pad=10)
+    ax_ep.set_title("Чистая шкала внутри 500 речей ЕП (z_ep)", fontsize=11.0, pad=10)
+    ax_all.set_xlabel("Ось X: Дерегулирование (−) ←→ Регулирование (+), z_all")
+    ax_ep.set_xlabel("Ось X: Дерегулирование (−) ←→ Регулирование (+), z_ep")
+    ax_all.set_ylabel("Ось Y: Суверенитет (−) ←→ Федерализм (+), z")
+    ax_ep.set_ylabel("")
+
+    fig.suptitle(
         "Позиционирование стран ЕС и актов CELLAR по дискурсивным осям (H1/H2)",
-        pad=14,
+        fontsize=13.2,
+        fontweight="bold",
+        y=0.975,
     )
-    ax.set_xlabel(
-        "Ось X: Дерегулирование и рост (–)  ←→  Регулирование и комплаенс (+), z-оценка"
-    )
-    ax.set_ylabel(
-        "Ось Y: Национальный суверенитет (–)  ←→  Наднациональный федерализм (+), z-оценка"
-    )
-    ax.legend(
-        loc="upper left",
-        bbox_to_anchor=(1.01, 1.0),
-        title="Корпус / Страна",
-        title_fontsize=9,
-    )
-
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.96))
+    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.85))
     add_source_footer(
         fig,
         "Источник: PlenaryEP v2 (речи депутатов ЕП), EUR-Lex CELLAR (акты ЕС 2020–2026); "
@@ -269,14 +350,18 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
 
 
 def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
-    """02_umap_clusters: 2D UMAP projection colored by HDBSCAN clusters with c-TF-IDF labels."""
+    """02_umap_clusters: 2D UMAP projection of 500 EP speeches with full c-TF-IDF labels."""
     clusters_path = settings.tables_dir / "umap_clusters.csv"
     df = pd.read_csv(clusters_path, encoding="utf-8")
 
-    fig, ax = plt.subplots(figsize=(11.0, 7.2))
+    fig, ax = plt.subplots(figsize=(11.8, 7.2))
     if df.empty:
         _draw_empty_notice(ax, "Недостаточно данных в umap_clusters.csv")
     else:
+        if "source" in df.columns:
+            ep_only = df[df["source"] == "plenary_ep"]
+            if not ep_only.empty:
+                df = ep_only.copy()
         df["cluster_id"] = pd.to_numeric(df["cluster_id"], errors="coerce").fillna(-1).astype(int)
         noise_df = df[df["cluster_id"] < 0]
         if not noise_df.empty:
@@ -284,7 +369,7 @@ def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
             ax.scatter(
                 noise_df["umap_x"],
                 noise_df["umap_y"],
-                s=18,
+                s=20,
                 c="#A6A6A6",
                 marker="x",
                 linewidths=0.9,
@@ -299,63 +384,39 @@ def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
             sub = df[df["cluster_id"] == cid]
             color = CLUSTER_PALETTE[idx % len(CLUSTER_PALETTE)]
             raw_label = str(sub["cluster_label"].iloc[0]) if not sub.empty else f"cluster_{cid}"
-            short_lbl = _short_text(raw_label, max_len=34)
 
-            if "source" in sub.columns:
-                ep_sub = sub[sub["source"] != "cellar_eu_law"]
-                law_sub = sub[sub["source"] == "cellar_eu_law"]
-            else:
-                ep_sub = sub
-                law_sub = sub.iloc[0:0]
-
-            if not ep_sub.empty:
-                ax.scatter(
-                    ep_sub["umap_x"],
-                    ep_sub["umap_y"],
-                    s=26,
-                    c=color,
-                    marker="o",
-                    alpha=0.78,
-                    edgecolors="#FFFFFF",
-                    linewidths=0.35,
-                    label=f"C{cid}: {short_lbl} (n={len(sub)})",
-                    zorder=3,
-                )
-            if not law_sub.empty:
-                lbl = (
-                    f"C{cid}: {short_lbl} (n={len(sub)})"
-                    if ep_sub.empty
-                    else None
-                )
-                ax.scatter(
-                    law_sub["umap_x"],
-                    law_sub["umap_y"],
-                    s=44,
-                    c=color,
-                    marker="D",
-                    alpha=0.88,
-                    edgecolors="#111827",
-                    linewidths=0.6,
-                    label=lbl,
-                    zorder=4,
-                )
+            ax.scatter(
+                sub["umap_x"],
+                sub["umap_y"],
+                s=30,
+                c=color,
+                marker="o",
+                alpha=0.80,
+                edgecolors="#FFFFFF",
+                linewidths=0.40,
+                label=f"C{cid}: {raw_label} (n={len(sub)})",
+                zorder=3,
+            )
 
             cx = float(sub["umap_x"].median())
             cy = float(sub["umap_y"].median())
-            # Place callouts outside dense point clouds so labels never obscure clusters.
-            if idx == 0:
-                tx, ty = cx, float(sub["umap_y"].max()) + 0.55
-            elif idx % 2 == 1:
-                tx, ty = float(sub["umap_x"].max()) + 0.85, cy + 0.35
-            else:
-                tx, ty = float(sub["umap_x"].min()) - 0.85, cy - 0.35
-            txt = ax.annotate(
-                f"C{cid}: {_short_text(raw_label, max_len=24)}",
-                xy=(cx, cy),
-                xytext=(tx, ty),
+            ax.scatter(
+                [cx],
+                [cy],
+                s=95,
+                c=color,
+                marker="D",
+                edgecolors="#111827",
+                linewidths=1.0,
+                zorder=5,
+            )
+            txt = ax.text(
+                cx,
+                cy,
+                f"C{cid}: {raw_label}",
                 ha="center",
                 va="center",
-                fontsize=8.5,
+                fontsize=8.3,
                 fontweight="bold",
                 color="#111111",
                 bbox={
@@ -365,280 +426,230 @@ def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
                     "alpha": 0.94,
                     "linewidth": 1.0,
                 },
-                arrowprops={"arrowstyle": "->", "color": color, "lw": 1.0, "alpha": 0.85},
                 zorder=6,
             )
             texts.append(txt)
 
         x_lo, x_hi = ax.get_xlim()
         y_lo, y_hi = ax.get_ylim()
-        ax.set_xlim(x_lo - 0.8, x_hi + 0.8)
-        ax.set_ylim(y_lo - 0.6, y_hi + 0.7)
-
-        handles, labels = ax.get_legend_handles_labels()
-        if "source" in df.columns and (df["source"] == "cellar_eu_law").any():
-            handles.append(
-                Line2D(
-                    [0],
-                    [0],
-                    marker="D",
-                    color="none",
-                    markerfacecolor="#6B7280",
-                    markeredgecolor="#111827",
-                    markersize=7,
-                    label="Ромб — акты EUR-Lex CELLAR",
-                )
+        x_pad = max(0.8, 0.12 * (x_hi - x_lo))
+        y_pad = max(0.8, 0.14 * (y_hi - y_lo))
+        ax.set_xlim(x_lo - x_pad, x_hi + x_pad)
+        ax.set_ylim(y_lo - y_pad, y_hi + y_pad)
+        if texts:
+            adjust_text(
+                texts,
+                ax=ax,
+                expand=(1.25, 1.35),
+                arrowprops={"arrowstyle": "->", "color": "#4B5563", "lw": 0.9, "alpha": 0.8},
             )
-            labels.append("Ромб — акты EUR-Lex CELLAR")
+
         ax.legend(
-            handles,
-            labels,
-            loc="upper left",
-            bbox_to_anchor=(1.01, 1.0),
-            title="Кластеры HDBSCAN (c-TF-IDF)",
-            title_fontsize=9,
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.11),
+            ncol=min(3, max(1, len(cluster_ids) + (1 if not noise_df.empty else 0))),
+            fontsize=8.2,
+            title="Тематические кластеры HDBSCAN (c-TF-IDF по 500 речам ЕП)",
+            title_fontsize=8.8,
         )
 
-    ax.set_title("2D UMAP-карта дискурсивных кластеров HDBSCAN и ключевых тем c-TF-IDF")
+    ax.set_title("2D UMAP-карта тематических кластеров HDBSCAN (500 речей Европарламента)")
     ax.set_xlabel("Компонента UMAP-1 (косинусная метрика)")
     ax.set_ylabel("Компонента UMAP-2 (косинусная метрика)")
 
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.96))
+    fig.tight_layout(rect=(0.0, 0.16, 1.0, 0.96))
     add_source_footer(
         fig,
-        "Источник: эмбеддинги речей PlenaryEP v2 и актов EUR-Lex CELLAR; "
-        "проекция UMAP (cosine), кластеризация HDBSCAN, метки c-TF-IDF.",
+        "Источник: эмбеддинги 500 речей PlenaryEP v2; 5D UMAP + HDBSCAN для кластеризации, "
+        "2D UMAP (cosine) для проекции, метки c-TF-IDF с фильтрацией процедурных стоп-слов.",
     )
     return _save_figure(fig, settings.figures_dir, "02_umap_clusters")
 
 
 def _plot_03_council_coalitions_network(settings: AppSettings) -> tuple[Path, Path]:
-    """03_council_coalitions_network: EU-27 Council coalition graph with QMV node sizes."""
+    """03_council_coalitions_network: 2-panel Council majority & QMV vs EP10 delegation cohesion."""
     alliances_path = settings.tables_dir / "council_alliances.csv"
     stats_path = settings.tables_dir / "council_country_stats.csv"
+    ep10_path = settings.tables_dir / "ep10_cohesion.csv"
 
     alliances = pd.read_csv(alliances_path, encoding="utf-8")
     stats = pd.read_csv(stats_path, encoding="utf-8")
+    ep10 = pd.read_csv(ep10_path, encoding="utf-8") if ep10_path.exists() else pd.DataFrame()
 
-    fig, ax = plt.subplots(figsize=(11.2, 7.6))
-    ax.axis("off")
+    fig, (ax_bar, ax_scatter) = plt.subplots(1, 2, figsize=(14.0, 6.0))
 
-    if stats.empty and alliances.empty:
-        _draw_empty_notice(
-            ax,
-            "Недостаточно данных в council_alliances.csv / council_country_stats.csv",
-        )
+    if stats.empty:
+        _draw_empty_notice(ax_bar, "Нет данных в council_country_stats.csv")
+        _draw_empty_notice(ax_scatter, "Нет данных в council_country_stats.csv")
     else:
-        graph = nx.Graph()
-        qmv_map: dict[str, float] = {}
-        majority_map: dict[str, float] = {}
-        for _, row in stats.iterrows():
-            geo = str(row["geo"])
-            qmv = float(row["qmv_pop_share_pct"]) if pd.notna(row["qmv_pop_share_pct"]) else 1.0
-            maj = float(row["with_majority_pct"]) if pd.notna(row["with_majority_pct"]) else 0.0
-            qmv_map[geo] = qmv
-            majority_map[geo] = maj
-            graph.add_node(geo, qmv_pop_share_pct=qmv, with_majority_pct=maj)
-
-        all_edges: list[tuple[str, str, float]] = []
-        for _, row in alliances.iterrows():
-            a = str(row["country_a"])
-            b = str(row["country_b"])
-            if a == b:
-                continue
-            rate = float(row["agreement_rate"])
-            if a not in graph:
-                graph.add_node(a, qmv_pop_share_pct=1.0, with_majority_pct=0.0)
-            if b not in graph:
-                graph.add_node(b, qmv_pop_share_pct=1.0, with_majority_pct=0.0)
-            if graph.has_edge(a, b):
-                existing = float(graph[a][b]["agreement_rate"])
-                rate = 0.5 * (existing + rate)
-                graph[a][b]["agreement_rate"] = rate
-                graph[a][b]["layout_weight"] = max(rate, 0.05)
-            else:
-                graph.add_edge(a, b, agreement_rate=rate, layout_weight=max(rate, 0.05))
-
-        for u, v, data in graph.edges(data=True):
-            all_edges.append((u, v, float(data["agreement_rate"])))
-
-        rates = [r for _, _, r in all_edges]
-        min_rate = min(rates) if rates else 0.0
-        max_rate = max(rates) if rates else 1.0
-        for _u, _v, data in graph.edges(data=True):
-            span = max(max_rate - min_rate, 1e-6)
-            norm = (float(data["agreement_rate"]) - min_rate) / span
-            data["layout_weight"] = 0.2 + norm**2
-
-        pos = nx.spring_layout(graph, weight="layout_weight", seed=settings.random_seed, k=1.15)
-
-        # Keep statistical backbone (top 15%, w >= q_0.85) to avoid a 351-edge hairball.
-        thr = float(np.quantile(rates, 0.85)) if rates else 0.0
-        selected_pairs: set[tuple[str, str]] = set()
-        for u, v, rate in all_edges:
-            if rate >= thr:
-                selected_pairs.add((min(u, v), max(u, v)))
-        # Ensure every node has at least 1 strongest edge so no country floats disconnected.
-        connected = {n for pair in selected_pairs for n in pair}
-        for node in graph.nodes():
-            if node not in connected:
-                nbrs = sorted(
-                    (
-                        (nbr, float(graph[node][nbr]["agreement_rate"]))
-                        for nbr in graph.neighbors(node)
-                    ),
-                    key=lambda item: item[1],
-                    reverse=True,
+        top_allies: dict[str, str] = {}
+        if not alliances.empty:
+            for code in (*TARGET_COUNTRIES, "HU"):
+                sub_a = alliances[
+                    (alliances["country_a"] == code) | (alliances["country_b"] == code)
+                ].copy()
+                if sub_a.empty:
+                    continue
+                sub_a["ally"] = np.where(
+                    sub_a["country_a"] == code, sub_a["country_b"], sub_a["country_a"]
                 )
-                if nbrs:
-                    nbr = nbrs[0][0]
-                    selected_pairs.add((min(node, nbr), max(node, nbr)))
+                sub_a = sub_a[sub_a["ally"] != code].sort_values(
+                    "agreement_rate", ascending=False
+                )
+                top2 = [
+                    f"{r['ally']} ({float(r['agreement_rate']):.2f})"
+                    for _, r in sub_a.head(2).iterrows()
+                ]
+                if top2:
+                    top_allies[code] = ", ".join(top2)
 
-        target_edges: list[tuple[str, str]] = []
-        bg_edges: list[tuple[str, str]] = []
-        target_widths: list[float] = []
-        bg_widths: list[float] = []
-        span = max(max_rate - min_rate, 1e-6)
-        for u, v in sorted(selected_pairs):
-            rate = float(graph[u][v]["agreement_rate"])
-            norm = (rate - min_rate) / span
-            width = 0.8 + 2.8 * norm
-            if u in TARGET_COUNTRIES or v in TARGET_COUNTRIES:
-                target_edges.append((u, v))
-                target_widths.append(width)
-            else:
-                bg_edges.append((u, v))
-                bg_widths.append(0.6 + 1.4 * norm)
+        focus_codes = [c for c in (*TARGET_COUNTRIES, "HU") if c in set(stats["geo"])]
+        sub_stats = stats[stats["geo"].isin(focus_codes)].copy()
+        sub_stats["with_majority_pct"] = pd.to_numeric(
+            sub_stats["with_majority_pct"], errors="coerce"
+        )
+        sub_stats["qmv_pop_share_pct"] = pd.to_numeric(
+            sub_stats["qmv_pop_share_pct"], errors="coerce"
+        )
+        sub_stats = sub_stats.sort_values("with_majority_pct", ascending=True).reset_index(
+            drop=True
+        )
 
-        if bg_edges:
-            nx.draw_networkx_edges(
-                graph,
-                pos,
-                edgelist=bg_edges,
-                width=bg_widths,
-                edge_color="#D1D5DB",
-                alpha=0.55,
-                ax=ax,
-            )
-        if target_edges:
-            nx.draw_networkx_edges(
-                graph,
-                pos,
-                edgelist=target_edges,
-                width=target_widths,
-                edge_color="#64748B",
-                alpha=0.78,
-                ax=ax,
-            )
+        y_pos = np.arange(len(sub_stats))
+        colors = [
+            "#9CA3AF" if str(g) == "HU" else COUNTRY_PALETTE.get(str(g), "#4B5563")
+            for g in sub_stats["geo"]
+        ]
+        bars = ax_bar.barh(
+            y_pos,
+            sub_stats["with_majority_pct"],
+            color=colors,
+            edgecolor="#1F2937",
+            linewidth=0.7,
+            height=0.58,
+            zorder=3,
+        )
+        ax_bar.set_yticks(y_pos)
+        ax_bar.set_yticklabels(
+            [
+                "Венгрия (HU, диссидент)" if str(g) == "HU" else country_label_ru(str(g))
+                for g in sub_stats["geo"]
+            ],
+            fontsize=8.8,
+            fontweight="bold",
+        )
+        ax_bar.set_xlim(0.0, 128.0)
+        ax_bar.set_xlabel("Голосования с большинством Совета ЕС, %")
+        ax_bar.set_title("Единство с большинством Совета, вес QMV и топ-2 союзника")
 
-        bg_nodes = [n for n in graph.nodes() if n not in TARGET_COUNTRIES]
-        fg_nodes = [n for n in graph.nodes() if n in TARGET_COUNTRIES]
-
-        if bg_nodes:
-            bg_sizes = [180.0 + max(qmv_map.get(n, 0.5), 0.2) * 58.0 for n in bg_nodes]
-            nx.draw_networkx_nodes(
-                graph,
-                pos,
-                nodelist=bg_nodes,
-                node_size=bg_sizes,
-                node_color="#CBD5E1",
-                edgecolors="#64748B",
-                linewidths=1.0,
-                ax=ax,
-            )
-            nx.draw_networkx_labels(
-                graph,
-                pos,
-                labels={n: n for n in bg_nodes},
-                font_size=7.8,
-                font_color="#374151",
-                font_family="DejaVu Sans",
-                ax=ax,
+        for bar, (_, row) in zip(bars, sub_stats.iterrows(), strict=True):
+            code = str(row["geo"])
+            maj = float(row["with_majority_pct"])
+            qmv = float(row["qmv_pop_share_pct"]) if pd.notna(row["qmv_pop_share_pct"]) else 0.0
+            ally_txt = f" | союз.: {top_allies[code]}" if code in top_allies else ""
+            ax_bar.text(
+                maj + 1.2,
+                bar.get_y() + bar.get_height() / 2.0,
+                f"{maj:.1f}% (QMV {qmv:.1f}%{ally_txt})",
+                va="center",
+                ha="left",
+                fontsize=7.8,
+                color="#111827",
             )
 
-        if fg_nodes:
-            fg_sizes = [220.0 + max(qmv_map.get(n, 0.5), 0.2) * 58.0 for n in fg_nodes]
-            fg_colors = [COUNTRY_PALETTE[n] for n in fg_nodes]
-            nx.draw_networkx_nodes(
-                graph,
-                pos,
-                nodelist=fg_nodes,
-                node_size=fg_sizes,
-                node_color=fg_colors,
-                edgecolors="#111827",
-                linewidths=1.8,
-                ax=ax,
+        # Panel B: Council majority (%) vs EP10 delegation cohesion (Agreement Index)
+        if ep10.empty:
+            _draw_empty_notice(ax_scatter, "Нет данных в ep10_cohesion.csv")
+        else:
+            merged = pd.merge(
+                stats[["geo", "with_majority_pct", "qmv_pop_share_pct"]],
+                ep10[["geo", "mean_agreement_index", "mep_count"]],
+                on="geo",
+                how="inner",
             )
-            nx.draw_networkx_labels(
-                graph,
-                pos,
-                labels={n: n for n in fg_nodes},
-                font_size=9.2,
-                font_weight="bold",
-                font_color="#FFFFFF",
-                font_family="DejaVu Sans",
-                ax=ax,
+            merged["with_majority_pct"] = pd.to_numeric(
+                merged["with_majority_pct"], errors="coerce"
             )
+            merged["mean_agreement_index"] = pd.to_numeric(
+                merged["mean_agreement_index"], errors="coerce"
+            )
+            merged = merged.dropna(subset=["with_majority_pct", "mean_agreement_index"])
 
-        legend_handles = []
-        for code in TARGET_COUNTRIES:
-            if code in graph:
-                qmv_val = qmv_map.get(code, 0.0)
-                maj_val = majority_map.get(code, 0.0)
-                legend_handles.append(
-                    Line2D(
-                        [0],
-                        [0],
-                        marker="o",
-                        color="none",
-                        markerfacecolor=COUNTRY_PALETTE[code],
-                        markeredgecolor="#111827",
-                        markersize=10,
-                        label=(
-                            f"{country_label_ru(code)}: QMV {qmv_val:.2f}% | "
-                            f"с бол-вом {maj_val:.1f}%"
-                        ),
+            bg = merged[~merged["geo"].isin((*TARGET_COUNTRIES, "HU"))]
+            if not bg.empty:
+                ax_scatter.scatter(
+                    bg["with_majority_pct"],
+                    bg["mean_agreement_index"],
+                    s=45,
+                    c="#CBD5E1",
+                    edgecolors="#64748B",
+                    linewidths=0.7,
+                    alpha=0.80,
+                    label="Остальные страны ЕС-27",
+                    zorder=2,
+                )
+
+            texts_sc = []
+            for code in (*TARGET_COUNTRIES, "HU"):
+                row_df = merged[merged["geo"] == code]
+                if row_df.empty:
+                    continue
+                r0 = row_df.iloc[0]
+                cx = float(r0["with_majority_pct"])
+                cy = float(r0["mean_agreement_index"])
+                color = "#6B7280" if code == "HU" else COUNTRY_PALETTE[code]
+                marker = "X" if code == "HU" else COUNTRY_MARKERS[code]
+                ax_scatter.scatter(
+                    [cx],
+                    [cy],
+                    s=125,
+                    c=color,
+                    marker=marker,
+                    edgecolors="#111827",
+                    linewidths=1.0,
+                    label="HU (ориентир)" if code == "HU" else country_label_ru(code),
+                    zorder=4,
+                )
+                texts_sc.append(
+                    ax_scatter.text(
+                        cx,
+                        cy,
+                        f"{code} ({cy:.2f})",
+                        fontsize=8.3,
+                        fontweight="bold",
+                        color=color,
+                        bbox={
+                            "boxstyle": "round,pad=0.18",
+                            "facecolor": "#FFFFFF",
+                            "alpha": 0.88,
+                            "edgecolor": "#D1D5DB",
+                        },
+                        zorder=5,
                     )
                 )
-        legend_handles.append(
-            Line2D(
-                [0],
-                [0],
-                marker="o",
-                color="none",
-                markerfacecolor="#CBD5E1",
-                markeredgecolor="#64748B",
-                markersize=8,
-                label="Остальные государства ЕС-27",
-            )
-        )
-        ax.legend(
-            handles=legend_handles,
-            loc="upper left",
-            bbox_to_anchor=(1.0, 1.0),
-            title="Целевые страны и доля в QMV",
-            title_fontsize=9,
-        )
-        ax.text(
-            0.01,
-            0.02,
-            "Размер узла пропорционален доле населения в QMV "
-            "(порог: ≥55% стран [15/27] и ≥65% населения).\n"
-            "Толщина рёбер отражает частоту совпадения голосов в Совете ЕС (agreement_rate).",
-            transform=ax.transAxes,
-            ha="left",
-            va="bottom",
-            fontsize=8.4,
-            color="#374151",
-            bbox={"boxstyle": "round,pad=0.35", "facecolor": "#F9FAFB", "edgecolor": "#E5E7EB"},
-        )
+            if texts_sc:
+                adjust_text(
+                    texts_sc,
+                    ax=ax_scatter,
+                    expand=(1.2, 1.3),
+                    arrowprops={"arrowstyle": "-", "color": "#6B7280", "lw": 0.7},
+                )
+            ax_scatter.set_xlabel("Голосования с большинством Совета ЕС, %")
+            ax_scatter.set_ylabel("Сплочённость делегации в ЕП-10 (Agreement Index)")
+            ax_scatter.set_title("Правительства в Совете ЕС vs депутаты в ЕП-10")
+            ax_scatter.legend(loc="lower left", fontsize=7.8)
 
-    ax.set_title("Сеть коалиций в Совете ЕС (27 государств) и веса населения QMV")
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.96))
+    fig.suptitle(
+        "Коалиции и власть в Совете ЕС против партийного раскола в ЕП-10",
+        fontsize=13.2,
+        fontweight="bold",
+        y=0.975,
+    )
+    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.92))
     add_source_footer(
         fig,
-        "Источник: EuropeScope Open API (матрица согласия и голосования Совета ЕС) и "
-        "Eurostat demo_gind (расчёт долей QMV по ст. 16(4) ДЕС).",
+        "Источник: EuropeScope Open API (голосования Совета ЕС, матрица 27×27 и ЕП-10) и "
+        "Eurostat demo_gind (доли населения QMV).",
     )
     return _save_figure(fig, settings.figures_dir, "03_council_coalitions_network")
 
@@ -669,36 +680,38 @@ def _plot_04_eu_budget_net_balances(settings: AppSettings) -> tuple[Path, Path]:
 
         ax_meur.annotate(
             "Brexit / COVID-19\n(2020)",
-            xy=(2020.08, 0.36),
+            xy=(2020.08, 0.48),
             xycoords=("data", "axes fraction"),
             ha="right",
             va="center",
             fontsize=7.8,
             color="#374151",
-            xytext=(-5, 0),
+            xytext=(-6, 0),
             textcoords="offset points",
             bbox={
                 "boxstyle": "round,pad=0.2",
                 "facecolor": "#FFFFFF",
-                "alpha": 0.85,
-                "edgecolor": "none",
+                "alpha": 0.90,
+                "edgecolor": "#D1D5DB",
+                "linewidth": 0.6,
             },
         )
         ax_meur.annotate(
             "Инфляционный шок\n(2022)",
-            xy=(2022.15, 0.36),
+            xy=(2022.15, 0.48),
             xycoords=("data", "axes fraction"),
             ha="left",
             va="center",
             fontsize=7.8,
             color="#374151",
-            xytext=(5, 0),
+            xytext=(6, 0),
             textcoords="offset points",
             bbox={
                 "boxstyle": "round,pad=0.2",
                 "facecolor": "#FFFFFF",
-                "alpha": 0.85,
-                "edgecolor": "none",
+                "alpha": 0.90,
+                "edgecolor": "#D1D5DB",
+                "linewidth": 0.6,
             },
         )
 
@@ -739,6 +752,34 @@ def _plot_04_eu_budget_net_balances(settings: AppSettings) -> tuple[Path, Path]:
                     label=label,
                     zorder=3,
                 )
+
+        be_gni = df[(df["geo"] == "BE") & (df["year"] >= 2022)].dropna(
+            subset=["gni_share_pct"]
+        )
+        if not be_gni.empty:
+            be_pt = be_gni.iloc[-1]
+            ax_gni.annotate(
+                "Разворот Бельгии в плюс\n(2022–2025)",
+                xy=(float(be_pt["year"]), float(be_pt["gni_share_pct"])),
+                xytext=(-95, 36),
+                textcoords="offset points",
+                fontsize=7.8,
+                fontweight="bold",
+                color=COUNTRY_PALETTE["BE"],
+                bbox={
+                    "boxstyle": "round,pad=0.22",
+                    "facecolor": "#FFFFFF",
+                    "alpha": 0.92,
+                    "edgecolor": COUNTRY_PALETTE["BE"],
+                    "linewidth": 0.8,
+                },
+                arrowprops={
+                    "arrowstyle": "->",
+                    "color": COUNTRY_PALETTE["BE"],
+                    "lw": 1.0,
+                },
+                zorder=6,
+            )
 
         if not has_gni:
             _draw_empty_notice(ax_gni, "Показатель % ВНД отсутствует")
@@ -802,9 +843,11 @@ def _plot_04_eu_budget_net_balances(settings: AppSettings) -> tuple[Path, Path]:
 def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Path, Path]:
     """05_demography_migration_replacement: Fertility (TFR), foreign-born share, and asylum."""
     eurostat_path = settings.tables_dir / "eurostat_macro.csv"
+    wb_path = settings.tables_dir / "worldbank_indicators.csv"
     df = pd.read_csv(eurostat_path, encoding="utf-8")
+    wb_df = pd.read_csv(wb_path, encoding="utf-8") if wb_path.exists() else pd.DataFrame()
 
-    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(13.2, 6.0))
+    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(13.6, 6.4))
 
     if df.empty:
         _draw_empty_notice(ax_left, "Нет данных в eurostat_macro.csv")
@@ -842,25 +885,46 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
             color="#DC2626",
             linestyle="--",
             linewidth=1.1,
-            alpha=0.75,
+            alpha=0.80,
             label="Порог воспроизводства (2,1)",
         )
-        eu_tfr = tfr_df[tfr_df["geo"] == EU_AGGREGATE].sort_values("year")
-        if not eu_tfr.empty and EU_AGGREGATE not in set(panel_a_df["geo"]):
-            last_eu_tfr = float(eu_tfr.iloc[-1]["tfr"])
-            last_eu_yr = int(eu_tfr.iloc[-1]["year"])
+        eu_tfr_val: float | None = None
+        eu_tfr_yr: int | None = None
+        if not wb_df.empty:
+            wb_eu = wb_df[
+                (wb_df["geo"] == EU_AGGREGATE) & (wb_df["indicator"] == "SP.DYN.TFRT.IN")
+            ].copy()
+            wb_eu["year"] = pd.to_numeric(wb_eu["year"], errors="coerce")
+            wb_eu["value"] = pd.to_numeric(wb_eu["value"], errors="coerce")
+            wb_eu = wb_eu.dropna(subset=["year", "value"]).sort_values("year")
+            if not wb_eu.empty:
+                eu_tfr_val = float(wb_eu.iloc[-1]["value"])
+                eu_tfr_yr = int(wb_eu.iloc[-1]["year"])
+        if eu_tfr_val is None:
+            eu_tfr = tfr_df[tfr_df["geo"] == EU_AGGREGATE].sort_values("year")
+            if not eu_tfr.empty:
+                eu_tfr_val = float(eu_tfr.iloc[-1]["tfr"])
+                eu_tfr_yr = int(eu_tfr.iloc[-1]["year"])
+
+        if eu_tfr_val is not None and eu_tfr_yr is not None:
             ax_left.axhline(
-                last_eu_tfr,
+                eu_tfr_val,
                 color=COUNTRY_PALETTE[EU_AGGREGATE],
                 linestyle=":",
-                linewidth=1.3,
-                label=f"ЕС-27 СКР ({last_eu_yr}): {last_eu_tfr:.2f}",
+                linewidth=1.4,
+                label=f"ЕС-27 СКР ({eu_tfr_yr}): {eu_tfr_val:.2f}",
             )
 
         if panel_a_df.empty:
             _draw_empty_notice(ax_left, "Нет пересечения годов для demo_find и migr_pop3ctb")
         else:
-            texts_dem = []
+            dem_offsets: dict[str, tuple[int, int]] = {
+                "FR": (-18, 14),
+                "IE": (16, 14),
+                "BE": (14, -14),
+                "AT": (-12, -18),
+                "EE": (-52, -12),
+            }
             for code in (*TARGET_COUNTRIES, EU_AGGREGATE):
                 sub = panel_a_df[panel_a_df["geo"] == code].sort_values("year")
                 if sub.empty:
@@ -872,9 +936,33 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
                         sub["foreign_born_pct"],
                         sub["tfr"],
                         color=color,
-                        alpha=0.35,
-                        linewidth=1.5,
+                        alpha=0.72,
+                        linewidth=2.0,
                         zorder=2,
+                    )
+                    first_pt = sub.iloc[0]
+                    ax_left.scatter(
+                        [float(first_pt["foreign_born_pct"])],
+                        [float(first_pt["tfr"])],
+                        s=34,
+                        c="#FFFFFF",
+                        edgecolors=color,
+                        linewidths=1.3,
+                        zorder=3,
+                    )
+                    prev_pt = sub.iloc[-2]
+                    last_pt = sub.iloc[-1]
+                    ax_left.annotate(
+                        "",
+                        xy=(float(last_pt["foreign_born_pct"]), float(last_pt["tfr"])),
+                        xytext=(float(prev_pt["foreign_born_pct"]), float(prev_pt["tfr"])),
+                        arrowprops={
+                            "arrowstyle": "-|>",
+                            "color": color,
+                            "lw": 1.6,
+                            "mutation_scale": 11,
+                        },
+                        zorder=3,
                     )
                 latest = sub.iloc[-1]
                 lx = float(latest["foreign_born_pct"])
@@ -891,34 +979,35 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
                     label=f"{country_label_ru(code)} ({lyr})",
                     zorder=4,
                 )
-                txt = ax_left.text(
-                    lx,
-                    ly,
+                dx, dy = dem_offsets.get(code, (12, 10))
+                ax_left.annotate(
                     f"{code} ({lyr})",
-                    fontsize=8.6,
+                    (lx, ly),
+                    xytext=(dx, dy),
+                    textcoords="offset points",
+                    fontsize=8.5,
                     fontweight="bold",
                     color=color,
                     bbox={
                         "boxstyle": "round,pad=0.18",
                         "facecolor": "#FFFFFF",
-                        "alpha": 0.85,
-                        "edgecolor": "none",
+                        "alpha": 0.90,
+                        "edgecolor": color,
+                        "linewidth": 0.6,
                     },
-                    zorder=5,
-                )
-                texts_dem.append(txt)
-            if texts_dem:
-                adjust_text(
-                    texts_dem,
-                    ax=ax_left,
-                    expand=(1.2, 1.3),
-                    arrowprops={"arrowstyle": "-", "color": "#666666", "lw": 0.7, "alpha": 0.7},
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 0.7, "alpha": 0.75},
+                    zorder=6,
                 )
 
-        ax_left.set_title("СКР против доли рождённых за рубежом")
+        ax_left.set_title("СКР против доли рождённых за рубежом (2015→2024)")
         ax_left.set_xlabel("Доля населения, рождённого за рубежом (FOR / TOTAL), %")
         ax_left.set_ylabel("Суммарный коэффициент рождаемости (СКР)")
-        ax_left.legend(loc="best", fontsize=8.0)
+        ax_left.legend(
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.15),
+            ncol=2,
+            fontsize=7.8,
+        )
 
         asy_df = df[(df["dataset"] == "migr_asyappctza") & (df["indicator"] == "FRST")].copy()
         asy_target = asy_df[asy_df["geo"].isin(TARGET_COUNTRIES)].sort_values(["geo", "year"])
@@ -955,7 +1044,7 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
                     transform=ax_right.transAxes,
                     ha="left",
                     va="top",
-                    fontsize=8.3,
+                    fontsize=8.2,
                     color="#374151",
                     bbox={
                         "boxstyle": "round,pad=0.35",
@@ -971,7 +1060,12 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
                 if use_thousands
                 else "Число первичных заявок, чел."
             )
-            ax_right.legend(loc="upper right", fontsize=8.0)
+            ax_right.legend(
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.15),
+                ncol=3,
+                fontsize=7.8,
+            )
 
     fig.suptitle(
         "Демографическое замещение и миграционная нагрузка в странах ЕС",
@@ -979,84 +1073,154 @@ def _plot_05_demography_migration_replacement(settings: AppSettings) -> tuple[Pa
         fontweight="bold",
         y=0.975,
     )
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.92))
+    fig.tight_layout(rect=(0.0, 0.16, 1.0, 0.92))
     add_source_footer(
         fig,
         "Источник: Eurostat (demo_find — TOTFERRT; migr_pop3ctb — FOR / TOTAL × 100%; "
-        "migr_asyappctza — первичные заявления FRST).",
+        "migr_asyappctza — FRST) и World Bank (SP.DYN.TFRT.IN для ЕС-27 за 2024 г.).",
     )
     return _save_figure(fig, settings.figures_dir, "05_demography_migration_replacement")
 
 
 def _plot_06_tech_tax_paradox(settings: AppSettings) -> tuple[Path, Path]:
-    """06_tech_tax_paradox: R&D % GDP global comparison + Ireland GDP/GNI distortion."""
+    """06_tech_tax_paradox: Tax burden vs R&D/AI adoption + Ireland GDP/GNI distortion."""
     eurostat_path = settings.tables_dir / "eurostat_macro.csv"
     wb_path = settings.tables_dir / "worldbank_indicators.csv"
 
     es_df = pd.read_csv(eurostat_path, encoding="utf-8")
     wb_df = pd.read_csv(wb_path, encoding="utf-8")
 
-    fig, (ax_rd, ax_paradox) = plt.subplots(1, 2, figsize=(13.4, 6.0))
+    fig, (ax_rd, ax_paradox) = plt.subplots(1, 2, figsize=(14.0, 6.4))
 
-    # Panel A: Latest R&D (% GDP) comparing FR/IE/BE/AT/EE with EU27_2020, USA, CHN, RUS.
-    rd_records: dict[str, tuple[int, float]] = {}
-    if not wb_df.empty:
-        wb_rd = wb_df[wb_df["indicator"] == "GB.XPD.RSDV.GD.ZS"].copy()
-        wb_rd["year"] = pd.to_numeric(wb_rd["year"], errors="coerce")
-        wb_rd["value"] = pd.to_numeric(wb_rd["value"], errors="coerce")
-        wb_rd = wb_rd.dropna(subset=["year", "value"]).sort_values(["geo", "year"])
-        for geo, grp in wb_rd.groupby("geo"):
-            if str(geo) in ALL_BENCHMARK_GEOS:
-                last = grp.iloc[-1]
-                rd_records[str(geo)] = (int(last["year"]), float(last["value"]))
-
-    if not es_df.empty:
-        es_rd = es_df[
-            (es_df["dataset"] == "rd_e_gerdtot") & (es_df["indicator"] == "GERD_PC_GDP")
-        ].copy()
-        es_rd["year"] = _parse_year_series(es_rd["time"])
-        es_rd["value"] = pd.to_numeric(es_rd["value"], errors="coerce")
-        es_rd = es_rd.dropna(subset=["year", "value"]).sort_values(["geo", "year"])
-        for geo, grp in es_rd.groupby("geo"):
-            geo_code = str(geo)
-            if geo_code in ALL_BENCHMARK_GEOS and geo_code not in rd_records:
-                last = grp.iloc[-1]
-                rd_records[geo_code] = (int(last["year"]), float(last["value"]))
-
-    if not rd_records:
-        _draw_empty_notice(ax_rd, "Нет данных по расходам на НИОКР (% ВВП)")
+    # Panel A: Tax burden (% GDP, gov_10a_taxag) vs R&D (% GDP, rd_e_gerdtot) + AI adoption
+    if es_df.empty:
+        _draw_empty_notice(ax_rd, "Нет данных в eurostat_macro.csv")
     else:
-        ordered = sorted(rd_records.items(), key=lambda item: item[1][1])
-        geos = [item[0] for item in ordered]
-        years = [item[1][0] for item in ordered]
-        vals = [item[1][1] for item in ordered]
-        colors = [COUNTRY_PALETTE.get(g, "#4B5563") for g in geos]
-        labels = [country_label_ru(g) for g in geos]
+        es_clean = es_df.copy()
+        es_clean["year"] = _parse_year_series(es_clean["time"])
+        es_clean["value"] = pd.to_numeric(es_clean["value"], errors="coerce")
+        es_clean = es_clean.dropna(subset=["year", "value"]).sort_values(["geo", "year"])
 
-        bars = ax_rd.barh(labels, vals, color=colors, edgecolor="#1F2937", linewidth=0.6, zorder=3)
-        ax_rd.axvline(
-            3.0,
-            color="#DC2626",
-            linestyle="--",
-            linewidth=1.1,
-            label="Цель ЕС-2030 (3,0% ВВП)",
-            zorder=4,
-        )
-        max_val = max(vals) if vals else 3.5
-        ax_rd.set_xlim(0.0, max(3.4, max_val * 1.24))
-        for bar, val, yr in zip(bars, vals, years, strict=True):
-            ax_rd.text(
-                val + 0.05,
-                bar.get_y() + bar.get_height() / 2.0,
-                f"{val:.2f}% ({yr})",
-                va="center",
-                ha="left",
-                fontsize=8.4,
-                color="#111827",
+        def _latest_map(dataset: str, indicator: str) -> dict[str, tuple[int, float]]:
+            sub = es_clean[
+                (es_clean["dataset"] == dataset) & (es_clean["indicator"] == indicator)
+            ]
+            out: dict[str, tuple[int, float]] = {}
+            for geo, grp in sub.groupby("geo"):
+                last = grp.iloc[-1]
+                out[str(geo)] = (int(last["year"]), float(last["value"]))
+            return out
+
+        tax_map = _latest_map("gov_10a_taxag", "TAX_PC_GDP")
+        rd_map = _latest_map("rd_e_gerdtot", "GERD_PC_GDP")
+        ai_map = _latest_map("isoc_eb_ai", "E_AI_TANY_PC_ENT")
+
+        wb_rd_map: dict[str, tuple[int, float]] = {}
+        if not wb_df.empty:
+            wb_rd = wb_df[wb_df["indicator"] == "GB.XPD.RSDV.GD.ZS"].copy()
+            wb_rd["year"] = pd.to_numeric(wb_rd["year"], errors="coerce")
+            wb_rd["value"] = pd.to_numeric(wb_rd["value"], errors="coerce")
+            wb_rd = wb_rd.dropna(subset=["year", "value"]).sort_values(["geo", "year"])
+            for geo, grp in wb_rd.groupby("geo"):
+                last = grp.iloc[-1]
+                wb_rd_map[str(geo)] = (int(last["year"]), float(last["value"]))
+
+        plot_geos = [
+            g for g in (*TARGET_COUNTRIES, EU_AGGREGATE) if g in tax_map and g in rd_map
+        ]
+        if not plot_geos:
+            _draw_empty_notice(ax_rd, "Нет парных данных Налоги/НИОКР в eurostat_macro.csv")
+        else:
+            ax_rd.axhline(
+                3.0,
+                color="#DC2626",
+                linestyle="--",
+                linewidth=1.1,
+                label="Цель ЕС-2030 по НИОКР (3,0% ВВП)",
+                zorder=2,
             )
-        ax_rd.set_title("Расходы на НИОКР (% ВВП): ЕС-5 и глобальные ориентиры")
-        ax_rd.set_xlabel("Валовые расходы на НИОКР (GERD), % ВВП")
-        ax_rd.legend(loc="lower right", fontsize=8.3)
+            for bench_code, bench_col, bench_ls in (
+                ("USA", "#56B4E9", ":"),
+                ("CHN", "#B45309", "-."),
+                ("RUS", "#6B7280", ":"),
+            ):
+                if bench_code in wb_rd_map:
+                    yr_b, val_b = wb_rd_map[bench_code]
+                    ax_rd.axhline(
+                        val_b,
+                        color=bench_col,
+                        linestyle=bench_ls,
+                        linewidth=1.0,
+                        alpha=0.75,
+                        label=f"{country_label_ru(bench_code)}: НИОКР {val_b:.2f}% ({yr_b})",
+                        zorder=1,
+                    )
+
+            pts_x: list[float] = []
+            pts_y: list[float] = []
+            rd_offsets: dict[str, tuple[int, int]] = {
+                "AT": (-140, 12),
+                "BE": (-140, -24),
+                "EU27_2020": (-150, 16),
+                "FR": (-135, -24),
+                "EE": (-18, -26),
+                "IE": (14, 0),
+            }
+            for code in plot_geos:
+                _, tax_val = tax_map[code]
+                rd_yr, rd_val = rd_map[code]
+                ai_val = ai_map[code][1] if code in ai_map else 20.0
+                pts_x.append(tax_val)
+                pts_y.append(rd_val)
+                color = COUNTRY_PALETTE.get(code, "#4B5563")
+                marker = COUNTRY_MARKERS.get(code, "o")
+                bubble_size = 70.0 + max(ai_val, 5.0) * 7.5
+                ax_rd.scatter(
+                    [tax_val],
+                    [rd_val],
+                    s=bubble_size,
+                    c=color,
+                    marker=marker,
+                    edgecolors="#111827" if code == EU_AGGREGATE else "#FFFFFF",
+                    linewidths=1.0,
+                    alpha=0.88,
+                    zorder=4,
+                )
+                ai_str = f" | ИИ {ai_val:.1f}%" if code in ai_map else ""
+                dx, dy = rd_offsets.get(code, (10, 10))
+                ax_rd.annotate(
+                    f"{code} ({rd_val:.2f}%{ai_str})",
+                    (tax_val, rd_val),
+                    xytext=(dx, dy),
+                    textcoords="offset points",
+                    fontsize=8.0,
+                    fontweight="bold",
+                    color=color,
+                    bbox={
+                        "boxstyle": "round,pad=0.18",
+                        "facecolor": "#FFFFFF",
+                        "alpha": 0.92,
+                        "edgecolor": color,
+                        "linewidth": 0.6,
+                    },
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 0.7, "alpha": 0.75},
+                    zorder=6,
+                )
+
+            x_lo, x_hi = min(pts_x), max(pts_x)
+            y_lo = min(pts_y + [0.8])
+            y_hi = max(pts_y + [3.5])
+            ax_rd.set_xlim(x_lo - 4.0, x_hi + 4.5)
+            ax_rd.set_ylim(y_lo - 0.35, y_hi + 0.45)
+            ax_rd.set_title("Налоговая нагрузка vs НИОКР (2025) и внедрение ИИ")
+            ax_rd.set_xlabel("Налоговая нагрузка (gov_10a_taxag), % ВВП")
+            ax_rd.set_ylabel("Расходы на НИОКР (GERD), % ВВП")
+            ax_rd.legend(
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.15),
+                ncol=2,
+                fontsize=7.6,
+            )
 
     # Panel B: GDP vs GNI distortion (B1GQ / B5GQ) for IE and EU peers.
     if es_df.empty:
@@ -1131,19 +1295,24 @@ def _plot_06_tech_tax_paradox(settings: AppSettings) -> tuple[Path, Path]:
             ax_paradox.set_title("Искажение ВВП/ВНД: соотношение B1GQ / B5GQ")
             ax_paradox.set_xlabel("Год")
             ax_paradox.set_ylabel("Индекс ВВП / ВНД (B1GQ / B5GQ)")
-            ax_paradox.legend(loc="center left", bbox_to_anchor=(0.02, 0.48), fontsize=8.0)
+            ax_paradox.legend(
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.15),
+                ncol=3,
+                fontsize=7.6,
+            )
 
     fig.suptitle(
-        "Технологически-налоговый парадокс: НИОКР (% ВВП) и искажение ВВП/ВНД",
-        fontsize=13.5,
+        "Технологически-налоговый парадокс: налоги, НИОКР, ИИ и искажение ВВП/ВНД",
+        fontsize=13.2,
         fontweight="bold",
         y=0.975,
     )
-    fig.tight_layout(rect=(0.0, 0.08, 1.0, 0.92))
+    fig.tight_layout(rect=(0.0, 0.16, 1.0, 0.92))
     add_source_footer(
         fig,
-        "Источник: World Bank (GB.XPD.RSDV.GD.ZS), "
-        "Eurostat (rd_e_gerdtot GERD_PC_GDP; nasa_10_nf_tr B1GQ и B5GQ).",
+        "Источник: Eurostat (gov_10a_taxag, rd_e_gerdtot, isoc_eb_ai, nasa_10_nf_tr B1GQ/B5GQ) "
+        "и World Bank (GB.XPD.RSDV.GD.ZS для USA/CHN/RUS).",
     )
     return _save_figure(fig, settings.figures_dir, "06_tech_tax_paradox")
 
@@ -1394,13 +1563,15 @@ def _plot_08_council_clustermap(settings: AppSettings) -> tuple[Path, Path]:
         vmax=0.99,
         row_colors=row_colors,
         col_colors=row_colors,
-        figsize=(9.2, 8.8),
+        figsize=(9.6, 8.8),
         dendrogram_ratio=(0.13, 0.13),
-        cbar_pos=(0.02, 0.80, 0.028, 0.16),
+        cbar_pos=(0.015, 0.78, 0.022, 0.14),
         linewidths=0.35,
         linecolor="#FFFFFF",
-        cbar_kws={"label": "Доля совместных\nголосований"},
+        cbar_kws={"label": ""},
     )
+    g.ax_cbar.set_title("Согласие", fontsize=8.0, pad=6)
+    g.ax_cbar.tick_params(labelsize=7.5)
     g.ax_heatmap.set_xticklabels(g.ax_heatmap.get_xticklabels(), rotation=90, fontsize=8.2)
     g.ax_heatmap.set_yticklabels(g.ax_heatmap.get_yticklabels(), rotation=0, fontsize=8.2)
     g.ax_heatmap.set_xlabel("")
@@ -1423,10 +1594,12 @@ def _plot_08_council_clustermap(settings: AppSettings) -> tuple[Path, Path]:
 def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path]:
     """09_country_parallel_profile: 5-panel Small Multiples profile across 5 target countries."""
     prof_path = settings.tables_dir / "country_nlp_profile.csv"
+    es_path = settings.tables_dir / "eurostat_macro.csv"
     wb_path = settings.tables_dir / "worldbank_indicators.csv"
     budget_path = settings.tables_dir / "eu_budget_balance.csv"
 
     prof_df = pd.read_csv(prof_path, encoding="utf-8")
+    es_df = pd.read_csv(es_path, encoding="utf-8") if es_path.exists() else pd.DataFrame()
     wb_df = pd.read_csv(wb_path, encoding="utf-8") if wb_path.exists() else pd.DataFrame()
     bud_df = pd.read_csv(budget_path, encoding="utf-8") if budget_path.exists() else pd.DataFrame()
 
@@ -1436,6 +1609,17 @@ def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path
         _draw_empty_notice(ax, "Недостаточно данных в country_nlp_profile.csv")
         return _save_figure(fig, settings.figures_dir, "09_country_parallel_profile")
 
+    if not es_df.empty:
+        es_rd = es_df[
+            (es_df["dataset"] == "rd_e_gerdtot") & (es_df["indicator"] == "GERD_PC_GDP")
+        ].copy()
+        es_rd["year"] = _parse_year_series(es_rd["time"])
+        es_rd["value"] = pd.to_numeric(es_rd["value"], errors="coerce")
+        es_rd = es_rd.dropna(subset=["year", "value"]).sort_values(["geo", "year"])
+    else:
+        es_rd = pd.DataFrame()
+
+    rd_years: list[int] = []
     rows = []
     for code in TARGET_COUNTRIES:
         p_row = sub[sub["country"] == code]
@@ -1443,33 +1627,52 @@ def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path
             continue
         r0 = p_row.iloc[0]
         rd_val = 0.0
-        if not wb_df.empty:
+        if not es_rd.empty:
+            es_sub = es_rd[es_rd["geo"] == code]
+            if not es_sub.empty:
+                rd_val = float(es_sub.iloc[-1]["value"])
+                rd_years.append(int(es_sub.iloc[-1]["year"]))
+        if rd_val == 0.0 and not wb_df.empty:
             wb_sub = wb_df[
                 (wb_df["geo"] == code) & (wb_df["indicator"] == "GB.XPD.RSDV.GD.ZS")
             ].sort_values("year")
             if not wb_sub.empty:
                 rd_val = float(wb_sub.iloc[-1]["value"])
+                rd_years.append(int(wb_sub.iloc[-1]["year"]))
+
         bud_val = 0.0
         if not bud_df.empty:
             b_sub = bud_df[bud_df["geo"] == code]["gni_share_pct"].dropna()
             if not b_sub.empty:
                 bud_val = float(b_sub.mean())
+
+        ax_x_val = (
+            float(r0["axis_x_ep_mean"])
+            if "axis_x_ep_mean" in r0.index and pd.notna(r0["axis_x_ep_mean"])
+            else float(r0["axis_x_mean"])
+        )
+        ax_y_val = (
+            float(r0["axis_y_ep_mean"])
+            if "axis_y_ep_mean" in r0.index and pd.notna(r0["axis_y_ep_mean"])
+            else float(r0["axis_y_mean"])
+        )
         rows.append(
             {
                 "country": code,
-                "axis_x": float(r0["axis_x_mean"]),
-                "axis_y": float(r0["axis_y_mean"]),
+                "axis_x": ax_x_val,
+                "axis_y": ax_y_val,
                 "llm_reg": float(r0["llm_reg_mean"]),
                 "rd_gdp": rd_val,
                 "budget_gni": bud_val,
             }
         )
     mat = pd.DataFrame(rows)
+    rd_yr_label = max(rd_years) if rd_years else 2025
     metrics = [
-        ("axis_x", "Ось X: Регул. (+)\nvs Рост (−)", "{:+.2f}"),
-        ("axis_y", "Ось Y: Федер. (+)\nvs Суверен. (−)", "{:+.2f}"),
+        ("axis_x", "Ось X (ЕП): Регул. (+)\nvs Рост (−)", "{:+.2f}"),
+        ("axis_y", "Ось Y (ЕП): Федер. (+)\nvs Суверен. (−)", "{:+.2f}"),
         ("llm_reg", "LLM-индекс\nрегуляторности", "{:+.2f}"),
-        ("rd_gdp", "Расходы на НИОКР\n(% ВВП, 2023)", "{:.2f}%"),
+        ("rd_gdp", f"Расходы на НИОКР\n(% ВВП, {rd_yr_label})", "{:.2f}%"),
         ("budget_gni", "Сальдо бюджета ЕС\n(% ВНД, ср.)", "{:+.2f}%"),
     ]
     countries = mat["country"].tolist()
@@ -1534,8 +1737,123 @@ def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path
     return _save_figure(fig, settings.figures_dir, "09_country_parallel_profile")
 
 
+def _plot_10_llm_stances_migration_tech(settings: AppSettings) -> tuple[Path, Path]:
+    """10_llm_stances_migration_tech: 2-panel LLM stance distributions by country."""
+    stances_path = settings.tables_dir / "llm_stances_by_country.csv"
+    df = pd.read_csv(stances_path, encoding="utf-8")
+
+    fig, (ax_mig, ax_tech) = plt.subplots(1, 2, figsize=(14.4, 6.2))
+    groups = [c for c in (*TARGET_COUNTRIES, EU_AGGREGATE)]
+
+    mig_order = [
+        ("restrictive_identity", "Ограничительная / идентичность", "#D55E00"),
+        ("security_border_control", "Безопасность и контроль границ", "#E69F00"),
+        ("economic_integration", "Экономическая интеграция", "#009E73"),
+        ("humanitarian_open", "Гуманитарная открытость", "#0072B2"),
+    ]
+    tech_order = [
+        ("warns_us_dependency", "Предупреждает о зависимости от США", "#D55E00"),
+        ("promotes_eu_autonomy", "Продвигает автономию ЕС", "#0072B2"),
+        ("favorable_to_us_capital", "Открытость к капиталу США", "#009E73"),
+    ]
+
+    def _draw_stacked(
+        ax: plt.Axes,
+        field_name: str,
+        stance_specs: list[tuple[str, str, str]],
+        title: str,
+    ) -> None:
+        sub = df[(df["field"] == field_name) & (df["stance"] != "not_applicable")].copy()
+        if sub.empty:
+            _draw_empty_notice(ax, f"Нет применимых данных для {field_name}")
+            return
+        present_groups = [g for g in groups if g in set(sub["country"])]
+        y_pos = np.arange(len(present_groups))
+        left = np.zeros(len(present_groups), dtype=float)
+        for stance_key, stance_ru, color in stance_specs:
+            vals = []
+            for g in present_groups:
+                match = sub[(sub["country"] == g) & (sub["stance"] == stance_key)]
+                val = float(match["share_applicable_pct"].iloc[0]) if not match.empty else 0.0
+                vals.append(val)
+            arr = np.asarray(vals, dtype=float)
+            ax.barh(
+                y_pos,
+                arr,
+                left=left,
+                color=color,
+                edgecolor="#FFFFFF",
+                linewidth=0.8,
+                height=0.58,
+                label=stance_ru,
+                zorder=3,
+            )
+            for yi, v, l0 in zip(y_pos, arr, left, strict=True):
+                if v >= 9.0:
+                    ax.text(
+                        l0 + v / 2.0,
+                        yi,
+                        f"{v:.0f}%",
+                        ha="center",
+                        va="center",
+                        fontsize=8.0,
+                        fontweight="bold",
+                        color="#FFFFFF",
+                        zorder=5,
+                    )
+            left = left + arr
+
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(
+            [country_label_ru(g) for g in present_groups],
+            fontsize=8.8,
+            fontweight="bold",
+        )
+        ax.invert_yaxis()
+        ax.set_xlim(0.0, 102.0)
+        ax.set_xlabel("Доля среди применимых документов, %")
+        ax.set_title(title, fontsize=10.8, pad=10)
+        ax.legend(
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.15),
+            ncol=2,
+            fontsize=7.7,
+        )
+
+    if df.empty:
+        _draw_empty_notice(ax_mig, "Нет данных в llm_stances_by_country.csv")
+        _draw_empty_notice(ax_tech, "Нет данных в llm_stances_by_country.csv")
+    else:
+        _draw_stacked(
+            ax_mig,
+            "migration_identity_stance",
+            mig_order,
+            "Позиция по миграции и идентичности (LLM)",
+        )
+        _draw_stacked(
+            ax_tech,
+            "us_tech_dependency_frame",
+            tech_order,
+            "Фрейм зависимости от бигтеха США (LLM)",
+        )
+
+    fig.suptitle(
+        "Распределение LLM-позиций по миграции и технологической зависимости от США",
+        fontsize=13.2,
+        fontweight="bold",
+        y=0.975,
+    )
+    fig.tight_layout(rect=(0.0, 0.16, 1.0, 0.92))
+    add_source_footer(
+        fig,
+        "Источник: LLM-аннотации (llm_stances_by_country.csv; "
+        "исключены документы с меткой not_applicable).",
+    )
+    return _save_figure(fig, settings.figures_dir, "10_llm_stances_migration_tech")
+
+
 def render_all_figures(settings: AppSettings) -> str:
-    """Render figures 01..09 in 300 DPI PNG + SVG using Political Analysis / Okabe-Ito styling."""
+    """Render figures 01..10 in 300 DPI PNG + SVG using Political Analysis / Okabe-Ito styling."""
     apply_academic_theme()
 
     specs: list[tuple[str, list[Path], Any]] = [
@@ -1597,6 +1915,11 @@ def render_all_figures(settings: AppSettings) -> str:
             [settings.tables_dir / "country_nlp_profile.csv"],
             _plot_09_country_parallel_profile,
         ),
+        (
+            "10_llm_stances_migration_tech",
+            [settings.tables_dir / "llm_stances_by_country.csv"],
+            _plot_10_llm_stances_migration_tech,
+        ),
     ]
 
     rendered = 0
@@ -1609,12 +1932,16 @@ def render_all_figures(settings: AppSettings) -> str:
         plot_fn(settings)
         rendered += 1
 
+    total_figs = len(specs)
     if skipped:
         return (
-            f"Rendered {rendered}/9 figure pairs in {settings.figures_dir} "
+            f"Rendered {rendered}/{total_figs} figure pairs in {settings.figures_dir} "
             f"(skipped: {'; '.join(skipped)})"
         )
-    return f"Rendered {rendered}/9 figure pairs (18 files PNG+SVG) in {settings.figures_dir}"
+    return (
+        f"Rendered {rendered}/{total_figs} figure pairs "
+        f"({rendered * 2} files PNG+SVG) in {settings.figures_dir}"
+    )
 
 
 def _format_macro_summary(settings: AppSettings) -> list[str]:
@@ -1735,7 +2062,10 @@ def _format_macro_summary(settings: AppSettings) -> list[str]:
         ai = _latest_es(geo, "isoc_eb_ai", "E_AI_TANY_PC_ENT")
         tfr_es = _latest_es(geo, "demo_find", "TOTFERRT")
         tfr_wb = _latest_wb(geo, "SP.DYN.TFRT.IN")
-        tfr = tfr_es if tfr_es != "—" else tfr_wb
+        if geo == EU_AGGREGATE and tfr_wb != "—":
+            tfr = tfr_wb
+        else:
+            tfr = tfr_es if tfr_es != "—" else tfr_wb
         fb = _latest_foreign_born(geo)
         ratio = _latest_gdp_gni(geo)
         bud = _budget_summary(geo)
@@ -1885,23 +2215,45 @@ def build_perplexity_brief(settings: AppSettings) -> str:
     lines.extend(
         [
             (
-                f"- **Ось X (Регулирование vs. Рост)**: Спирмен $\\rho = {cv_x.spearman_rho:.4f}$ "
+                f"- **Ось X (полный корпус, Регулирование vs. Рост)**: Спирмен "
+                f"$\\rho = {cv_x.spearman_rho:.4f}$ "
                 f"($p = {cv_x.spearman_p:.3e}$), Пирсон $r = {cv_x.pearson_r:.4f}$ "
                 f"($p = {cv_x.pearson_p:.3e}$), $n = {cv_x.n}$."
             ),
             (
-                f"- **Ось Y (Федерализм vs. Суверенитет)**: Спирмен "
+                f"- **Ось Y (полный корпус, Федерализм vs. Суверенитет)**: Спирмен "
                 f"$\\rho = {cv_y.spearman_rho:.4f}$ ($p = {cv_y.spearman_p:.3e}$), "
                 f"Пирсон $r = {cv_y.pearson_r:.4f}$ ($p = {cv_y.pearson_p:.3e}$), "
                 f"$n = {cv_y.n}$."
             ),
+        ]
+    )
+    if metrics.convergent_validity_ep is not None:
+        ep_cv_x = metrics.convergent_validity_ep.axis_x_vs_llm_reg
+        ep_cv_y = metrics.convergent_validity_ep.axis_y_vs_llm_fed
+        lines.extend(
+            [
+                (
+                    f"- **Ось X (только речи ЕП)**: Спирмен $\\rho = {ep_cv_x.spearman_rho:.4f}$ "
+                    f"($p = {ep_cv_x.spearman_p:.3e}$), Пирсон $r = {ep_cv_x.pearson_r:.4f}$ "
+                    f"($p = {ep_cv_x.pearson_p:.3e}$), $n = {ep_cv_x.n}$."
+                ),
+                (
+                    f"- **Ось Y (только речи ЕП)**: Спирмен $\\rho = {ep_cv_y.spearman_rho:.4f}$ "
+                    f"($p = {ep_cv_y.spearman_p:.3e}$), Пирсон $r = {ep_cv_y.pearson_r:.4f}$ "
+                    f"($p = {ep_cv_y.pearson_p:.3e}$), $n = {ep_cv_y.n}$."
+                ),
+            ]
+        )
+    lines.extend(
+        [
             (
-                f"- **Краскел–Уоллис по странам**: Ось X $H = {kw_x.h_stat:.3f}$ "
+                f"- **Краскел–Уоллис по 5 странам ЕП**: Ось X $H = {kw_x.h_stat:.3f}$ "
                 f"($p = {kw_x.p_value:.3e}$); Ось Y $H = {kw_y.h_stat:.3f}$ "
                 f"($p = {kw_y.p_value:.3e}$)."
             ),
             (
-                f"- **Кластеризация UMAP + HDBSCAN**: кластеров "
+                f"- **Кластеризация UMAP + HDBSCAN (500 речей ЕП)**: кластеров "
                 f"**{metrics.clustering.n_clusters}**, шум **{metrics.clustering.n_noise}** "
                 f"(**{metrics.clustering.noise_pct:.2f}%**)."
             ),
@@ -1973,7 +2325,57 @@ def build_perplexity_brief(settings: AppSettings) -> str:
     lines.extend(_format_macro_summary(settings))
     lines.extend(_format_council_summary(settings))
 
-    # Section 5: 15-20 verbatim quotes from evidence_quotes.csv (or summary_report.json).
+    # LLM stances and EP political groups
+    stances_path = settings.tables_dir / "llm_stances_by_country.csv"
+    if stances_path.exists():
+        st_df = pd.read_csv(stances_path, encoding="utf-8")
+        st_app = st_df[st_df["stance"] != "not_applicable"]
+        if not st_app.empty:
+            lines.extend(
+                [
+                    "### Позиции LLM по миграции и технологической зависимости от США",
+                    "",
+                    "| Поле | Страна | Позиция (stance) | N | Доля (примен.), % |",
+                    "| :--- | :---: | :--- | :---: | :---: |",
+                ]
+            )
+            for _, r in st_app.sort_values(
+                ["field", "country", "share_applicable_pct"], ascending=[True, True, False]
+            ).iterrows():
+                lines.append(
+                    f"| `{r['field']}` | `{r['country']}` | `{r['stance']}` | "
+                    f"{int(r['count'])} | {float(r['share_applicable_pct']):.1f}% |"
+                )
+            lines.append("")
+
+    pg_path = settings.tables_dir / "ep_political_group_profile.csv"
+    if pg_path.exists():
+        pg_df = pd.read_csv(pg_path, encoding="utf-8")
+        if not pg_df.empty:
+            lines.extend(
+                [
+                    "### Топ политических фракций ЕП по странам (`ep_political_group_profile.csv`)",
+                    "",
+                    "| Страна | Фракция | N | Доля, % | Ось X (ЕП) | Ось Y (ЕП) | "
+                    "LLM Рег. | LLM Фед. |",
+                    "| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+                ]
+            )
+            for c_code in TARGET_COUNTRIES:
+                top_pg = pg_df[pg_df["country"] == c_code].sort_values(
+                    "n_docs", ascending=False
+                ).head(3)
+                for _, r in top_pg.iterrows():
+                    lines.append(
+                        f"| `{r['country']}` | {r['political_group']} | {int(r['n_docs'])} | "
+                        f"{float(r['share_country_pct']):.1f}% | "
+                        f"{float(r['axis_x_ep_mean']):+.3f} | "
+                        f"{float(r['axis_y_ep_mean']):+.3f} | {float(r['llm_reg_mean']):+.3f} | "
+                        f"{float(r['llm_fed_mean']):+.3f} |"
+                    )
+            lines.append("")
+
+    # Section 5: 24 stratified verbatim quotes from evidence_quotes.csv (or summary_report.json).
     quotes_path = settings.tables_dir / "evidence_quotes.csv"
     quote_rows: list[dict[str, Any]] = []
     if quotes_path.exists():
@@ -1989,7 +2391,7 @@ def build_perplexity_brief(settings: AppSettings) -> str:
         if doc_id and doc_id not in seen_ids:
             seen_ids.add(doc_id)
             unique_quotes.append(q)
-        if len(unique_quotes) >= 20:
+        if len(unique_quotes) >= 24:
             break
 
     lines.extend(
@@ -2020,22 +2422,26 @@ def build_perplexity_brief(settings: AppSettings) -> str:
         [
             "## 6. Сформированные визуализации (`outputs/figures/`)",
             "",
-            "- `01_discursive_axes_scatter.{png,svg}` — Позиционирование стран и EU27 по осям X/Y",
-            "- `02_umap_clusters.{png,svg}` — Семантическая карта UMAP + HDBSCAN + метки c-TF-IDF",
-            "- `03_council_coalitions_network.{png,svg}` — Backbone-граф Совета ЕС (q >= 0.85)",
+            "- `01_discursive_axes_scatter.{png,svg}` — Позиционирование стран (общая + ЕП)",
+            "- `02_umap_clusters.{png,svg}` — Карта UMAP + HDBSCAN (500 речей ЕП, c-TF-IDF)",
+            "- `03_council_coalitions_network.{png,svg}` — Совет ЕС (QMV) vs сплочённость ЕП-10",
             "- `04_eu_budget_net_balances.{png,svg}` — Операционное сальдо бюджета ЕС (2015–2025)",
-            "- `05_demography_migration_replacement.{png,svg}` — Демография, миграция и убежище",
-            "- `06_tech_tax_paradox.{png,svg}` — НИОКР (% ВВП) и искажение ВВП/ВНД Ирландии",
+            "- `05_demography_migration_replacement.{png,svg}` — Демография (СКР 1.34) и убежище",
+            "- `06_tech_tax_paradox.{png,svg}` — Налоги, НИОКР (2025), ИИ и ВВП/ВНД Ирландии",
             "- `07_nlp_validation.{png,svg}` — Конвергентная валидация и скобки Холма по оси Y",
-            "- `08_council_clustermap.{png,svg}` — Тепловая карта коалиций Совета ЕС (27×27, Ward)",
-            "- `09_country_parallel_profile.{png,svg}` — Параллельные координаты 5 стран (z-шкала)",
+            "- `08_council_clustermap.{png,svg}` — Тепловая карта коалиций Совета ЕС (27×27)",
+            "- `09_country_parallel_profile.{png,svg}` — Профиль 5 стран (шкала ЕП и НИОКР 2025)",
+            "- `10_llm_stances_migration_tech.{png,svg}` — Позиции LLM (миграция и бигтех США)",
             "",
             "## 7. Генерация дополнительных графиков по таблицам (для Perplexity)",
             "",
             "Все вычисленные таблицы доступны в `outputs/tables/*.csv`. На их основе можно "
             "самостоятельно построить дополнительные визуализации:",
-            "- `outputs/tables/country_nlp_profile.csv` — профили стран по осям X/Y и LLM",
-            "- `outputs/tables/umap_clusters.csv` — 2D UMAP-координаты 615 документов и кластеры",
+            "- `outputs/tables/corpus_scored.csv` — пообъектные оценки 615 документов (без текста)",
+            "- `outputs/tables/llm_stances_by_country.csv` — позиции LLM (миграция и бигтех)",
+            "- `outputs/tables/ep_political_group_profile.csv` — профиль ЕП по фракциям",
+            "- `outputs/tables/country_nlp_profile.csv` — профили стран (общая + ЕП шкалы)",
+            "- `outputs/tables/umap_clusters.csv` — 2D UMAP-координаты 500 речей ЕП и кластеры",
             "- `outputs/tables/council_alliances.csv` — матрица коалиций Совета ЕС 27×27",
             "- `outputs/tables/council_country_stats.csv` — доля QMV и % согласия с большинством",
             "- `outputs/tables/ep10_cohesion.csv` — сплочённость делегаций в ЕП 10-го созыва",

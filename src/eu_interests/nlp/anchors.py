@@ -1,4 +1,6 @@
-"""Anchor phrases and cosine axis projection (TICKET-05)."""
+"""Anchor phrases and cosine axis projection (TICKET-05, TICKET-07)."""
+
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -159,3 +161,77 @@ def score_documents_on_axes(
     axis_x = compute_anchor_scores(doc_embeddings, anchors["x_pos"], anchors["x_neg"])
     axis_y = compute_anchor_scores(doc_embeddings, anchors["y_pos"], anchors["y_neg"])
     return axis_x, axis_y
+
+
+@dataclass(frozen=True)
+class DualAnchorScores:
+    """Raw cosine differences plus global and EP-only z-standardized axis scores."""
+
+    raw_x: np.ndarray
+    raw_y: np.ndarray
+    z_all_x: np.ndarray
+    z_all_y: np.ndarray
+    z_ep_x: np.ndarray
+    z_ep_y: np.ndarray
+
+
+def build_dual_scores_from_raw(
+    raw_x: np.ndarray,
+    raw_y: np.ndarray,
+    ep_mask: np.ndarray,
+) -> DualAnchorScores:
+    """Standardize raw axis scores across all documents and strictly within EP speeches."""
+    rx = np.asarray(raw_x, dtype=np.float64)
+    ry = np.asarray(raw_y, dtype=np.float64)
+    mask = np.asarray(ep_mask, dtype=bool)
+    if rx.shape != ry.shape or rx.shape != mask.shape:
+        raise ValueError("raw_x, raw_y, and ep_mask must share the exact same 1D shape.")
+
+    z_all_x = zscore_standardize(rx)
+    z_all_y = zscore_standardize(ry)
+
+    z_ep_x = np.full(rx.shape, np.nan, dtype=np.float64)
+    z_ep_y = np.full(ry.shape, np.nan, dtype=np.float64)
+    if np.any(mask):
+        z_ep_x[mask] = zscore_standardize(rx[mask])
+        z_ep_y[mask] = zscore_standardize(ry[mask])
+
+    return DualAnchorScores(
+        raw_x=rx,
+        raw_y=ry,
+        z_all_x=z_all_x,
+        z_all_y=z_all_y,
+        z_ep_x=z_ep_x,
+        z_ep_y=z_ep_y,
+    )
+
+
+def compute_dual_anchor_scores(
+    doc_embeddings: np.ndarray,
+    pos_x_embs: np.ndarray,
+    neg_x_embs: np.ndarray,
+    pos_y_embs: np.ndarray,
+    neg_y_embs: np.ndarray,
+    ep_mask: np.ndarray,
+) -> DualAnchorScores:
+    """Compute raw, global-z, and EP-only-z axis projections from precomputed anchor vectors."""
+    raw_x = compute_raw_anchor_scores(doc_embeddings, pos_x_embs, neg_x_embs)
+    raw_y = compute_raw_anchor_scores(doc_embeddings, pos_y_embs, neg_y_embs)
+    return build_dual_scores_from_raw(raw_x, raw_y, ep_mask)
+
+
+def score_documents_dual_axes(
+    doc_embeddings: np.ndarray,
+    ep_mask: np.ndarray,
+    settings: AppSettings,
+) -> DualAnchorScores:
+    """Embed anchor phrases on CUDA and compute raw, global-z, and EP-only-z axis scores."""
+    anchors = embed_anchor_phrases(settings)
+    return compute_dual_anchor_scores(
+        doc_embeddings,
+        anchors["x_pos"],
+        anchors["x_neg"],
+        anchors["y_pos"],
+        anchors["y_neg"],
+        ep_mask,
+    )

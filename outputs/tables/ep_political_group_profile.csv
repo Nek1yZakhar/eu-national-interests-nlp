@@ -1,0 +1,44 @@
+country,political_group,n_docs,share_country_pct,axis_x_ep_mean,axis_y_ep_mean,llm_reg_mean,llm_fed_mean
+FR,Renew Europe Group,23,23.0,0.0398,0.1827,0.087,0.2826
+FR,Identity and Democracy Group,20,20.0,-0.0104,-0.326,0.015,-0.625
+FR,Group of the Greens/European Free Alliance,15,15.0,0.026,-0.0844,0.3467,0.2333
+FR,Patriots for Europe Group,13,13.0,-0.319,-0.5637,-0.1154,-0.5308
+FR,Group of the European People's Party (Christian Democrats),7,7.0,-0.2308,0.5479,0.0714,0.3143
+FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,7,7.0,0.5849,0.083,0.2857,0.5286
+FR,Europe of Nations and Freedom Group,5,5.0,0.2629,0.5505,0.125,-0.625
+FR,The Left group in the European Parliament - GUE/NGL,4,4.0,-0.1656,0.2654,0.325,0.15
+FR,Non-attached Members,3,3.0,-0.1281,0.0031,-0.2333,-0.4667
+FR,Group of the European United Left - Nordic Green Left,2,2.0,1.4464,-0.707,0.65,0.35
+FR,Europe of Sovereign Nations Group,1,1.0,0.0993,-0.2687,-0.8,-0.7
+IE,The Left group in the European Parliament - GUE/NGL,39,39.0,0.156,-0.6261,0.1692,-0.3205
+IE,Group of the European People's Party (Christian Democrats),28,28.0,-0.3682,0.1799,-0.0857,0.3643
+IE,Renew Europe Group,22,22.0,0.3416,-0.6275,0.1136,0.2273
+IE,Group of the Greens/European Free Alliance,5,5.0,-0.0294,-0.0521,0.12,0.16
+IE,Confederal Group of the European United Left - Nordic Green Left,2,2.0,0.6888,0.0795,0.7,0.45
+IE,Group of the European United Left - Nordic Green Left,2,2.0,-0.0585,-0.7584,0.0,-0.65
+IE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,2,2.0,-0.6784,-0.1171,0.0,0.55
+BE,Group of the European People's Party (Christian Democrats),23,23.0,0.4829,-0.1527,0.1609,0.3957
+BE,European Conservatives and Reformists Group,22,22.0,-0.3775,0.2668,-0.0182,-0.0091
+BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,17,17.0,0.2296,-0.1933,0.0412,0.2412
+BE,Renew Europe Group,14,14.0,-0.0621,0.0555,0.0929,0.3786
+BE,The Left group in the European Parliament - GUE/NGL,7,7.0,-0.441,-0.3483,0.2286,-0.6
+BE,Patriots for Europe Group,5,5.0,-0.6867,-0.9078,-0.46,-0.66
+BE,Group of the Greens/European Free Alliance,4,4.0,-0.1088,-0.0513,0.25,0.5
+BE,Identity and Democracy Group,4,4.0,-0.2263,-0.9909,-0.1,-0.725
+BE,Group of the European United Left - Nordic Green Left,3,3.0,-0.3869,0.3598,0.4333,0.0
+BE,Group of the Alliance of Liberals and Democrats for Europe,1,1.0,-2.3045,2.7609,-0.7,0.6
+AT,Group of the European People's Party (Christian Democrats),41,41.0,-0.3008,0.2613,-0.0171,0.2927
+AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,28,28.0,0.0749,0.3875,0.2429,0.5214
+AT,Group of the Greens/European Free Alliance,8,8.0,-0.0704,0.4748,0.0875,0.2875
+AT,Patriots for Europe Group,8,8.0,-0.1648,-0.6996,-0.4875,-0.7
+AT,Renew Europe Group,8,8.0,-0.2837,0.6015,-0.225,0.625
+AT,Identity and Democracy Group,5,5.0,0.1836,-0.4109,-0.06,-0.48
+AT,Europe of Nations and Freedom Group,1,1.0,0.3164,-0.0159,0.2,-0.7
+AT,Group of the Alliance of Liberals and Democrats for Europe,1,1.0,1.1557,0.2404,0.0,0.0
+EE,Renew Europe Group,41,41.0,0.1773,0.476,-0.0475,0.3425
+EE,Group of the European People's Party (Christian Democrats),17,17.0,-0.4533,0.5983,-0.1706,0.4235
+EE,Identity and Democracy Group,17,17.0,-0.0569,-0.0795,-0.1059,-0.4471
+EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,15,15.0,0.8438,0.1639,0.0533,0.36
+EE,European Conservatives and Reformists Group,5,5.0,-0.5958,-0.6315,-0.48,-0.46
+EE,Group of the Greens/European Free Alliance,4,4.0,0.532,-0.9542,0.075,0.1
+EE,Group of the Alliance of Liberals and Democrats for Europe,1,1.0,1.3484,0.2843,0.0,0.3

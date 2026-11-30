@@ -1,616 +1,501 @@
-doc_id,source,country,umap_x,umap_y,cluster_id,cluster_label
-ep_FR_220119-18-11,plenary_ep,FR,1.1131267547607422,-0.130385622382164,0,european_president_europe
-ep_FR_231018-30-14,plenary_ep,FR,0.5954678654670715,-0.3054923713207245,0,european_president_europe
-ep_FR_250616-22-34,plenary_ep,FR,2.2948086261749268,4.297268867492676,0,european_president_europe
-ep_FR_250212-13-42,plenary_ep,FR,0.23302218317985535,1.8759112358093262,0,european_president_europe
-ep_FR_211213-15-7,plenary_ep,FR,0.8258576989173889,-0.3368014395236969,0,european_president_europe
-ep_FR_240207-21-9,plenary_ep,FR,0.43553435802459717,-0.24747785925865173,0,european_president_europe
-ep_FR_260120-2-51,plenary_ep,FR,0.6617177128791809,-0.21785680949687958,0,european_president_europe
-ep_FR_260428-36-11,plenary_ep,FR,1.1309789419174194,-0.18380369246006012,0,european_president_europe
-ep_FR_240228-40-16,plenary_ep,FR,2.1191935539245605,0.04497424513101578,0,european_president_europe
-ep_FR_190326-4-11,plenary_ep,FR,1.5410079956054688,0.1376093178987503,0,european_president_europe
-ep_FR_251126-29-10,plenary_ep,FR,1.8518315553665161,1.1870923042297363,0,european_president_europe
-ep_FR_230509-7-5,plenary_ep,FR,1.1061127185821533,3.3916656970977783,0,european_president_europe
-ep_FR_260210-24-14,plenary_ep,FR,0.7818512320518494,-0.3602348566055298,0,european_president_europe
-ep_FR_231018-30-9,plenary_ep,FR,0.34434792399406433,-0.2774258852005005,0,european_president_europe
-ep_FR_211214-3-44,plenary_ep,FR,1.1329635381698608,-0.1891019344329834,0,european_president_europe
-ep_FR_211122-16-7,plenary_ep,FR,0.08888798207044601,1.699480414390564,0,european_president_europe
-ep_FR_220324-2-37,plenary_ep,FR,1.6265430450439453,3.5854039192199707,0,european_president_europe
-ep_FR_260211-22-6,plenary_ep,FR,2.55593204498291,3.6358165740966797,0,european_president_europe
-ep_FR_251217-21-89,plenary_ep,FR,-1.0936264991760254,1.541709065437317,0,european_president_europe
-ep_FR_210428-19-13,plenary_ep,FR,0.6857691407203674,-0.3569355905056,0,european_president_europe
-ep_FR_210209-3-21,plenary_ep,FR,2.0734245777130127,2.996975898742676,0,european_president_europe
-ep_FR_260429-35-38,plenary_ep,FR,0.09984376281499863,-0.07508430629968643,0,european_president_europe
-ep_FR_241023-20-30,plenary_ep,FR,0.06116233766078949,-0.07822848856449127,0,european_president_europe
-ep_FR_210324-25-5,plenary_ep,FR,0.0860305204987526,2.885460138320923,0,european_president_europe
-ep_FR_260707-33-48,plenary_ep,FR,2.0563175678253174,0.025552725419402122,0,european_president_europe
-ep_FR_230201-8-24,plenary_ep,FR,-1.9653021097183228,1.09452223777771,0,european_president_europe
-ep_FR_210325-8-18,plenary_ep,FR,-1.3856353759765625,2.6684353351593018,0,european_president_europe
-ep_FR_210913-15-3,plenary_ep,FR,0.5445843935012817,2.7160632610321045,0,european_president_europe
-ep_FR_240205-18-4,plenary_ep,FR,-2.6169323921203613,1.9459508657455444,0,european_president_europe
-ep_FR_220518-18-9,plenary_ep,FR,-2.2861106395721436,2.9281084537506104,0,european_president_europe
-ep_FR_251215-16-9,plenary_ep,FR,1.9099061489105225,4.6381072998046875,0,european_president_europe
-ep_FR_200708-21-6,plenary_ep,FR,0.6721688508987427,2.6759488582611084,0,european_president_europe
-ep_FR_210120-12-6,plenary_ep,FR,1.8508882522583008,2.8028619289398193,0,european_president_europe
-ep_FR_190328-4-13,plenary_ep,FR,-0.1196783185005188,2.3231661319732666,0,european_president_europe
-ep_FR_190212-6-10,plenary_ep,FR,0.32830506563186646,1.9951393604278564,0,european_president_europe
-ep_FR_200915-4-25,plenary_ep,FR,-2.4257729053497314,2.1690027713775635,0,european_president_europe
-ep_FR_190417-6-13,plenary_ep,FR,-0.4663870632648468,2.3003289699554443,0,european_president_europe
-ep_FR_231017-26-16,plenary_ep,FR,-2.523822069168091,3.3759729862213135,0,european_president_europe
-ep_FR_231122-29-37,plenary_ep,FR,-1.2052676677703857,1.532391905784607,0,european_president_europe
-ep_FR_210518-4-23,plenary_ep,FR,-2.1024904251098633,1.1579210758209229,0,european_president_europe
-ep_FR_221003-9-10,plenary_ep,FR,0.45704278349876404,2.749117374420166,0,european_president_europe
-ep_FR_220704-14-19,plenary_ep,FR,-1.9721542596817017,1.1054006814956665,0,european_president_europe
-ep_FR_260708-29-41,plenary_ep,FR,-0.4031146466732025,1.1683781147003174,0,european_president_europe
-ep_FR_221003-9-32,plenary_ep,FR,0.6335431933403015,2.6484217643737793,0,european_president_europe
-ep_FR_211214-16-1,plenary_ep,FR,-1.4523448944091797,2.550693988800049,0,european_president_europe
-ep_FR_230117-3-28,plenary_ep,FR,0.9255574941635132,3.3531975746154785,0,european_president_europe
-ep_FR_211124-9-29,plenary_ep,FR,0.278716117143631,2.712850332260132,0,european_president_europe
-ep_FR_260210-26-85,plenary_ep,FR,-1.7912013530731201,1.1252367496490479,0,european_president_europe
-ep_FR_250401-22-16,plenary_ep,FR,-0.7819811701774597,2.4121479988098145,0,european_president_europe
-ep_FR_250122-13-58,plenary_ep,FR,-0.2994866967201233,1.7138748168945312,0,european_president_europe
-ep_FR_201124-4-9,plenary_ep,FR,0.9619205594062805,0.13944190740585327,0,european_president_europe
-ep_FR_221017-11-14,plenary_ep,FR,3.041623592376709,4.150984764099121,0,european_president_europe
-ep_FR_220705-29-40,plenary_ep,FR,0.763776421546936,4.797378063201904,0,european_president_europe
-ep_FR_241023-15-34,plenary_ep,FR,0.7644866108894348,3.903348445892334,0,european_president_europe
-ep_FR_211110-14-13,plenary_ep,FR,2.591658115386963,1.8361915349960327,0,european_president_europe
-ep_FR_220606-18-8,plenary_ep,FR,1.0627214908599854,2.6741912364959717,0,european_president_europe
-ep_FR_250122-16-27,plenary_ep,FR,2.232391357421875,3.3303239345550537,0,european_president_europe
-ep_FR_250522-2-6,plenary_ep,FR,1.3471230268478394,3.253781318664551,0,european_president_europe
-ep_FR_210607-19-5,plenary_ep,FR,1.9603344202041626,2.7384512424468994,0,european_president_europe
-ep_FR_241008-10-49,plenary_ep,FR,0.7278997302055359,3.6922459602355957,0,european_president_europe
-ep_FR_250505-22-23,plenary_ep,FR,2.2048544883728027,3.815768241882324,0,european_president_europe
-ep_FR_191022-18-23,plenary_ep,FR,2.113882541656494,3.1219611167907715,0,european_president_europe
-ep_FR_220623-3-6,plenary_ep,FR,2.6827681064605713,1.9022455215454102,0,european_president_europe
-ep_FR_200723-8-8,plenary_ep,FR,1.3456000089645386,2.649482488632202,0,european_president_europe
-ep_FR_220309-17-5,plenary_ep,FR,2.8028695583343506,1.8864216804504395,0,european_president_europe
-ep_FR_211124-13-20,plenary_ep,FR,0.7184439897537231,4.644193172454834,0,european_president_europe
-ep_FR_210608-6-9,plenary_ep,FR,1.7034132480621338,2.6686887741088867,0,european_president_europe
-ep_FR_250310-19-24,plenary_ep,FR,2.0006887912750244,3.040433406829834,0,european_president_europe
-ep_FR_211020-17-7,plenary_ep,FR,2.781801223754883,1.92234468460083,0,european_president_europe
-ep_FR_240115-15-6,plenary_ep,FR,1.3597010374069214,4.897270679473877,0,european_president_europe
-ep_FR_250210-13-15,plenary_ep,FR,1.8505898714065552,2.5010361671447754,0,european_president_europe
-ep_FR_221004-23-11,plenary_ep,FR,2.3722918033599854,3.996900796890259,0,european_president_europe
-ep_FR_251007-2-20,plenary_ep,FR,1.2117005586624146,1.9997658729553223,0,european_president_europe
-ep_FR_241009-11-18,plenary_ep,FR,2.616551637649536,2.2312748432159424,0,european_president_europe
-ep_FR_191216-15-14,plenary_ep,FR,2.5866506099700928,1.6124985218048096,0,european_president_europe
-ep_FR_230117-18-4,plenary_ep,FR,0.30055803060531616,0.6537222862243652,0,european_president_europe
-ep_FR_240919-17-3,plenary_ep,FR,-1.3723218441009521,0.7710291743278503,0,european_president_europe
-ep_FR_250709-3-36,plenary_ep,FR,0.15802662074565887,2.535989999771118,0,european_president_europe
-ep_FR_250312-18-14,plenary_ep,FR,0.9800168871879578,2.717607021331787,0,european_president_europe
-ep_FR_250910-2-10,plenary_ep,FR,-0.02986917272210121,3.548532724380493,0,european_president_europe
-ep_FR_190716-16-10,plenary_ep,FR,-2.157862424850464,2.7728586196899414,0,european_president_europe
-ep_FR_220913-3-7,plenary_ep,FR,1.0025874376296997,4.625262260437012,0,european_president_europe
-ep_FR_190312-53-10,plenary_ep,FR,-0.04517999663949013,0.18288114666938782,0,european_president_europe
-ep_FR_250211-2-30,plenary_ep,FR,0.21016289293766022,3.419801712036133,0,european_president_europe
-ep_FR_200310-4-70,plenary_ep,FR,0.40174707770347595,2.814917802810669,0,european_president_europe
-ep_FR_191125-14-3,plenary_ep,FR,1.5455875396728516,3.727400302886963,0,european_president_europe
-ep_FR_230612-22-23,plenary_ep,FR,0.6468786001205444,3.7007241249084473,0,european_president_europe
-ep_FR_250521-13-17,plenary_ep,FR,-1.2359113693237305,1.9022365808486938,0,european_president_europe
-ep_FR_230118-9-15,plenary_ep,FR,1.2847400903701782,3.253650188446045,0,european_president_europe
-ep_FR_190916-18-11,plenary_ep,FR,-0.9686699509620667,2.122091293334961,0,european_president_europe
-ep_FR_201006-11-28,plenary_ep,FR,0.7830187678337097,4.276682376861572,0,european_president_europe
-ep_FR_251020-16-4,plenary_ep,FR,1.1770893335342407,-0.16178373992443085,0,european_president_europe
-ep_FR_241008-10-31,plenary_ep,FR,0.7131765484809875,3.7598955631256104,0,european_president_europe
-ep_FR_250521-16-7,plenary_ep,FR,0.6001275777816772,4.855032444000244,0,european_president_europe
-ep_FR_251126-21-21,plenary_ep,FR,-0.8128264546394348,3.3880796432495117,0,european_president_europe
-ep_FR_251125-2-65,plenary_ep,FR,-1.3588135242462158,3.4439172744750977,0,european_president_europe
-ep_FR_250709-25-12,plenary_ep,FR,-0.008199692703783512,3.652618408203125,0,european_president_europe
-ep_FR_231004-23-12,plenary_ep,FR,-0.19302384555339813,3.721717596054077,0,european_president_europe
-ep_FR_250401-21-31,plenary_ep,FR,-2.202376365661621,3.596327543258667,0,european_president_europe
-ep_FR_191217-29-34,plenary_ep,FR,1.8384215831756592,4.8146820068359375,0,european_president_europe
-ep_IE_250910-31-44,plenary_ep,IE,0.22346116602420807,-0.013768436387181282,0,european_president_europe
-ep_IE_230419-23-10,plenary_ep,IE,1.842844843864441,1.2431600093841553,0,european_president_europe
-ep_IE_220915-9-22,plenary_ep,IE,1.367068886756897,2.2357563972473145,0,european_president_europe
-ep_IE_251022-3-11,plenary_ep,IE,3.0433545112609863,4.396451950073242,0,european_president_europe
-ep_IE_260429-36-41,plenary_ep,IE,0.7474366426467896,-0.4170626699924469,0,european_president_europe
-ep_IE_241024-3-62,plenary_ep,IE,2.5592150688171387,4.345476150512695,0,european_president_europe
-ep_IE_221124-2-22,plenary_ep,IE,1.3033432960510254,0.7731438875198364,0,european_president_europe
-ep_IE_220503-3-32,plenary_ep,IE,2.2505412101745605,-0.10487473756074905,0,european_president_europe
-ep_IE_200212-37-35,plenary_ep,IE,1.2338297367095947,0.9978007674217224,0,european_president_europe
-ep_IE_240312-31-23,plenary_ep,IE,0.21900366246700287,-0.2762283682823181,0,european_president_europe
-ep_IE_201214-24-31,plenary_ep,IE,1.4640140533447266,2.187439203262329,0,european_president_europe
-ep_IE_260519-26-9,plenary_ep,IE,2.300506591796875,-0.09531839191913605,0,european_president_europe
-ep_IE_210706-4-9,plenary_ep,IE,1.4106357097625732,4.112961292266846,0,european_president_europe
-ep_IE_221124-3-27,plenary_ep,IE,1.6333845853805542,3.356191396713257,0,european_president_europe
-ep_IE_231019-5-9,plenary_ep,IE,2.285733461380005,4.499844551086426,0,european_president_europe
-ep_IE_260429-36-21,plenary_ep,IE,0.6574319005012512,-0.40655821561813354,0,european_president_europe
-ep_IE_230510-77-24,plenary_ep,IE,0.7823622822761536,-0.49034446477890015,0,european_president_europe
-ep_IE_220609-18-17,plenary_ep,IE,1.2470340728759766,4.291975498199463,0,european_president_europe
-ep_IE_260311-24-9,plenary_ep,IE,0.7264408469200134,-0.47808730602264404,0,european_president_europe
-ep_IE_230314-3-38,plenary_ep,IE,2.155132532119751,0.27313002943992615,0,european_president_europe
-ep_IE_221018-22-44,plenary_ep,IE,1.407421350479126,0.577273428440094,0,european_president_europe
-ep_IE_251124-13-36,plenary_ep,IE,-1.5443984270095825,0.8099029660224915,0,european_president_europe
-ep_IE_221121-17-22,plenary_ep,IE,2.2636361122131348,2.856081962585449,0,european_president_europe
-ep_IE_230614-24-47,plenary_ep,IE,1.2786157131195068,2.0790598392486572,0,european_president_europe
-ep_IE_221109-17-4,plenary_ep,IE,1.572683572769165,0.715868353843689,0,european_president_europe
-ep_IE_220323-23-8,plenary_ep,IE,2.2468221187591553,1.8300591707229614,0,european_president_europe
-ep_IE_241009-14-13,plenary_ep,IE,-0.4563702940940857,0.7722967267036438,0,european_president_europe
-ep_IE_220706-24-21,plenary_ep,IE,-1.1629998683929443,3.017420768737793,0,european_president_europe
-ep_IE_240229-23-11,plenary_ep,IE,-2.1058874130249023,1.2685484886169434,0,european_president_europe
-ep_IE_230711-42-14,plenary_ep,IE,-1.4600822925567627,2.472864866256714,0,european_president_europe
-ep_IE_251126-21-25,plenary_ep,IE,-1.0554711818695068,3.0866141319274902,0,european_president_europe
-ep_IE_210308-20-27,plenary_ep,IE,0.889449954032898,3.912832021713257,0,european_president_europe
-ep_IE_241008-4-58,plenary_ep,IE,-2.9327781200408936,2.5904688835144043,0,european_president_europe
-ep_IE_240313-44-39,plenary_ep,IE,-2.9858644008636475,2.7172882556915283,0,european_president_europe
-ep_IE_230713-18-10,plenary_ep,IE,-2.087867259979248,1.3139233589172363,0,european_president_europe
-ep_IE_230315-29-18,plenary_ep,IE,-0.5826482176780701,1.4798187017440796,0,european_president_europe
-ep_IE_211110-19-4,plenary_ep,IE,-1.7179303169250488,0.880252480506897,0,european_president_europe
-ep_IE_190415-19-9,plenary_ep,IE,1.9061979055404663,1.9050633907318115,0,european_president_europe
-ep_IE_241022-3-8,plenary_ep,IE,-2.9540793895721436,2.548943042755127,0,european_president_europe
-ep_IE_230417-20-4,plenary_ep,IE,-1.1034069061279297,3.498504400253296,0,european_president_europe
-ep_IE_210914-8-8,plenary_ep,IE,-2.4457335472106934,1.813525915145874,0,european_president_europe
-ep_IE_191023-7-109,plenary_ep,IE,-2.401638984680176,2.0047266483306885,0,european_president_europe
-ep_IE_221213-30-37,plenary_ep,IE,-3.0116302967071533,2.6749255657196045,0,european_president_europe
-ep_IE_241125-12-6,plenary_ep,IE,-2.126525640487671,1.4494844675064087,0,european_president_europe
-ep_IE_240424-41-15,plenary_ep,IE,1.6938139200210571,2.403050422668457,0,european_president_europe
-ep_IE_230417-15-90,plenary_ep,IE,0.856535017490387,4.059481143951416,0,european_president_europe
-ep_IE_210608-12-7,plenary_ep,IE,-2.693308115005493,1.9168496131896973,0,european_president_europe
-ep_IE_201125-6-60,plenary_ep,IE,-0.7032866477966309,3.081998825073242,0,european_president_europe
-ep_IE_191009-14-68,plenary_ep,IE,-1.1231919527053833,3.311715841293335,0,european_president_europe
-ep_IE_220308-9-77,plenary_ep,IE,-2.4886457920074463,3.258448839187622,0,european_president_europe
-ep_IE_200129-26-13,plenary_ep,IE,1.2401641607284546,3.901076078414917,0,european_president_europe
-ep_IE_241009-12-35,plenary_ep,IE,2.9917964935302734,4.446126461029053,0,european_president_europe
-ep_IE_250521-14-25,plenary_ep,IE,1.110280990600586,1.9780141115188599,0,european_president_europe
-ep_IE_190211-13-13,plenary_ep,IE,2.4577908515930176,1.85201096534729,0,european_president_europe
-ep_IE_250506-22-56,plenary_ep,IE,2.3278048038482666,3.772252321243286,0,european_president_europe
-ep_IE_230509-31-22,plenary_ep,IE,1.7901239395141602,2.9783852100372314,0,european_president_europe
-ep_IE_220404-14-17,plenary_ep,IE,2.85968279838562,1.9390811920166016,0,european_president_europe
-ep_IE_211213-24-7,plenary_ep,IE,1.3725569248199463,4.884034633636475,0,european_president_europe
-ep_IE_190418-5-4,plenary_ep,IE,1.4771873950958252,3.958008050918579,0,european_president_europe
-ep_IE_240312-34-5,plenary_ep,IE,0.5311163663864136,4.11479377746582,0,european_president_europe
-ep_IE_231213-26-10,plenary_ep,IE,2.9342663288116455,4.474478244781494,0,european_president_europe
-ep_IE_231213-26-23,plenary_ep,IE,3.0271666049957275,4.410075664520264,0,european_president_europe
-ep_IE_260309-18-21,plenary_ep,IE,1.293371319770813,4.807470798492432,0,european_president_europe
-ep_IE_240227-23-14,plenary_ep,IE,1.3043406009674072,1.960212230682373,0,european_president_europe
-ep_IE_220623-3-17,plenary_ep,IE,2.7155919075012207,1.8138002157211304,0,european_president_europe
-ep_IE_220518-25-35,plenary_ep,IE,2.89347243309021,1.8319834470748901,0,european_president_europe
-ep_IE_260427-21-5,plenary_ep,IE,2.166886329650879,4.470235824584961,0,european_president_europe
-ep_IE_210118-22-7,plenary_ep,IE,-0.5799438953399658,3.5534110069274902,0,european_president_europe
-ep_IE_240423-37-2,plenary_ep,IE,-0.30727142095565796,0.6520740389823914,0,european_president_europe
-ep_IE_220217-21-7,plenary_ep,IE,0.3258031904697418,4.256718635559082,0,european_president_europe
-ep_IE_210426-22-23,plenary_ep,IE,2.064142942428589,3.3752458095550537,0,european_president_europe
-ep_IE_230614-25-7,plenary_ep,IE,2.4593558311462402,1.7846324443817139,0,european_president_europe
-ep_IE_240916-14-8,plenary_ep,IE,1.8008148670196533,4.625269412994385,0,european_president_europe
-ep_IE_230712-27-23,plenary_ep,IE,2.8354504108428955,1.9600149393081665,0,european_president_europe
-ep_IE_190418-4-1,plenary_ep,IE,1.0085575580596924,1.8987129926681519,0,european_president_europe
-ep_IE_230531-15-8,plenary_ep,IE,-0.07384846359491348,0.08767393976449966,0,european_president_europe
-ep_IE_200709-8-62,plenary_ep,IE,-1.2191087007522583,3.0433754920959473,0,european_president_europe
-ep_IE_240229-4-15,plenary_ep,IE,0.5646950602531433,0.4611470699310303,0,european_president_europe
-ep_IE_220704-20-4,plenary_ep,IE,-0.4584917724132538,2.994412899017334,0,european_president_europe
-ep_IE_240312-27-35,plenary_ep,IE,0.4969569146633148,-0.05073888972401619,0,european_president_europe
-ep_IE_230213-18-17,plenary_ep,IE,0.5159271359443665,0.47462746500968933,0,european_president_europe
-ep_IE_250911-6-35,plenary_ep,IE,-1.9548587799072266,3.6934397220611572,0,european_president_europe
-ep_IE_240206-21-45,plenary_ep,IE,-3.003916025161743,2.7585575580596924,0,european_president_europe
-ep_IE_201008-6-1,plenary_ep,IE,2.2412683963775635,1.8044625520706177,0,european_president_europe
-ep_IE_230911-17-11,plenary_ep,IE,-1.708985686302185,3.528536081314087,0,european_president_europe
-ep_IE_231004-22-8,plenary_ep,IE,0.5558781027793884,4.3603739738464355,0,european_president_europe
-ep_IE_251007-25-20,plenary_ep,IE,-2.3711466789245605,1.6555503606796265,0,european_president_europe
-ep_IE_220119-22-30,plenary_ep,IE,-1.8671159744262695,2.329894542694092,0,european_president_europe
-ep_IE_250505-18-4,plenary_ep,IE,-1.0930299758911133,3.084023952484131,0,european_president_europe
-ep_IE_220215-9-15,plenary_ep,IE,-0.4603042006492615,2.9437434673309326,0,european_president_europe
-ep_IE_220704-12-24,plenary_ep,IE,-0.7092265486717224,1.1302428245544434,0,european_president_europe
-ep_IE_251216-35-56,plenary_ep,IE,-0.5005277991294861,0.8785293102264404,0,european_president_europe
-ep_IE_250211-16-39,plenary_ep,IE,-2.9892771244049072,2.682645559310913,0,european_president_europe
-ep_IE_210209-9-9,plenary_ep,IE,-1.7607192993164062,2.3648078441619873,0,european_president_europe
-ep_IE_191126-26-47,plenary_ep,IE,-0.04292946308851242,3.8188984394073486,0,european_president_europe
-ep_IE_221018-28-7,plenary_ep,IE,-2.6953136920928955,3.3502774238586426,0,european_president_europe
-ep_IE_250619-2-31,plenary_ep,IE,-1.3079195022583008,2.943086624145508,0,european_president_europe
-ep_IE_251124-16-24,plenary_ep,IE,0.280034601688385,4.307027339935303,0,european_president_europe
-ep_IE_210209-10-7,plenary_ep,IE,-2.7282915115356445,2.0214571952819824,0,european_president_europe
-ep_IE_201217-10-17,plenary_ep,IE,-1.018438696861267,2.1236417293548584,0,european_president_europe
-ep_BE_211214-19-11,plenary_ep,BE,0.37391796708106995,1.739837884902954,0,european_president_europe
-ep_BE_241217-19-155,plenary_ep,BE,0.08256559818983078,-0.18118390440940857,0,european_president_europe
-ep_BE_190130-24-5,plenary_ep,BE,1.1312053203582764,1.6678187847137451,0,european_president_europe
-ep_BE_250618-19-45,plenary_ep,BE,0.7350576519966125,4.59749698638916,0,european_president_europe
-ep_BE_240226-16-24,plenary_ep,BE,0.3823387026786804,-0.3927595317363739,0,european_president_europe
-ep_BE_240425-4-5,plenary_ep,BE,1.2506730556488037,4.019783020019531,0,european_president_europe
-ep_BE_210325-7-6,plenary_ep,BE,2.1812641620635986,0.2430880218744278,0,european_president_europe
-ep_BE_230711-35-13,plenary_ep,BE,1.1613489389419556,3.9868316650390625,0,european_president_europe
-ep_BE_220119-16-29,plenary_ep,BE,0.9961786270141602,-0.21139977872371674,0,european_president_europe
-ep_BE_190417-62-8,plenary_ep,BE,2.0748350620269775,3.5616021156311035,0,european_president_europe
-ep_BE_251020-15-3,plenary_ep,BE,0.7507128119468689,3.918199300765991,0,european_president_europe
-ep_BE_220309-12-3,plenary_ep,BE,0.43783316016197205,1.9406553506851196,0,european_president_europe
-ep_BE_211214-3-31,plenary_ep,BE,1.2199854850769043,-0.1605028510093689,0,european_president_europe
-ep_BE_240312-27-39,plenary_ep,BE,0.1951763927936554,-0.10873214155435562,0,european_president_europe
-ep_BE_230711-4-5,plenary_ep,BE,0.9025644063949585,3.5687193870544434,0,european_president_europe
-ep_BE_221017-11-2,plenary_ep,BE,3.0272371768951416,4.252805709838867,0,european_president_europe
-ep_BE_200210-12-1,plenary_ep,BE,2.515817642211914,-0.43315252661705017,0,european_president_europe
-ep_BE_260616-33-8,plenary_ep,BE,-1.5188452005386353,2.67648983001709,0,european_president_europe
-ep_BE_240207-32-2,plenary_ep,BE,3.0772030353546143,4.3826117515563965,0,european_president_europe
-ep_BE_251216-24-25,plenary_ep,BE,-1.048528790473938,3.6786410808563232,0,european_president_europe
-ep_BE_260519-2-9,plenary_ep,BE,0.7662660479545593,0.24259495735168457,0,european_president_europe
-ep_BE_260428-36-32,plenary_ep,BE,1.2951213121414185,-0.13304166495800018,0,european_president_europe
-ep_BE_210708-11-12,plenary_ep,BE,0.39400342106819153,-0.21885418891906738,0,european_president_europe
-ep_BE_230613-19-72,plenary_ep,BE,2.3289034366607666,-0.22285757958889008,0,european_president_europe
-ep_BE_251022-23-7,plenary_ep,BE,2.387338161468506,3.156951427459717,0,european_president_europe
-ep_BE_250402-4-29,plenary_ep,BE,0.8380357623100281,4.216258525848389,0,european_president_europe
-ep_BE_230417-15-44,plenary_ep,BE,0.8045240044593811,4.734351634979248,0,european_president_europe
-ep_BE_260121-19-31,plenary_ep,BE,-1.9755810499191284,1.078540563583374,0,european_president_europe
-ep_BE_230509-34-14,plenary_ep,BE,-2.8136112689971924,1.8917378187179565,0,european_president_europe
-ep_BE_241008-4-6,plenary_ep,BE,-2.815894603729248,2.3081789016723633,0,european_president_europe
-ep_BE_221123-15-8,plenary_ep,BE,1.2071083784103394,2.7708821296691895,0,european_president_europe
-ep_BE_201126-10-5,plenary_ep,BE,-2.8322594165802,1.9303251504898071,0,european_president_europe
-ep_BE_251112-15-6,plenary_ep,BE,-1.8974759578704834,1.044253945350647,0,european_president_europe
-ep_BE_200618-14-9,plenary_ep,BE,0.3011031150817871,1.6375510692596436,0,european_president_europe
-ep_BE_210707-4-22,plenary_ep,BE,-1.979972004890442,2.1070406436920166,0,european_president_europe
-ep_BE_240312-35-16,plenary_ep,BE,-1.9059479236602783,1.5438085794448853,0,european_president_europe
-ep_BE_230911-17-19,plenary_ep,BE,-2.223151683807373,3.4974091053009033,0,european_president_europe
-ep_BE_210310-12-12,plenary_ep,BE,0.5321359038352966,0.11793654412031174,0,european_president_europe
-ep_BE_230215-23-16,plenary_ep,BE,-1.8527952432632446,0.9241858720779419,0,european_president_europe
-ep_BE_210211-16-7,plenary_ep,BE,-2.813584804534912,1.9002399444580078,0,european_president_europe
-ep_BE_191023-7-13,plenary_ep,BE,-2.2122225761413574,1.7650127410888672,0,european_president_europe
-ep_BE_230914-5-10,plenary_ep,BE,0.4486200511455536,2.285048723220825,0,european_president_europe
-ep_BE_211021-7-16,plenary_ep,BE,-1.6010477542877197,1.2972736358642578,0,european_president_europe
-ep_BE_210610-5-13,plenary_ep,BE,1.933768630027771,4.778626441955566,0,european_president_europe
-ep_BE_220120-7-49,plenary_ep,BE,1.9478039741516113,4.760460376739502,0,european_president_europe
-ep_BE_210120-4-13,plenary_ep,BE,-0.3194691240787506,2.930469512939453,0,european_president_europe
-ep_BE_211005-10-28,plenary_ep,BE,-1.9596152305603027,1.205706238746643,0,european_president_europe
-ep_BE_210623-17-4,plenary_ep,BE,1.901007056236267,3.73250412940979,0,european_president_europe
-ep_BE_260706-21-4,plenary_ep,BE,0.3271702229976654,1.6026510000228882,0,european_president_europe
-ep_BE_230510-73-19,plenary_ep,BE,-1.9858415126800537,1.0142537355422974,0,european_president_europe
-ep_BE_250212-13-52,plenary_ep,BE,-0.6829099655151367,1.6534428596496582,0,european_president_europe
-ep_BE_190114-17-4,plenary_ep,BE,1.1554335355758667,3.93996000289917,0,european_president_europe
-ep_BE_230509-4-43,plenary_ep,BE,1.9261903762817383,2.848025321960449,0,european_president_europe
-ep_BE_250213-3-85,plenary_ep,BE,-0.05599014088511467,3.8657138347625732,0,european_president_europe
-ep_BE_190404-2-16,plenary_ep,BE,2.6211819648742676,2.227243423461914,0,european_president_europe
-ep_BE_190116-49-5,plenary_ep,BE,1.6236151456832886,3.278907060623169,0,european_president_europe
-ep_BE_241127-15-13,plenary_ep,BE,0.8339237570762634,4.027180194854736,0,european_president_europe
-ep_BE_230215-24-10,plenary_ep,BE,1.4047081470489502,4.775397300720215,0,european_president_europe
-ep_BE_191126-23-19,plenary_ep,BE,2.0109875202178955,3.350527286529541,0,european_president_europe
-ep_BE_191126-23-1,plenary_ep,BE,2.2694830894470215,3.6545588970184326,0,european_president_europe
-ep_BE_220705-29-59,plenary_ep,BE,0.9126604795455933,4.753671169281006,0,european_president_europe
-ep_BE_221214-3-6,plenary_ep,BE,0.978624165058136,3.555772542953491,0,european_president_europe
-ep_BE_220504-74-20,plenary_ep,BE,1.2052958011627197,3.8634719848632812,0,european_president_europe
-ep_BE_241218-21-51,plenary_ep,BE,1.1403253078460693,4.263490200042725,0,european_president_europe
-ep_BE_230913-22-5,plenary_ep,BE,2.2450835704803467,3.5047385692596436,0,european_president_europe
-ep_BE_260708-5-21,plenary_ep,BE,2.254971742630005,3.6049318313598633,0,european_president_europe
-ep_BE_230118-6-6,plenary_ep,BE,1.3299638032913208,3.613022565841675,0,european_president_europe
-ep_BE_200212-7-16,plenary_ep,BE,1.8673640489578247,3.6629045009613037,0,european_president_europe
-ep_BE_200513-17-34,plenary_ep,BE,2.5977327823638916,2.322706460952759,0,european_president_europe
-ep_BE_201006-11-27,plenary_ep,BE,1.10077965259552,3.6831979751586914,0,european_president_europe
-ep_BE_260707-2-24,plenary_ep,BE,0.9033705592155457,4.568201065063477,0,european_president_europe
-ep_BE_240314-6-16,plenary_ep,BE,3.0667295455932617,4.268892288208008,0,european_president_europe
-ep_BE_241022-17-52,plenary_ep,BE,1.7528232336044312,3.1595492362976074,0,european_president_europe
-ep_BE_211005-7-26,plenary_ep,BE,0.8668028116226196,2.643465757369995,0,european_president_europe
-ep_BE_220215-20-9,plenary_ep,BE,1.1174347400665283,2.0940892696380615,0,european_president_europe
-ep_BE_260210-22-55,plenary_ep,BE,-2.536635398864746,2.089982271194458,0,european_president_europe
-ep_BE_230712-3-40,plenary_ep,BE,-2.011734962463379,3.220466136932373,0,european_president_europe
-ep_BE_240423-46-2,plenary_ep,BE,0.6266283988952637,4.3552961349487305,0,european_president_europe
-ep_BE_230912-25-17,plenary_ep,BE,-2.1737608909606934,1.8713120222091675,0,european_president_europe
-ep_BE_230601-2-19,plenary_ep,BE,-0.03604329004883766,0.08812357485294342,0,european_president_europe
-ep_BE_200115-6-114,plenary_ep,BE,0.877406895160675,2.8978688716888428,0,european_president_europe
-ep_BE_250211-2-31,plenary_ep,BE,-0.10487960278987885,3.4203433990478516,0,european_president_europe
-ep_BE_250213-3-46,plenary_ep,BE,-0.1458473652601242,3.725447177886963,0,european_president_europe
-ep_BE_210429-8-9,plenary_ep,BE,-1.5627981424331665,3.605095624923706,0,european_president_europe
-ep_BE_260428-41-27,plenary_ep,BE,-2.5839033126831055,3.650442361831665,0,european_president_europe
-ep_BE_241024-4-30,plenary_ep,BE,0.28915339708328247,-0.2886243462562561,0,european_president_europe
-ep_BE_240312-4-24,plenary_ep,BE,-1.8388336896896362,3.6274116039276123,0,european_president_europe
-ep_BE_240917-10-32,plenary_ep,BE,0.8102611899375916,4.657892227172852,0,european_president_europe
-ep_BE_250908-15-10,plenary_ep,BE,0.624369204044342,3.8128750324249268,0,european_president_europe
-ep_BE_200915-7-45,plenary_ep,BE,-2.7198538780212402,2.2493815422058105,0,european_president_europe
-ep_BE_220215-17-7,plenary_ep,BE,2.033917188644409,1.7126365900039673,0,european_president_europe
-ep_BE_251022-29-48,plenary_ep,BE,0.5134822130203247,4.8265461921691895,0,european_president_europe
-ep_BE_260119-16-4,plenary_ep,BE,-0.24412085115909576,3.6135032176971436,0,european_president_europe
-ep_BE_201123-21-1,plenary_ep,BE,0.17843899130821228,2.8439533710479736,0,european_president_europe
-ep_BE_210609-5-13,plenary_ep,BE,-0.9292439222335815,2.6130306720733643,0,european_president_europe
-ep_BE_260707-29-23,plenary_ep,BE,-0.09488112479448318,3.758577346801758,0,european_president_europe
-ep_BE_190916-18-4,plenary_ep,BE,-1.0831780433654785,2.085484266281128,0,european_president_europe
-ep_BE_250121-9-15,plenary_ep,BE,-0.214135080575943,3.1694912910461426,0,european_president_europe
-ep_BE_211005-13-3,plenary_ep,BE,-2.800889253616333,1.8466376066207886,0,european_president_europe
-ep_BE_201126-9-8,plenary_ep,BE,-2.1280667781829834,1.9337612390518188,0,european_president_europe
-ep_AT_190115-39-11,plenary_ep,AT,1.715709924697876,3.426217555999756,0,european_president_europe
-ep_AT_210209-3-61,plenary_ep,AT,1.690757393836975,3.1407573223114014,0,european_president_europe
-ep_AT_210520-8-11,plenary_ep,AT,2.074162244796753,0.3172268271446228,0,european_president_europe
-ep_AT_251218-4-70,plenary_ep,AT,0.25379568338394165,-0.28900688886642456,0,european_president_europe
-ep_AT_251126-29-21,plenary_ep,AT,1.9175945520401,1.1347060203552246,0,european_president_europe
-ep_AT_210428-5-24,plenary_ep,AT,2.446035623550415,1.3857663869857788,0,european_president_europe
-ep_AT_230417-19-2,plenary_ep,AT,2.024214744567871,0.5049816966056824,0,european_president_europe
-ep_AT_260120-25-11,plenary_ep,AT,1.632182002067566,0.6774624586105347,0,european_president_europe
-ep_AT_260707-33-58,plenary_ep,AT,1.6686890125274658,0.42464280128479004,0,european_president_europe
-ep_AT_210518-3-48,plenary_ep,AT,1.0435055494308472,3.4572012424468994,0,european_president_europe
-ep_AT_210324-20-4,plenary_ep,AT,2.211843967437744,3.4610512256622314,0,european_president_europe
-ep_AT_251020-17-4,plenary_ep,AT,1.6713024377822876,0.33741044998168945,0,european_president_europe
-ep_AT_241024-4-26,plenary_ep,AT,0.14720003306865692,-0.3180566728115082,0,european_president_europe
-ep_AT_220503-27-17,plenary_ep,AT,0.969886064529419,0.4723208248615265,0,european_president_europe
-ep_AT_230419-24-34,plenary_ep,AT,1.9260711669921875,1.0838652849197388,0,european_president_europe
-ep_AT_260618-5-3,plenary_ep,AT,-0.03280198946595192,2.3117282390594482,0,european_president_europe
-ep_AT_230614-23-16,plenary_ep,AT,2.187981605529785,-0.0026416725013405085,0,european_president_europe
-ep_AT_221018-17-52,plenary_ep,AT,2.04243803024292,3.4732956886291504,0,european_president_europe
-ep_AT_231108-19-4,plenary_ep,AT,-0.13896037638187408,-0.04868127033114433,0,european_president_europe
-ep_AT_201215-7-9,plenary_ep,AT,1.920073390007019,3.0789005756378174,0,european_president_europe
-ep_AT_251020-16-20,plenary_ep,AT,1.2401386499404907,-0.254983514547348,0,european_president_europe
-ep_AT_200212-39-8,plenary_ep,AT,-0.3830488324165344,0.8378041386604309,0,european_president_europe
-ep_AT_260121-20-39,plenary_ep,AT,1.4432971477508545,0.17074084281921387,0,european_president_europe
-ep_AT_240917-3-41,plenary_ep,AT,0.300540030002594,-0.2487693727016449,0,european_president_europe
-ep_AT_200710-11-12,plenary_ep,AT,2.2517623901367188,3.8245694637298584,0,european_president_europe
-ep_AT_260121-19-69,plenary_ep,AT,-1.9971089363098145,1.341774821281433,0,european_president_europe
-ep_AT_241008-11-13,plenary_ep,AT,-2.2417874336242676,2.861574649810791,0,european_president_europe
-ep_AT_241022-24-35,plenary_ep,AT,1.8517708778381348,4.104824066162109,0,european_president_europe
-ep_AT_190212-51-6,plenary_ep,AT,-2.5156097412109375,2.0578413009643555,0,european_president_europe
-ep_AT_260119-13-36,plenary_ep,AT,0.9318574666976929,1.8439208269119263,0,european_president_europe
-ep_AT_260311-36-6,plenary_ep,AT,-2.354297399520874,1.9688701629638672,0,european_president_europe
-ep_AT_240917-14-28,plenary_ep,AT,-0.5484543442726135,0.17633476853370667,0,european_president_europe
-ep_AT_190213-57-8,plenary_ep,AT,1.19582998752594,3.8558413982391357,0,european_president_europe
-ep_AT_210119-6-13,plenary_ep,AT,-2.1296870708465576,1.2227227687835693,0,european_president_europe
-ep_AT_231213-4-35,plenary_ep,AT,-1.6190882921218872,2.7773141860961914,0,european_president_europe
-ep_AT_201021-13-5,plenary_ep,AT,1.6529334783554077,2.911987543106079,0,european_president_europe
-ep_AT_220308-9-74,plenary_ep,AT,-2.079171657562256,1.2915854454040527,0,european_president_europe
-ep_AT_190327-8-34,plenary_ep,AT,0.23092733323574066,1.720341444015503,0,european_president_europe
-ep_AT_240918-2-46,plenary_ep,AT,-1.5706638097763062,1.393233060836792,0,european_president_europe
-ep_AT_230418-26-20,plenary_ep,AT,-1.8771744966506958,1.0718514919281006,0,european_president_europe
-ep_AT_241021-14-4,plenary_ep,AT,0.5225633978843689,3.959327220916748,0,european_president_europe
-ep_AT_190416-6-28,plenary_ep,AT,0.3313947916030884,1.5430816411972046,0,european_president_europe
-ep_AT_260310-3-13,plenary_ep,AT,3.1296310424804688,4.344163417816162,0,european_president_europe
-ep_AT_241126-24-32,plenary_ep,AT,-1.7031763792037964,1.9146754741668701,0,european_president_europe
-ep_AT_230118-25-29,plenary_ep,AT,-0.8683062195777893,1.7919272184371948,0,european_president_europe
-ep_AT_221213-29-33,plenary_ep,AT,-1.8187183141708374,1.7166823148727417,0,european_president_europe
-ep_AT_260211-22-17,plenary_ep,AT,2.745262622833252,3.9983913898468018,0,european_president_europe
-ep_AT_221213-4-7,plenary_ep,AT,0.6345668435096741,4.657148361206055,0,european_president_europe
-ep_AT_250211-19-18,plenary_ep,AT,-1.6864722967147827,2.7657032012939453,0,european_president_europe
-ep_AT_191009-18-27,plenary_ep,AT,-2.5657219886779785,2.1032583713531494,0,european_president_europe
-ep_AT_240919-3-26,plenary_ep,AT,2.9392051696777344,2.008293390274048,0,european_president_europe
-ep_AT_220913-28-48,plenary_ep,AT,1.1222267150878906,4.878994464874268,0,european_president_europe
-ep_AT_260310-3-17,plenary_ep,AT,3.1383628845214844,4.332691669464111,0,european_president_europe
-ep_AT_260520-6-74,plenary_ep,AT,1.0869849920272827,1.9602763652801514,0,european_president_europe
-ep_AT_230216-5-7,plenary_ep,AT,1.6455227136611938,4.813093185424805,0,european_president_europe
-ep_AT_251113-3-23,plenary_ep,AT,-2.196655511856079,3.832595109939575,0,european_president_europe
-ep_AT_220309-4-40,plenary_ep,AT,2.0065574645996094,3.69065260887146,0,european_president_europe
-ep_AT_240207-4-43,plenary_ep,AT,1.9652897119522095,4.667255878448486,0,european_president_europe
-ep_AT_190212-57-6,plenary_ep,AT,-0.402677446603775,0.7617837190628052,0,european_president_europe
-ep_AT_190213-6-67,plenary_ep,AT,2.276052951812744,3.894268274307251,0,european_president_europe
-ep_AT_240919-3-25,plenary_ep,AT,2.962620973587036,1.9828274250030518,0,european_president_europe
-ep_AT_240917-8-55,plenary_ep,AT,1.856615424156189,3.7211899757385254,0,european_president_europe
-ep_AT_211215-13-44,plenary_ep,AT,2.250260829925537,3.4490907192230225,0,european_president_europe
-ep_AT_250122-16-51,plenary_ep,AT,2.0593738555908203,3.7808632850646973,0,european_president_europe
-ep_AT_220518-25-26,plenary_ep,AT,2.6839494705200195,2.072190999984741,0,european_president_europe
-ep_AT_190918-23-23,plenary_ep,AT,1.9765925407409668,3.442301034927368,0,european_president_europe
-ep_AT_201007-13-9,plenary_ep,AT,1.8376859426498413,1.94642174243927,0,european_president_europe
-ep_AT_220914-2-56,plenary_ep,AT,0.8712909817695618,4.100095272064209,0,european_president_europe
-ep_AT_230711-41-16,plenary_ep,AT,1.5897421836853027,3.396554946899414,0,european_president_europe
-ep_AT_201008-4-10,plenary_ep,AT,2.274240493774414,1.7743233442306519,0,european_president_europe
-ep_AT_250911-5-18,plenary_ep,AT,0.9279546737670898,1.974338412284851,0,european_president_europe
-ep_AT_250908-14-24,plenary_ep,AT,1.5833780765533447,3.0712039470672607,0,european_president_europe
-ep_AT_220216-9-23,plenary_ep,AT,-1.0184019804000854,1.5115643739700317,0,european_president_europe
-ep_AT_231017-20-30,plenary_ep,AT,1.327437162399292,3.490854024887085,0,european_president_europe
-ep_AT_191022-23-17,plenary_ep,AT,2.719433546066284,1.87723708152771,0,european_president_europe
-ep_AT_220406-16-37,plenary_ep,AT,-1.0841472148895264,1.56374990940094,0,european_president_europe
-ep_AT_250708-22-4,plenary_ep,AT,0.6429178714752197,3.9328842163085938,0,european_president_europe
-ep_AT_220503-25-9,plenary_ep,AT,1.0236238241195679,3.020725965499878,0,european_president_europe
-ep_AT_220912-14-12,plenary_ep,AT,1.3014423847198486,4.2624382972717285,0,european_president_europe
-ep_AT_260120-30-20,plenary_ep,AT,-1.069052815437317,2.048804759979248,0,european_president_europe
-ep_AT_250507-3-56,plenary_ep,AT,-2.4831929206848145,3.4937448501586914,0,european_president_europe
-ep_AT_250710-20-1,plenary_ep,AT,-0.02666402794420719,3.5195472240448,0,european_president_europe
-ep_AT_241023-22-24,plenary_ep,AT,-2.1172847747802734,3.589164972305298,0,european_president_europe
-ep_AT_190327-50-14,plenary_ep,AT,1.0828970670700073,2.772252321243286,0,european_president_europe
-ep_AT_201007-5-21,plenary_ep,AT,-2.2873947620391846,2.2697501182556152,0,european_president_europe
-ep_AT_250401-26-30,plenary_ep,AT,0.14261288940906525,-0.02330533042550087,0,european_president_europe
-ep_AT_260310-33-23,plenary_ep,AT,-1.5366908311843872,2.761976957321167,0,european_president_europe
-ep_AT_250909-3-51,plenary_ep,AT,-3.031087636947632,2.6384336948394775,0,european_president_europe
-ep_AT_191113-23-2,plenary_ep,AT,0.3118894398212433,2.7910280227661133,0,european_president_europe
-ep_AT_220518-22-13,plenary_ep,AT,-1.6412144899368286,2.70495867729187,0,european_president_europe
-ep_AT_260310-36-54,plenary_ep,AT,-1.148355484008789,3.6962413787841797,0,european_president_europe
-ep_AT_231212-39-20,plenary_ep,AT,-0.43300169706344604,2.7555670738220215,0,european_president_europe
-ep_AT_231122-6-25,plenary_ep,AT,-1.5363876819610596,2.554996967315674,0,european_president_europe
-ep_AT_250211-3-51,plenary_ep,AT,-2.4915904998779297,3.592930316925049,0,european_president_europe
-ep_AT_241218-7-20,plenary_ep,AT,-1.6914089918136597,2.7606570720672607,0,european_president_europe
-ep_AT_200115-6-83,plenary_ep,AT,1.042605996131897,3.151315450668335,0,european_president_europe
-ep_AT_250507-35-22,plenary_ep,AT,-1.3014099597930908,1.8124167919158936,0,european_president_europe
-ep_AT_230509-7-16,plenary_ep,AT,1.1466184854507446,3.129544973373413,0,european_president_europe
-ep_AT_250708-30-19,plenary_ep,AT,-1.4610683917999268,2.4777002334594727,0,european_president_europe
-ep_AT_240228-36-30,plenary_ep,AT,-1.3798465728759766,2.957684278488159,0,european_president_europe
-ep_EE_190130-19-20,plenary_ep,EE,0.591094970703125,-0.44379642605781555,0,european_president_europe
-ep_EE_230314-3-15,plenary_ep,EE,2.1416070461273193,0.3334045708179474,0,european_president_europe
-ep_EE_260119-15-10,plenary_ep,EE,1.4543426036834717,4.217302322387695,0,european_president_europe
-ep_EE_210609-13-12,plenary_ep,EE,1.2783364057540894,0.5586254596710205,0,european_president_europe
-ep_EE_210915-11-6,plenary_ep,EE,-0.30536678433418274,0.6589176058769226,0,european_president_europe
-ep_EE_240228-40-5,plenary_ep,EE,1.809970498085022,0.7407620549201965,0,european_president_europe
-ep_EE_210915-6-20,plenary_ep,EE,1.1289901733398438,0.8573049306869507,0,european_president_europe
-ep_EE_191010-3-28,plenary_ep,EE,0.5029726028442383,1.6053569316864014,0,european_president_europe
-ep_EE_220503-3-5,plenary_ep,EE,2.2758469581604004,-0.059700410813093185,0,european_president_europe
-ep_EE_231123-3-14,plenary_ep,EE,1.8282148838043213,0.6955078840255737,0,european_president_europe
-ep_EE_220503-3-20,plenary_ep,EE,2.290435314178467,-0.12975746393203735,0,european_president_europe
-ep_EE_200212-46-4,plenary_ep,EE,0.8308078050613403,-0.03554690629243851,0,european_president_europe
-ep_EE_260616-2-42,plenary_ep,EE,2.0897610187530518,-0.06659204512834549,0,european_president_europe
-ep_EE_200916-5-19,plenary_ep,EE,1.1900032758712769,0.9225338101387024,0,european_president_europe
-ep_EE_230613-19-64,plenary_ep,EE,2.2421348094940186,-0.12738892436027527,0,european_president_europe
-ep_EE_201019-18-29,plenary_ep,EE,1.600212574005127,0.05100954324007034,0,european_president_europe
-ep_EE_240228-40-2,plenary_ep,EE,1.8057560920715332,0.8046935796737671,0,european_president_europe
-ep_EE_201214-24-45,plenary_ep,EE,1.3312636613845825,2.0649781227111816,0,european_president_europe
-ep_EE_210120-4-42,plenary_ep,EE,-0.2720905542373657,2.9476115703582764,0,european_president_europe
-ep_EE_220308-3-76,plenary_ep,EE,0.460016667842865,0.21991902589797974,0,european_president_europe
-ep_EE_210210-8-4,plenary_ep,EE,0.4799250066280365,-0.25734904408454895,0,european_president_europe
-ep_EE_211005-12-1,plenary_ep,EE,1.0922091007232666,0.46760210394859314,0,european_president_europe
-ep_EE_210608-3-64,plenary_ep,EE,4.421957969665527,-3.941725492477417,3,european_member_union
-ep_EE_220503-3-39,plenary_ep,EE,2.3267252445220947,-0.15332266688346863,0,european_president_europe
-ep_EE_210520-8-3,plenary_ep,EE,2.2435319423675537,0.30934831500053406,0,european_president_europe
-ep_EE_220608-35-8,plenary_ep,EE,-1.965093970298767,2.7215194702148438,0,european_president_europe
-ep_EE_241217-2-45,plenary_ep,EE,-2.359266996383667,1.974974274635315,0,european_president_europe
-ep_EE_190716-3-32,plenary_ep,EE,-1.6743741035461426,1.4290616512298584,0,european_president_europe
-ep_EE_240423-44-8,plenary_ep,EE,-1.9872416257858276,2.579582452774048,0,european_president_europe
-ep_EE_190918-23-19,plenary_ep,EE,1.876682996749878,3.89056658744812,0,european_president_europe
-ep_EE_211123-7-21,plenary_ep,EE,-1.598885178565979,1.9700831174850464,0,european_president_europe
-ep_EE_220215-3-80,plenary_ep,EE,0.45095294713974,2.2326037883758545,0,european_president_europe
-ep_EE_230913-2-39,plenary_ep,EE,1.77915358543396,4.216198921203613,0,european_president_europe
-ep_EE_230612-22-20,plenary_ep,EE,-1.6955716609954834,1.3694617748260498,0,european_president_europe
-ep_EE_250506-30-17,plenary_ep,EE,-1.5896245241165161,2.691748857498169,0,european_president_europe
-ep_EE_200708-9-57,plenary_ep,EE,1.2874277830123901,3.0058228969573975,0,european_president_europe
-ep_EE_211110-12-8,plenary_ep,EE,-1.8493887186050415,1.6476255655288696,0,european_president_europe
-ep_EE_220324-7-11,plenary_ep,EE,-2.428313970565796,3.4275026321411133,0,european_president_europe
-ep_EE_211123-7-34,plenary_ep,EE,-1.6127967834472656,2.058156728744507,0,european_president_europe
-ep_EE_201008-11-5,plenary_ep,EE,-2.635120153427124,1.6186305284500122,0,european_president_europe
-ep_EE_201215-11-4,plenary_ep,EE,-2.100754737854004,2.5669214725494385,0,european_president_europe
-ep_EE_221123-2-31,plenary_ep,EE,-1.957399845123291,1.154363989830017,0,european_president_europe
-ep_EE_210309-18-9,plenary_ep,EE,-2.187851905822754,2.4420676231384277,0,european_president_europe
-ep_EE_241022-24-7,plenary_ep,EE,0.36558014154434204,1.5732054710388184,0,european_president_europe
-ep_EE_251216-38-17,plenary_ep,EE,-1.5929279327392578,2.1361255645751953,0,european_president_europe
-ep_EE_221213-32-20,plenary_ep,EE,-2.049227476119995,2.667635202407837,0,european_president_europe
-ep_EE_250123-16-1,plenary_ep,EE,-1.845822811126709,1.4337842464447021,0,european_president_europe
-ep_EE_220119-10-38,plenary_ep,EE,-1.245297908782959,1.575047254562378,0,european_president_europe
-ep_EE_250212-16-22,plenary_ep,EE,-2.088499069213867,3.6361453533172607,0,european_president_europe
-ep_EE_210520-11-8,plenary_ep,EE,-2.704497814178467,2.452373743057251,0,european_president_europe
-ep_EE_241008-3-34,plenary_ep,EE,1.5264005661010742,4.251337051391602,0,european_president_europe
-ep_EE_190211-13-19,plenary_ep,EE,2.3022499084472656,1.9550429582595825,0,european_president_europe
-ep_EE_190313-74-15,plenary_ep,EE,1.883556604385376,3.900219202041626,0,european_president_europe
-ep_EE_210916-5-1,plenary_ep,EE,2.164776086807251,1.790156602859497,0,european_president_europe
-ep_EE_190327-50-12,plenary_ep,EE,1.8481993675231934,3.060542106628418,0,european_president_europe
-ep_EE_190716-3-100,plenary_ep,EE,0.9569706320762634,2.615800619125366,0,european_president_europe
-ep_EE_260429-3-92,plenary_ep,EE,0.8082640767097473,4.535604000091553,0,european_president_europe
-ep_EE_260310-30-60,plenary_ep,EE,0.994286060333252,4.823905944824219,0,european_president_europe
-ep_EE_241022-17-65,plenary_ep,EE,2.014841318130493,3.387105941772461,0,european_president_europe
-ep_EE_200416-17-62,plenary_ep,EE,1.7861255407333374,2.791137218475342,0,european_president_europe
-ep_EE_200513-17-86,plenary_ep,EE,2.1752498149871826,3.2772107124328613,0,european_president_europe
-ep_EE_220705-23-7,plenary_ep,EE,1.4189565181732178,4.680634021759033,0,european_president_europe
-ep_EE_221213-28-34,plenary_ep,EE,1.9624630212783813,1.9612703323364258,0,european_president_europe
-ep_EE_200723-10-80,plenary_ep,EE,1.603392243385315,3.051410436630249,0,european_president_europe
-ep_EE_250522-2-32,plenary_ep,EE,1.936710238456726,3.4554009437561035,0,european_president_europe
-ep_EE_201006-6-17,plenary_ep,EE,1.6132718324661255,4.243401050567627,0,european_president_europe
-ep_EE_201006-7-49,plenary_ep,EE,1.2767791748046875,4.321742057800293,0,european_president_europe
-ep_EE_201020-5-44,plenary_ep,EE,1.662522554397583,4.390933036804199,0,european_president_europe
-ep_EE_210706-4-27,plenary_ep,EE,1.7559502124786377,3.9385197162628174,0,european_president_europe
-ep_EE_210210-4-46,plenary_ep,EE,0.7710552215576172,2.8314034938812256,0,european_president_europe
-ep_EE_201123-15-12,plenary_ep,EE,1.1341010332107544,4.3316755294799805,0,european_president_europe
-ep_EE_201216-4-29,plenary_ep,EE,1.858933448791504,2.6433684825897217,0,european_president_europe
-ep_EE_260211-26-8,plenary_ep,EE,0.3232942521572113,1.6019731760025024,0,european_president_europe
-ep_EE_250709-4-27,plenary_ep,EE,1.9033715724945068,2.9067044258117676,0,european_president_europe
-ep_EE_251022-27-50,plenary_ep,EE,0.9478604197502136,3.5701706409454346,0,european_president_europe
-ep_EE_190117-7-2,plenary_ep,EE,1.743085265159607,2.052927255630493,0,european_president_europe
-ep_EE_260616-33-5,plenary_ep,EE,-1.50398850440979,2.7673118114471436,0,european_president_europe
-ep_EE_211005-2-88,plenary_ep,EE,-0.09021652489900589,2.9024605751037598,0,european_president_europe
-ep_EE_220519-3-7,plenary_ep,EE,-2.580906391143799,3.667497158050537,0,european_president_europe
-ep_EE_190213-55-8,plenary_ep,EE,-1.9098505973815918,3.773287773132324,0,european_president_europe
-ep_EE_221005-11-45,plenary_ep,EE,0.1678006500005722,0.14230866730213165,0,european_president_europe
-ep_EE_251216-24-42,plenary_ep,EE,-1.2845849990844727,3.7876410484313965,0,european_president_europe
-ep_EE_210608-11-26,plenary_ep,EE,-1.6086066961288452,2.272928237915039,0,european_president_europe
-ep_EE_260428-41-12,plenary_ep,EE,-2.586009979248047,3.550644636154175,0,european_president_europe
-ep_EE_190326-102-13,plenary_ep,EE,-2.2511470317840576,3.7998974323272705,0,european_president_europe
-ep_EE_260120-21-23,plenary_ep,EE,-1.150983452796936,3.7727372646331787,0,european_president_europe
-ep_EE_210325-7-12,plenary_ep,EE,2.17366886138916,0.20395852625370026,0,european_president_europe
-ep_EE_251008-3-123,plenary_ep,EE,-1.9462066888809204,3.7950375080108643,0,european_president_europe
-ep_EE_200708-9-48,plenary_ep,EE,1.327715277671814,3.0320217609405518,0,european_president_europe
-ep_EE_220607-17-13,plenary_ep,EE,-2.052605628967285,3.701775550842285,0,european_president_europe
-ep_EE_240423-41-15,plenary_ep,EE,-2.6090712547302246,3.635209560394287,0,european_president_europe
-ep_EE_220310-10-14,plenary_ep,EE,-2.4568681716918945,3.032966136932373,0,european_president_europe
-ep_EE_220518-18-26,plenary_ep,EE,-2.1777477264404297,2.807448387145996,0,european_president_europe
-ep_EE_230613-2-8,plenary_ep,EE,-2.442066192626953,3.6808197498321533,0,european_president_europe
-ep_EE_250211-3-71,plenary_ep,EE,-2.3690333366394043,3.648430347442627,0,european_president_europe
-ep_EE_210609-5-21,plenary_ep,EE,-0.054643839597702026,2.7319576740264893,0,european_president_europe
-ep_EE_191009-19-11,plenary_ep,EE,-2.446986198425293,3.693599224090576,0,european_president_europe
-ep_EE_230510-5-39,plenary_ep,EE,1.5673519372940063,4.543540000915527,0,european_president_europe
-ep_EE_240228-4-63,plenary_ep,EE,-0.9419755935668945,3.52004337310791,0,european_president_europe
-ep_EE_250506-3-72,plenary_ep,EE,-0.08526701480150223,3.598127841949463,0,european_president_europe
-cellar_32026R1744,cellar_eu_law,EU27_2020,3.9350075721740723,-2.1984341144561768,2,european_union_council
-cellar_32026R1465,cellar_eu_law,EU27_2020,8.336121559143066,-2.915581464767456,-1,noise
-cellar_32026R1463,cellar_eu_law,EU27_2020,6.526639938354492,-3.055335521697998,1,products_regulation_union
-cellar_32026L0804,cellar_eu_law,EU27_2020,3.724884033203125,-2.7994465827941895,2,european_union_council
-cellar_32025L2647,cellar_eu_law,EU27_2020,3.905139684677124,-2.7071125507354736,2,european_union_council
-cellar_32025R2614,cellar_eu_law,EU27_2020,8.25301456451416,-2.900376558303833,-1,noise
-cellar_32025R2605,cellar_eu_law,EU27_2020,6.585761070251465,-3.118159770965576,1,products_regulation_union
-cellar_32025R2455,cellar_eu_law,EU27_2020,4.290494441986084,-2.1982245445251465,2,european_union_council
-cellar_32025R2083,cellar_eu_law,EU27_2020,5.300145626068115,-2.8546009063720703,-1,noise
-cellar_32025R2016,cellar_eu_law,EU27_2020,6.213878154754639,-2.802278518676758,1,products_regulation_union
-cellar_52025PC0555,cellar_eu_law,EU27_2020,4.146341800689697,-2.2629880905151367,2,european_union_council
-cellar_32025R1292,cellar_eu_law,EU27_2020,8.268477439880371,-2.891486406326294,-1,noise
-cellar_32025R1303,cellar_eu_law,EU27_2020,6.608465671539307,-3.1687097549438477,1,products_regulation_union
-cellar_32025R0925,cellar_eu_law,EU27_2020,5.152228832244873,-3.3871371746063232,3,european_member_union
-cellar_32025L0872,cellar_eu_law,EU27_2020,3.483213186264038,-3.2014286518096924,2,european_union_council
-cellar_32025L0516,cellar_eu_law,EU27_2020,3.479665756225586,-3.150568962097168,2,european_union_council
-cellar_32025R0517,cellar_eu_law,EU27_2020,3.477576732635498,-3.1685848236083984,2,european_union_council
-cellar_32025L0025,cellar_eu_law,EU27_2020,4.043964385986328,-2.74436616897583,2,european_union_council
-cellar_32024R3228,cellar_eu_law,EU27_2020,3.875105857849121,-2.626065969467163,2,european_union_council
-cellar_32025R0012,cellar_eu_law,EU27_2020,4.803955554962158,-3.6401705741882324,3,european_member_union
-cellar_32025R0038,cellar_eu_law,EU27_2020,4.225358009338379,-2.6936137676239014,2,european_union_council
-cellar_32024L3237,cellar_eu_law,EU27_2020,4.251646041870117,-3.191025495529175,2,european_union_council
-cellar_32024R3213,cellar_eu_law,EU27_2020,8.254968643188477,-2.884681224822998,-1,noise
-cellar_32024R3211,cellar_eu_law,EU27_2020,6.603352069854736,-3.1330597400665283,1,products_regulation_union
-cellar_32025L0002,cellar_eu_law,EU27_2020,3.7371113300323486,-2.7008347511291504,2,european_union_council
-cellar_32024R2847,cellar_eu_law,EU27_2020,4.170603275299072,-2.5409369468688965,2,european_union_council
-cellar_32024L2831,cellar_eu_law,EU27_2020,3.8398256301879883,-2.3285136222839355,2,european_union_council
-cellar_52024PC0671,cellar_eu_law,EU27_2020,4.584731101989746,-3.937791109085083,3,european_member_union
-cellar_32024R2516,cellar_eu_law,EU27_2020,4.340918064117432,-2.5005619525909424,2,european_union_council
-cellar_32024R1829,cellar_eu_law,EU27_2020,8.209830284118652,-2.805184841156006,-1,noise
-cellar_32024R1851,cellar_eu_law,EU27_2020,6.603439807891846,-3.1091513633728027,1,products_regulation_union
-cellar_32024R1719,cellar_eu_law,EU27_2020,6.234682559967041,-2.8072168827056885,1,products_regulation_union
-cellar_32024R1732,cellar_eu_law,EU27_2020,3.947854518890381,-2.0284576416015625,2,european_union_council
-cellar_32024R1689,cellar_eu_law,EU27_2020,4.032793998718262,-2.1529886722564697,2,european_union_council
-cellar_32024R1717,cellar_eu_law,EU27_2020,4.915552139282227,-3.5807814598083496,3,european_member_union
-cellar_32024R1352,cellar_eu_law,EU27_2020,4.84918737411499,-3.711336851119995,3,european_member_union
-cellar_32024R1356,cellar_eu_law,EU27_2020,4.887030601501465,-3.68247389793396,3,european_member_union
-cellar_32024R1359,cellar_eu_law,EU27_2020,5.113690376281738,-3.6077702045440674,3,european_member_union
-cellar_32024R1351,cellar_eu_law,EU27_2020,5.1030097007751465,-3.6598000526428223,3,european_member_union
-cellar_32024R1349,cellar_eu_law,EU27_2020,5.173116683959961,-3.6181559562683105,3,european_member_union
-cellar_32024R1244,cellar_eu_law,EU27_2020,4.234749794006348,-2.21921443939209,2,european_union_council
-cellar_32024L1785,cellar_eu_law,EU27_2020,4.409782409667969,-2.3308451175689697,2,european_union_council
-cellar_32024R1183,cellar_eu_law,EU27_2020,4.260815143585205,-2.509364128112793,2,european_union_council
-cellar_32024R0795,cellar_eu_law,EU27_2020,4.2375807762146,-2.3713417053222656,2,european_union_council
-cellar_52024PC0029,cellar_eu_law,EU27_2020,4.021061897277832,-2.08048939704895,2,european_union_council
-cellar_32023R2880,cellar_eu_law,EU27_2020,8.26956558227539,-2.8322272300720215,-1,noise
-cellar_32023R2890,cellar_eu_law,EU27_2020,6.569111347198486,-3.1182589530944824,1,products_regulation_union
-cellar_32023R2844,cellar_eu_law,EU27_2020,4.146787643432617,-2.962759256362915,2,european_union_council
-cellar_32023L2843,cellar_eu_law,EU27_2020,4.159106254577637,-2.899367094039917,2,european_union_council
-cellar_32023R2854,cellar_eu_law,EU27_2020,4.016781806945801,-2.3314647674560547,2,european_union_council
-cellar_32023R2841,cellar_eu_law,EU27_2020,4.13047456741333,-2.572906017303467,2,european_union_council
-cellar_32023R2845,cellar_eu_law,EU27_2020,3.7212820053100586,-2.8107051849365234,2,european_union_council
-cellar_32023R2667,cellar_eu_law,EU27_2020,4.693721294403076,-3.7908518314361572,3,european_member_union
-cellar_32023R2685,cellar_eu_law,EU27_2020,4.60134744644165,-3.946108818054199,3,european_member_union
-cellar_32023R2411,cellar_eu_law,EU27_2020,4.7174201011657715,-2.3969273567199707,-1,noise
-cellar_32023L2226,cellar_eu_law,EU27_2020,3.473006248474121,-3.1573853492736816,2,european_union_council
-cellar_52023PC0647,cellar_eu_law,EU27_2020,3.858811378479004,-2.63637638092041,2,european_union_council
-cellar_32023R2131,cellar_eu_law,EU27_2020,4.214391231536865,-3.165259599685669,2,european_union_council
-cellar_32023R1781,cellar_eu_law,EU27_2020,4.269419193267822,-2.38224720954895,2,european_union_council
-cellar_52023PC0515,cellar_eu_law,EU27_2020,4.023507118225098,-2.952047348022461,2,european_union_council
-cellar_52023PC0516,cellar_eu_law,EU27_2020,3.9163906574249268,-2.8407254219055176,2,european_union_council
-cellar_52023PC0368,cellar_eu_law,EU27_2020,3.7226600646972656,-2.7013909816741943,2,european_union_council
-cellar_52023PC0335,cellar_eu_law,EU27_2020,4.123687744140625,-2.26121187210083,2,european_union_council
-cellar_32023R1190,cellar_eu_law,EU27_2020,6.589227199554443,-3.0979220867156982,1,products_regulation_union
-cellar_32023R1191,cellar_eu_law,EU27_2020,8.22511100769043,-2.822737693786621,-1,noise
-cellar_32023R0956,cellar_eu_law,EU27_2020,4.781711101531982,-2.528470277786255,-1,noise
-cellar_32023R0969,cellar_eu_law,EU27_2020,4.2095184326171875,-3.150662660598755,2,european_union_council
-cellar_32023R0850,cellar_eu_law,EU27_2020,4.707696437835693,-3.8619801998138428,3,european_member_union
-cellar_52023PC0228,cellar_eu_law,EU27_2020,3.7093665599823,-2.761969566345215,2,european_union_council
-cellar_32022R2576,cellar_eu_law,EU27_2020,8.138204574584961,-2.9417667388916016,-1,noise
-cellar_32022R2583,cellar_eu_law,EU27_2020,6.631854057312012,-3.0890591144561768,1,products_regulation_union
-cellar_32022R2563,cellar_eu_law,EU27_2020,8.284025192260742,-2.88083815574646,-1,noise
-cellar_32022L2523,cellar_eu_law,EU27_2020,3.541872262954712,-3.1955204010009766,2,european_union_council
-cellar_32022L2556,cellar_eu_law,EU27_2020,3.799856662750244,-2.6582891941070557,2,european_union_council
-cellar_32022L2555,cellar_eu_law,EU27_2020,4.088697910308838,-2.575568675994873,2,european_union_council
-cellar_32022R2554,cellar_eu_law,EU27_2020,3.93233585357666,-2.593597650527954,2,european_union_council
-cellar_52022PC0729,cellar_eu_law,EU27_2020,4.696448802947998,-3.808688163757324,3,european_member_union
-cellar_52022PC0703,cellar_eu_law,EU27_2020,3.552597761154175,-3.1861753463745117,2,european_union_council
-cellar_52022PC0701,cellar_eu_law,EU27_2020,3.4952292442321777,-3.168853282928467,2,european_union_council
-cellar_32022R2371,cellar_eu_law,EU27_2020,4.414692401885986,-2.9955968856811523,2,european_union_council
-cellar_32022R2065,cellar_eu_law,EU27_2020,3.86626935005188,-2.600200653076172,2,european_union_council
-cellar_52022PC0496,cellar_eu_law,EU27_2020,3.896341323852539,-2.0892348289489746,2,european_union_council
-cellar_32022R1925,cellar_eu_law,EU27_2020,3.9385530948638916,-2.447392463684082,2,european_union_council
-cellar_32022R1034,cellar_eu_law,EU27_2020,4.450684070587158,-3.924217939376831,3,european_member_union
-cellar_32022R1035,cellar_eu_law,EU27_2020,4.492039680480957,-3.9268014430999756,3,european_member_union
-cellar_32022R1008,cellar_eu_law,EU27_2020,6.578789234161377,-3.0767767429351807,1,products_regulation_union
-cellar_32022R0972,cellar_eu_law,EU27_2020,8.236560821533203,-2.8830947875976562,-1,noise
-cellar_32022R0850,cellar_eu_law,EU27_2020,4.131443977355957,-3.112818717956543,2,european_union_council
-cellar_52022PC0658,cellar_eu_law,EU27_2020,4.643060207366943,-3.890587329864502,3,european_member_union
-cellar_52022PC0189,cellar_eu_law,EU27_2020,4.624126434326172,-3.938176155090332,3,european_member_union
-cellar_32022R0585,cellar_eu_law,EU27_2020,5.244892597198486,-3.5171475410461426,3,european_member_union
-cellar_32022R0488,cellar_eu_law,EU27_2020,6.208801746368408,-2.7894129753112793,1,products_regulation_union
-cellar_52022PC0120,cellar_eu_law,EU27_2020,3.5971977710723877,-2.8857266902923584,2,european_union_council
-cellar_52022PC0101,cellar_eu_law,EU27_2020,4.794270992279053,-2.8054614067077637,-1,noise
-cellar_52022PC0112,cellar_eu_law,EU27_2020,5.030108451843262,-3.721137046813965,3,european_member_union
-cellar_52022PC0068,cellar_eu_law,EU27_2020,3.936537742614746,-2.1178805828094482,2,european_union_council
-cellar_52022PC0055,cellar_eu_law,EU27_2020,4.536954402923584,-4.006951332092285,3,european_member_union
-cellar_52022PC0050,cellar_eu_law,EU27_2020,4.484699726104736,-3.961151123046875,3,european_member_union
-cellar_32021R2278,cellar_eu_law,EU27_2020,6.604007720947266,-3.0998122692108154,1,products_regulation_union
-cellar_32021R2283,cellar_eu_law,EU27_2020,8.290882110595703,-2.8476686477661133,-1,noise
-cellar_32021R2303,cellar_eu_law,EU27_2020,5.192708492279053,-3.6645193099975586,3,european_member_union
-cellar_52021PC0891,cellar_eu_law,EU27_2020,4.795071601867676,-3.774296998977661,3,european_member_union
-cellar_52021PC0890,cellar_eu_law,EU27_2020,5.068944931030273,-3.7032406330108643,3,european_member_union
-cellar_52021PC0762,cellar_eu_law,EU27_2020,3.7314045429229736,-2.289604663848877,2,european_union_council
-cellar_52021PC0757,cellar_eu_law,EU27_2020,4.126292705535889,-3.2197813987731934,2,european_union_council
-cellar_52021PC0756,cellar_eu_law,EU27_2020,4.241037845611572,-3.2663023471832275,2,european_union_council
-cellar_52021PC0760,cellar_eu_law,EU27_2020,4.088844299316406,-3.2038302421569824,2,european_union_council
-cellar_32021R2048,cellar_eu_law,EU27_2020,6.648062229156494,-3.0960988998413086,1,products_regulation_union
-cellar_32021R1973,cellar_eu_law,EU27_2020,6.224889278411865,-2.8065121173858643,1,products_regulation_union
-cellar_32021R1230,cellar_eu_law,EU27_2020,3.756326198577881,-2.97403621673584,2,european_union_council
-cellar_52021PC0402,cellar_eu_law,EU27_2020,4.352559566497803,-3.6422367095947266,3,european_member_union
-cellar_32021R1148,cellar_eu_law,EU27_2020,5.074492454528809,-3.4703567028045654,3,european_member_union
-cellar_32021R1147,cellar_eu_law,EU27_2020,5.277407646179199,-3.480161428451538,3,european_member_union
-cellar_32021R1060,cellar_eu_law,EU27_2020,5.196686267852783,-3.415627956390381,3,european_member_union
-cellar_32021R1077,cellar_eu_law,EU27_2020,5.107456207275391,-3.3717639446258545,3,european_member_union
+doc_id,source,country,political_group,primary_domain,umap_x,umap_y,cluster_id,cluster_label
+ep_FR_220119-18-11,plenary_ep,FR,Renew Europe Group,tech_regulation_ai,8.021946907043457,3.06227970123291,4,media | online | women
+ep_FR_231018-30-14,plenary_ep,FR,Renew Europe Group,tech_regulation_ai,7.514609336853027,3.1937880516052246,4,media | online | women
+ep_FR_250616-22-34,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,10.335543632507324,7.307055950164795,1,energy | commissioner | climate
+ep_FR_250212-13-42,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,9.708003997802734,7.840148448944092,1,energy | commissioner | climate
+ep_FR_211213-15-7,plenary_ep,FR,Group of the Greens/European Free Alliance,tech_regulation_ai,7.240029335021973,2.9155476093292236,4,media | online | women
+ep_FR_240207-21-9,plenary_ep,FR,Identity and Democracy Group,tech_regulation_ai,7.49865198135376,3.410601854324341,4,media | online | women
+ep_FR_260120-2-51,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,7.645443916320801,3.250202178955078,4,media | online | women
+ep_FR_260428-36-11,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,8.032049179077148,3.081120729446411,4,media | online | women
+ep_FR_240228-40-16,plenary_ep,FR,Identity and Democracy Group,tech_regulation_ai,9.28709888458252,2.822171688079834,3,data | digital | artificial
+ep_FR_190326-4-11,plenary_ep,FR,Europe of Nations and Freedom Group,economy_tax_competitiveness,8.644431114196777,3.003957748413086,-1,noise
+ep_FR_251126-29-10,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.374300003051758,4.159627437591553,-1,noise
+ep_FR_230509-7-5,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,10.626837730407715,6.222419738769531,1,energy | commissioner | climate
+ep_FR_260210-24-14,plenary_ep,FR,Renew Europe Group,tech_regulation_ai,7.445436000823975,2.9426894187927246,4,media | online | women
+ep_FR_231018-30-9,plenary_ep,FR,Identity and Democracy Group,tech_regulation_ai,7.548094272613525,3.2982311248779297,4,media | online | women
+ep_FR_211214-3-44,plenary_ep,FR,Group of the Greens/European Free Alliance,tech_regulation_ai,7.9580488204956055,2.9622209072113037,4,media | online | women
+ep_FR_211122-16-7,plenary_ep,FR,Identity and Democracy Group,migration_demography_identity,9.068756103515625,8.336973190307617,1,energy | commissioner | climate
+ep_FR_220324-2-37,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,9.752664566040039,6.664243698120117,1,energy | commissioner | climate
+ep_FR_260211-22-6,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,9.776348114013672,7.1891865730285645,1,energy | commissioner | climate
+ep_FR_251217-21-89,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.14579439163208,7.081254482269287,2,ukraine | war | russia
+ep_FR_210428-19-13,plenary_ep,FR,Identity and Democracy Group,tech_regulation_ai,7.558013916015625,3.0840253829956055,4,media | online | women
+ep_FR_210209-3-21,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.88845157623291,5.957033157348633,1,energy | commissioner | climate
+ep_FR_260429-35-38,plenary_ep,FR,Patriots for Europe Group,sovereignty_institutions_foreign,7.321715354919434,3.8735475540161133,4,media | online | women
+ep_FR_241023-20-30,plenary_ep,FR,Group of the Greens/European Free Alliance,sovereignty_institutions_foreign,7.396795272827148,3.9087274074554443,4,media | online | women
+ep_FR_210324-25-5,plenary_ep,FR,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,8.463204383850098,6.8521881103515625,1,energy | commissioner | climate
+ep_FR_260707-33-48,plenary_ep,FR,Patriots for Europe Group,tech_regulation_ai,9.335652351379395,2.764159679412842,3,data | digital | artificial
+ep_FR_230201-8-24,plenary_ep,FR,Non-attached Members,migration_demography_identity,7.936334609985352,9.211297988891602,2,ukraine | war | russia
+ep_FR_210325-8-18,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,6.874118328094482,7.8492302894592285,2,ukraine | war | russia
+ep_FR_210913-15-3,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,8.664619445800781,6.747441291809082,1,energy | commissioner | climate
+ep_FR_240205-18-4,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,6.343441486358643,8.960598945617676,2,ukraine | war | russia
+ep_FR_220518-18-9,plenary_ep,FR,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,5.896478652954102,7.666341304779053,2,ukraine | war | russia
+ep_FR_251215-16-9,plenary_ep,FR,Europe of Sovereign Nations Group,economy_tax_competitiveness,11.007890701293945,7.723590850830078,1,energy | commissioner | climate
+ep_FR_200708-21-6,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,8.760533332824707,6.787840366363525,1,energy | commissioner | climate
+ep_FR_210120-12-6,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,9.281722068786621,6.497780799865723,1,energy | commissioner | climate
+ep_FR_190328-4-13,plenary_ep,FR,Europe of Nations and Freedom Group,other,9.01873779296875,7.327010154724121,1,energy | commissioner | climate
+ep_FR_190212-6-10,plenary_ep,FR,Europe of Nations and Freedom Group,,8.984399795532227,8.08681583404541,1,energy | commissioner | climate
+ep_FR_200915-4-25,plenary_ep,FR,Group of the Greens/European Free Alliance,sovereignty_institutions_foreign,6.685605049133301,8.66826343536377,2,ukraine | war | russia
+ep_FR_190417-6-13,plenary_ep,FR,Europe of Nations and Freedom Group,migration_demography_identity,8.41199016571045,7.836452484130859,1,energy | commissioner | climate
+ep_FR_231017-26-16,plenary_ep,FR,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.476491928100586,7.379200458526611,2,ukraine | war | russia
+ep_FR_231122-29-37,plenary_ep,FR,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.278929710388184,7.400712966918945,2,ukraine | war | russia
+ep_FR_210518-4-23,plenary_ep,FR,Group of the Greens/European Free Alliance,migration_demography_identity,7.633031845092773,9.163094520568848,2,ukraine | war | russia
+ep_FR_221003-9-10,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,8.590639114379883,6.762783050537109,1,energy | commissioner | climate
+ep_FR_220704-14-19,plenary_ep,FR,Renew Europe Group,migration_demography_identity,7.880492687225342,9.16771411895752,2,ukraine | war | russia
+ep_FR_260708-29-41,plenary_ep,FR,Non-attached Members,migration_demography_identity,7.7745161056518555,5.562645435333252,-1,noise
+ep_FR_221003-9-32,plenary_ep,FR,Renew Europe Group,other,8.888570785522461,6.9231953620910645,1,energy | commissioner | climate
+ep_FR_211214-16-1,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,6.740171432495117,7.93807315826416,2,ukraine | war | russia
+ep_FR_230117-3-28,plenary_ep,FR,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.61451530456543,6.360419273376465,1,energy | commissioner | climate
+ep_FR_211124-9-29,plenary_ep,FR,Group of the European People's Party (Christian Democrats),other,8.491652488708496,6.790558815002441,1,energy | commissioner | climate
+ep_FR_260210-26-85,plenary_ep,FR,Patriots for Europe Group,migration_demography_identity,7.826056480407715,9.026162147521973,2,ukraine | war | russia
+ep_FR_250401-22-16,plenary_ep,FR,Group of the Greens/European Free Alliance,sovereignty_institutions_foreign,7.397170066833496,7.217360496520996,2,ukraine | war | russia
+ep_FR_250122-13-58,plenary_ep,FR,Patriots for Europe Group,migration_demography_identity,9.016379356384277,8.665785789489746,1,energy | commissioner | climate
+ep_FR_201124-4-9,plenary_ep,FR,Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,8.097938537597656,3.421130657196045,4,media | online | women
+ep_FR_221017-11-14,plenary_ep,FR,Group of the Greens/European Free Alliance,other,9.588040351867676,8.56371021270752,1,energy | commissioner | climate
+ep_FR_220705-29-40,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,12.106303215026855,6.700356483459473,1,energy | commissioner | climate
+ep_FR_241023-15-34,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,11.269275665283203,6.770877361297607,1,energy | commissioner | climate
+ep_FR_211110-14-13,plenary_ep,FR,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,8.735188484191895,4.966081619262695,0,tax | money | corruption
+ep_FR_220606-18-8,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,8.886459350585938,6.655939102172852,1,energy | commissioner | climate
+ep_FR_250122-16-27,plenary_ep,FR,Group of the Greens/European Free Alliance,other,9.415548324584961,6.395759582519531,1,energy | commissioner | climate
+ep_FR_250522-2-6,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,10.078913688659668,6.882871627807617,1,energy | commissioner | climate
+ep_FR_210607-19-5,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,9.502622604370117,5.898226737976074,1,energy | commissioner | climate
+ep_FR_241008-10-49,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,10.939629554748535,6.615560531616211,1,energy | commissioner | climate
+ep_FR_250505-22-23,plenary_ep,FR,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.861791610717773,6.8919572830200195,1,energy | commissioner | climate
+ep_FR_191022-18-23,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,9.536707878112793,6.2987751960754395,1,energy | commissioner | climate
+ep_FR_220623-3-6,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,8.82264518737793,5.125190258026123,0,tax | money | corruption
+ep_FR_200723-8-8,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,9.06417179107666,6.347093105316162,1,energy | commissioner | climate
+ep_FR_220309-17-5,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,8.874019622802734,4.967553615570068,0,tax | money | corruption
+ep_FR_211124-13-20,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,12.04847240447998,6.591598987579346,1,energy | commissioner | climate
+ep_FR_210608-6-9,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,9.148025512695312,6.325170516967773,1,energy | commissioner | climate
+ep_FR_250310-19-24,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,9.52350902557373,6.207939147949219,1,energy | commissioner | climate
+ep_FR_211020-17-7,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,8.802807807922363,5.090359210968018,0,tax | money | corruption
+ep_FR_240115-15-6,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,11.79088020324707,7.184609889984131,1,energy | commissioner | climate
+ep_FR_250210-13-15,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,9.579566955566406,5.519681453704834,1,energy | commissioner | climate
+ep_FR_221004-23-11,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,10.1126708984375,7.060788631439209,1,energy | commissioner | climate
+ep_FR_251007-2-20,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,10.552964210510254,5.002215385437012,1,energy | commissioner | climate
+ep_FR_241009-11-18,plenary_ep,FR,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,9.106475830078125,5.381657123565674,0,tax | money | corruption
+ep_FR_191216-15-14,plenary_ep,FR,Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,8.679037094116211,4.762153148651123,0,tax | money | corruption
+ep_FR_230117-18-4,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,7.748369216918945,4.634085178375244,-1,noise
+ep_FR_240919-17-3,plenary_ep,FR,Patriots for Europe Group,sovereignty_institutions_foreign,7.707019329071045,8.488988876342773,2,ukraine | war | russia
+ep_FR_250709-3-36,plenary_ep,FR,Non-attached Members,economy_tax_competitiveness,9.09739875793457,7.132172584533691,1,energy | commissioner | climate
+ep_FR_250312-18-14,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,8.767759323120117,6.18320369720459,1,energy | commissioner | climate
+ep_FR_250910-2-10,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,10.340758323669434,7.879886627197266,1,energy | commissioner | climate
+ep_FR_190716-16-10,plenary_ep,FR,Identity and Democracy Group,sovereignty_institutions_foreign,6.031758785247803,7.890695095062256,2,ukraine | war | russia
+ep_FR_220913-3-7,plenary_ep,FR,Identity and Democracy Group,other,11.959226608276367,6.495227813720703,1,energy | commissioner | climate
+ep_FR_190312-53-10,plenary_ep,FR,Europe of Nations and Freedom Group,sovereignty_institutions_foreign,7.258809566497803,4.030165195465088,4,media | online | women
+ep_FR_250211-2-30,plenary_ep,FR,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.556661605834961,7.123172760009766,1,energy | commissioner | climate
+ep_FR_200310-4-70,plenary_ep,FR,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,8.67880916595459,6.811227321624756,1,energy | commissioner | climate
+ep_FR_191125-14-3,plenary_ep,FR,Renew Europe Group,other,10.838689804077148,6.32638692855835,1,energy | commissioner | climate
+ep_FR_230612-22-23,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,10.898580551147461,6.70012903213501,1,energy | commissioner | climate
+ep_FR_250521-13-17,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,6.8358588218688965,7.252898216247559,2,ukraine | war | russia
+ep_FR_230118-9-15,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,10.484062194824219,6.631196022033691,1,energy | commissioner | climate
+ep_FR_190916-18-11,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,6.904834747314453,6.845813274383545,2,ukraine | war | russia
+ep_FR_201006-11-28,plenary_ep,FR,Identity and Democracy Group,economy_tax_competitiveness,11.735164642333984,6.290066242218018,1,energy | commissioner | climate
+ep_FR_251020-16-4,plenary_ep,FR,Patriots for Europe Group,tech_regulation_ai,8.009543418884277,3.161524534225464,4,media | online | women
+ep_FR_241008-10-31,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,11.057308197021484,6.722052097320557,1,energy | commissioner | climate
+ep_FR_250521-16-7,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,11.928775787353516,6.787533760070801,1,energy | commissioner | climate
+ep_FR_251126-21-21,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,7.973006725311279,7.470034122467041,2,ukraine | war | russia
+ep_FR_251125-2-65,plenary_ep,FR,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.747002601623535,7.67915153503418,2,ukraine | war | russia
+ep_FR_250709-25-12,plenary_ep,FR,Patriots for Europe Group,economy_tax_competitiveness,10.470498085021973,7.910261154174805,1,energy | commissioner | climate
+ep_FR_231004-23-12,plenary_ep,FR,Renew Europe Group,economy_tax_competitiveness,10.622879028320312,8.111870765686035,1,energy | commissioner | climate
+ep_FR_250401-21-31,plenary_ep,FR,Renew Europe Group,sovereignty_institutions_foreign,5.629423141479492,7.247318267822266,2,ukraine | war | russia
+ep_FR_191217-29-34,plenary_ep,FR,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.191853523254395,7.785381317138672,1,energy | commissioner | climate
+ep_IE_250910-31-44,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,7.41365385055542,3.5445971488952637,4,media | online | women
+ep_IE_230419-23-10,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,9.412947654724121,4.149184226989746,-1,noise
+ep_IE_220915-9-22,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.803994178771973,5.33126974105835,1,energy | commissioner | climate
+ep_IE_251022-3-11,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.798440933227539,8.81346321105957,1,energy | commissioner | climate
+ep_IE_260429-36-41,plenary_ep,IE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,7.297928810119629,2.811331033706665,4,media | online | women
+ep_IE_241024-3-62,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.364411354064941,7.522441387176514,1,energy | commissioner | climate
+ep_IE_221124-2-22,plenary_ep,IE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.261808395385742,3.625131130218506,-1,noise
+ep_IE_220503-3-32,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,tech_regulation_ai,9.498539924621582,2.5564382076263428,3,data | digital | artificial
+ep_IE_200212-37-35,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.511953353881836,3.693814277648926,-1,noise
+ep_IE_240312-31-23,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,7.43788480758667,3.6734280586242676,4,media | online | women
+ep_IE_201214-24-31,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.814970016479492,5.391482353210449,1,energy | commissioner | climate
+ep_IE_260519-26-9,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,tech_regulation_ai,9.468944549560547,2.603032112121582,3,data | digital | artificial
+ep_IE_210706-4-9,plenary_ep,IE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,11.049544334411621,6.145901679992676,1,energy | commissioner | climate
+ep_IE_221124-3-27,plenary_ep,IE,Group of the European People's Party (Christian Democrats),other,10.292888641357422,6.335716247558594,1,energy | commissioner | climate
+ep_IE_231019-5-9,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,10.605667114257812,7.637240886688232,1,energy | commissioner | climate
+ep_IE_260429-36-21,plenary_ep,IE,Renew Europe Group,tech_regulation_ai,7.221830368041992,2.914656400680542,4,media | online | women
+ep_IE_230510-77-24,plenary_ep,IE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,7.2407636642456055,2.8574142456054688,4,media | online | women
+ep_IE_220609-18-17,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,other,11.296618461608887,5.852495193481445,1,energy | commissioner | climate
+ep_IE_260311-24-9,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,tech_regulation_ai,7.223813533782959,2.8059616088867188,4,media | online | women
+ep_IE_230314-3-38,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.350884437561035,3.0258255004882812,3,data | digital | artificial
+ep_IE_221018-22-44,plenary_ep,IE,Renew Europe Group,tech_regulation_ai,8.6823148727417,3.627739429473877,3,data | digital | artificial
+ep_IE_251124-13-36,plenary_ep,IE,Group of the European People's Party (Christian Democrats),migration_demography_identity,8.096980094909668,9.306720733642578,2,ukraine | war | russia
+ep_IE_221121-17-22,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,9.543937683105469,5.7347941398620605,1,energy | commissioner | climate
+ep_IE_230614-24-47,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.839493751525879,5.169620990753174,1,energy | commissioner | climate
+ep_IE_221109-17-4,plenary_ep,IE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,8.909346580505371,3.7061283588409424,3,data | digital | artificial
+ep_IE_220323-23-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,8.398505210876465,4.9204277992248535,0,tax | money | corruption
+ep_IE_241009-14-13,plenary_ep,IE,Renew Europe Group,other,7.739645004272461,5.510900497436523,-1,noise
+ep_IE_220706-24-21,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,7.337364196777344,7.832920551300049,2,ukraine | war | russia
+ep_IE_240229-23-11,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,migration_demography_identity,7.90114164352417,9.216291427612305,2,ukraine | war | russia
+ep_IE_230711-42-14,plenary_ep,IE,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.225714683532715,8.057825088500977,2,ukraine | war | russia
+ep_IE_251126-21-25,plenary_ep,IE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,7.4094014167785645,7.73898458480835,2,ukraine | war | russia
+ep_IE_210308-20-27,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.543329238891602,6.292174816131592,1,energy | commissioner | climate
+ep_IE_241008-4-58,plenary_ep,IE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.9505767822265625,8.70219612121582,2,ukraine | war | russia
+ep_IE_240313-44-39,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,migration_demography_identity,5.716059684753418,8.598352432250977,2,ukraine | war | russia
+ep_IE_230713-18-10,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,migration_demography_identity,7.484681129455566,8.969247817993164,2,ukraine | war | russia
+ep_IE_230315-29-18,plenary_ep,IE,Group of the European People's Party (Christian Democrats),migration_demography_identity,8.588619232177734,8.836874008178711,1,energy | commissioner | climate
+ep_IE_211110-19-4,plenary_ep,IE,Group of the Greens/European Free Alliance,migration_demography_identity,7.8346123695373535,9.284547805786133,2,ukraine | war | russia
+ep_IE_190415-19-9,plenary_ep,IE,Confederal Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,9.863321304321289,4.902036666870117,0,tax | money | corruption
+ep_IE_241022-3-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,5.915374755859375,8.778624534606934,2,ukraine | war | russia
+ep_IE_230417-20-4,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.826418876647949,7.682149410247803,2,ukraine | war | russia
+ep_IE_210914-8-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.083355903625488,9.184638023376465,2,ukraine | war | russia
+ep_IE_191023-7-109,plenary_ep,IE,Group of the European United Left - Nordic Green Left,sovereignty_institutions_foreign,6.842909812927246,8.745039939880371,2,ukraine | war | russia
+ep_IE_221213-30-37,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,5.7245965003967285,8.585726737976074,2,ukraine | war | russia
+ep_IE_241125-12-6,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,7.419192314147949,9.247025489807129,2,ukraine | war | russia
+ep_IE_240424-41-15,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.116287231445312,5.335098743438721,1,energy | commissioner | climate
+ep_IE_230417-15-90,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.486727714538574,6.199871063232422,1,energy | commissioner | climate
+ep_IE_210608-12-7,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.558215618133545,9.127419471740723,2,ukraine | war | russia
+ep_IE_201125-6-60,plenary_ep,IE,Renew Europe Group,migration_demography_identity,8.163782119750977,6.9851531982421875,1,energy | commissioner | climate
+ep_IE_191009-14-68,plenary_ep,IE,Group of the European United Left - Nordic Green Left,sovereignty_institutions_foreign,7.75270414352417,7.640410900115967,2,ukraine | war | russia
+ep_IE_220308-9-77,plenary_ep,IE,Group of the Greens/European Free Alliance,migration_demography_identity,5.601641654968262,7.332727909088135,2,ukraine | war | russia
+ep_IE_200129-26-13,plenary_ep,IE,Group of the Greens/European Free Alliance,other,11.050143241882324,5.9470977783203125,1,energy | commissioner | climate
+ep_IE_241009-12-35,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,9.870511054992676,8.889582633972168,1,energy | commissioner | climate
+ep_IE_250521-14-25,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.765088081359863,5.016601085662842,1,energy | commissioner | climate
+ep_IE_190211-13-13,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,8.511153221130371,5.009651184082031,0,tax | money | corruption
+ep_IE_250506-22-56,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.100980758666992,6.813323020935059,1,energy | commissioner | climate
+ep_IE_230509-31-22,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,9.212158203125,6.207115650177002,1,energy | commissioner | climate
+ep_IE_220404-14-17,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,8.98142147064209,5.04266881942749,0,tax | money | corruption
+ep_IE_211213-24-7,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,11.739761352539062,7.375446796417236,1,energy | commissioner | climate
+ep_IE_190418-5-4,plenary_ep,IE,Confederal Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,10.820560455322266,6.014884948730469,1,energy | commissioner | climate
+ep_IE_240312-34-5,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,11.17983341217041,6.806769371032715,1,energy | commissioner | climate
+ep_IE_231213-26-10,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,9.848912239074707,8.867156028747559,1,energy | commissioner | climate
+ep_IE_231213-26-23,plenary_ep,IE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,9.897378921508789,8.886483192443848,1,energy | commissioner | climate
+ep_IE_260309-18-21,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,11.362737655639648,7.7135186195373535,1,energy | commissioner | climate
+ep_IE_240227-23-14,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.801875114440918,5.107685089111328,1,energy | commissioner | climate
+ep_IE_220623-3-17,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,8.875445365905762,5.06633996963501,0,tax | money | corruption
+ep_IE_220518-25-35,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,8.979825019836426,5.046394348144531,0,tax | money | corruption
+ep_IE_260427-21-5,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,10.86984634399414,7.692410469055176,1,energy | commissioner | climate
+ep_IE_210118-22-7,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,10.919907569885254,7.918484210968018,1,energy | commissioner | climate
+ep_IE_240423-37-2,plenary_ep,IE,Group of the European People's Party (Christian Democrats),other,6.747369289398193,5.3917717933654785,4,media | online | women
+ep_IE_220217-21-7,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.1588716506958,7.506063461303711,1,energy | commissioner | climate
+ep_IE_210426-22-23,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.0743989944458,6.276890754699707,1,energy | commissioner | climate
+ep_IE_230614-25-7,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,8.472452163696289,4.917808532714844,0,tax | money | corruption
+ep_IE_240916-14-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.159003257751465,7.677559852600098,1,energy | commissioner | climate
+ep_IE_230712-27-23,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,8.939465522766113,5.018185138702393,0,tax | money | corruption
+ep_IE_190418-4-1,plenary_ep,IE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.7385835647583,5.012711048126221,1,energy | commissioner | climate
+ep_IE_230531-15-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.331125736236572,3.8980765342712402,4,media | online | women
+ep_IE_200709-8-62,plenary_ep,IE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.342976093292236,7.910122871398926,2,ukraine | war | russia
+ep_IE_240229-4-15,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,8.014362335205078,3.9587247371673584,3,data | digital | artificial
+ep_IE_220704-20-4,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.667962074279785,6.943752288818359,1,energy | commissioner | climate
+ep_IE_240312-27-35,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.715686798095703,3.6522200107574463,4,media | online | women
+ep_IE_230213-18-17,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.995481967926025,4.022625923156738,4,media | online | women
+ep_IE_250911-6-35,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,5.688358306884766,6.760770320892334,2,ukraine | war | russia
+ep_IE_240206-21-45,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,5.6217427253723145,8.504366874694824,2,ukraine | war | russia
+ep_IE_201008-6-1,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,8.34791088104248,4.936312198638916,0,tax | money | corruption
+ep_IE_230911-17-11,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.046230792999268,6.876731872558594,2,ukraine | war | russia
+ep_IE_231004-22-8,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.658891677856445,6.584587097167969,1,energy | commissioner | climate
+ep_IE_251007-25-20,plenary_ep,IE,Renew Europe Group,other,7.09232234954834,9.221935272216797,2,ukraine | war | russia
+ep_IE_220119-22-30,plenary_ep,IE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.331958293914795,7.580473899841309,2,ukraine | war | russia
+ep_IE_250505-18-4,plenary_ep,IE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.446517467498779,7.601279258728027,2,ukraine | war | russia
+ep_IE_220215-9-15,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.754188060760498,6.981144428253174,1,energy | commissioner | climate
+ep_IE_220704-12-24,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,other,6.727803707122803,5.695964813232422,4,media | online | women
+ep_IE_251216-35-56,plenary_ep,IE,Group of the European People's Party (Christian Democrats),migration_demography_identity,6.71880578994751,5.459018707275391,4,media | online | women
+ep_IE_250211-16-39,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,5.742546081542969,8.619124412536621,2,ukraine | war | russia
+ep_IE_210209-9-9,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.093737602233887,7.115751266479492,2,ukraine | war | russia
+ep_IE_191126-26-47,plenary_ep,IE,Renew Europe Group,economy_tax_competitiveness,10.9468994140625,7.881072521209717,1,energy | commissioner | climate
+ep_IE_221018-28-7,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,5.4222893714904785,7.471541881561279,2,ukraine | war | russia
+ep_IE_250619-2-31,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,7.125736236572266,7.813257694244385,2,ukraine | war | russia
+ep_IE_251124-16-24,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.5253324508667,6.387328147888184,1,energy | commissioner | climate
+ep_IE_210209-10-7,plenary_ep,IE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.402154445648193,9.10506534576416,2,ukraine | war | russia
+ep_IE_201217-10-17,plenary_ep,IE,Renew Europe Group,sovereignty_institutions_foreign,6.968618392944336,6.878551483154297,2,ukraine | war | russia
+ep_BE_211214-19-11,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.576480865478516,7.935646057128906,1,energy | commissioner | climate
+ep_BE_241217-19-155,plenary_ep,BE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,7.270793914794922,3.601912260055542,4,media | online | women
+ep_BE_190130-24-5,plenary_ep,BE,European Conservatives and Reformists Group,tech_regulation_ai,10.464665412902832,4.8454270362854,1,energy | commissioner | climate
+ep_BE_250618-19-45,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.845118522644043,6.525676727294922,1,energy | commissioner | climate
+ep_BE_240226-16-24,plenary_ep,BE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.481588363647461,3.1651430130004883,4,media | online | women
+ep_BE_240425-4-5,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.231072425842285,6.181690216064453,1,energy | commissioner | climate
+ep_BE_210325-7-6,plenary_ep,BE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.312610626220703,2.9431324005126953,3,data | digital | artificial
+ep_BE_230711-35-13,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,11.177228927612305,5.943915843963623,1,energy | commissioner | climate
+ep_BE_220119-16-29,plenary_ep,BE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,7.8041276931762695,2.866511821746826,4,media | online | women
+ep_BE_190417-62-8,plenary_ep,BE,Group of the Alliance of Liberals and Democrats for Europe,economy_tax_competitiveness,10.259316444396973,5.998807430267334,1,energy | commissioner | climate
+ep_BE_251020-15-3,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.159941673278809,6.8470282554626465,1,energy | commissioner | climate
+ep_BE_220309-12-3,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.387735366821289,7.784883499145508,1,energy | commissioner | climate
+ep_BE_211214-3-31,plenary_ep,BE,Identity and Democracy Group,tech_regulation_ai,7.973450183868408,2.945993661880493,4,media | online | women
+ep_BE_240312-27-39,plenary_ep,BE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.419297218322754,3.642522096633911,4,media | online | women
+ep_BE_230711-4-5,plenary_ep,BE,European Conservatives and Reformists Group,tech_regulation_ai,10.811843872070312,6.543534755706787,1,energy | commissioner | climate
+ep_BE_221017-11-2,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.733112335205078,8.72557258605957,1,energy | commissioner | climate
+ep_BE_200210-12-1,plenary_ep,BE,Group of the Greens/European Free Alliance,tech_regulation_ai,9.56786060333252,2.5351030826568604,3,data | digital | artificial
+ep_BE_260616-33-8,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.730072498321533,7.903327465057373,2,ukraine | war | russia
+ep_BE_240207-32-2,plenary_ep,BE,Group of the European People's Party (Christian Democrats),other,9.73580551147461,8.784021377563477,1,energy | commissioner | climate
+ep_BE_251216-24-25,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.945365905761719,7.670834064483643,2,ukraine | war | russia
+ep_BE_260519-2-9,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,tech_regulation_ai,7.933969497680664,3.8159563541412354,4,media | online | women
+ep_BE_260428-36-32,plenary_ep,BE,Renew Europe Group,tech_regulation_ai,8.087379455566406,2.9381837844848633,4,media | online | women
+ep_BE_210708-11-12,plenary_ep,BE,European Conservatives and Reformists Group,other,7.194040298461914,3.388645887374878,4,media | online | women
+ep_BE_230613-19-72,plenary_ep,BE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.321381568908691,2.69791841506958,3,data | digital | artificial
+ep_BE_251022-23-7,plenary_ep,BE,Renew Europe Group,economy_tax_competitiveness,9.77854061126709,6.000626087188721,1,energy | commissioner | climate
+ep_BE_250402-4-29,plenary_ep,BE,Patriots for Europe Group,economy_tax_competitiveness,11.330822944641113,6.6475749015808105,1,energy | commissioner | climate
+ep_BE_230417-15-44,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,12.090725898742676,6.672988414764404,1,energy | commissioner | climate
+ep_BE_260121-19-31,plenary_ep,BE,Patriots for Europe Group,migration_demography_identity,8.043180465698242,9.147331237792969,2,ukraine | war | russia
+ep_BE_230509-34-14,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,6.388617992401123,9.106069564819336,2,ukraine | war | russia
+ep_BE_241008-4-6,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,6.092584609985352,8.788229942321777,2,ukraine | war | russia
+ep_BE_221123-15-8,plenary_ep,BE,Identity and Democracy Group,sovereignty_institutions_foreign,8.945063591003418,6.4924798011779785,1,energy | commissioner | climate
+ep_BE_201126-10-5,plenary_ep,BE,European Conservatives and Reformists Group,sovereignty_institutions_foreign,6.295322418212891,9.005433082580566,2,ukraine | war | russia
+ep_BE_251112-15-6,plenary_ep,BE,European Conservatives and Reformists Group,migration_demography_identity,8.03624439239502,9.30611515045166,2,ukraine | war | russia
+ep_BE_200618-14-9,plenary_ep,BE,Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,9.455819129943848,8.10624885559082,1,energy | commissioner | climate
+ep_BE_210707-4-22,plenary_ep,BE,European Conservatives and Reformists Group,migration_demography_identity,6.828151226043701,8.365038871765137,2,ukraine | war | russia
+ep_BE_240312-35-16,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,7.584600925445557,9.038647651672363,2,ukraine | war | russia
+ep_BE_230911-17-19,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,5.71237325668335,7.258945941925049,2,ukraine | war | russia
+ep_BE_210310-12-12,plenary_ep,BE,Renew Europe Group,migration_demography_identity,7.411569595336914,2.7313170433044434,4,media | online | women
+ep_BE_230215-23-16,plenary_ep,BE,European Conservatives and Reformists Group,migration_demography_identity,7.857087135314941,9.206180572509766,2,ukraine | war | russia
+ep_BE_210211-16-7,plenary_ep,BE,European Conservatives and Reformists Group,migration_demography_identity,6.352798938751221,9.061802864074707,2,ukraine | war | russia
+ep_BE_191023-7-13,plenary_ep,BE,Renew Europe Group,migration_demography_identity,7.12019157409668,8.751773834228516,2,ukraine | war | russia
+ep_BE_230914-5-10,plenary_ep,BE,Group of the European People's Party (Christian Democrats),other,9.235849380493164,7.710050106048584,1,energy | commissioner | climate
+ep_BE_211021-7-16,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,8.101511001586914,8.738282203674316,2,ukraine | war | russia
+ep_BE_210610-5-13,plenary_ep,BE,Group of the European People's Party (Christian Democrats),other,10.96028995513916,7.71508264541626,1,energy | commissioner | climate
+ep_BE_220120-7-49,plenary_ep,BE,Group of the European People's Party (Christian Democrats),other,10.956978797912598,7.637652397155762,1,energy | commissioner | climate
+ep_BE_210120-4-13,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,7.789238929748535,6.581357479095459,1,energy | commissioner | climate
+ep_BE_211005-10-28,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,7.72491979598999,9.014020919799805,2,ukraine | war | russia
+ep_BE_210623-17-4,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.474703788757324,6.9721455574035645,1,energy | commissioner | climate
+ep_BE_260706-21-4,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.331104278564453,8.26101016998291,1,energy | commissioner | climate
+ep_BE_230510-73-19,plenary_ep,BE,Identity and Democracy Group,migration_demography_identity,7.969065189361572,9.262592315673828,2,ukraine | war | russia
+ep_BE_250212-13-52,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,7.942628860473633,8.248212814331055,2,ukraine | war | russia
+ep_BE_190114-17-4,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,11.0977201461792,5.492397785186768,1,energy | commissioner | climate
+ep_BE_230509-4-43,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,9.4979887008667,5.829996585845947,1,energy | commissioner | climate
+ep_BE_250213-3-85,plenary_ep,BE,Patriots for Europe Group,economy_tax_competitiveness,10.867451667785645,8.051663398742676,1,energy | commissioner | climate
+ep_BE_190404-2-16,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.017683029174805,5.312554359436035,0,tax | money | corruption
+ep_BE_190116-49-5,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.310276985168457,5.7647294998168945,1,energy | commissioner | climate
+ep_BE_241127-15-13,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,11.214653968811035,6.530910015106201,1,energy | commissioner | climate
+ep_BE_230215-24-10,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,11.677868843078613,7.261109352111816,1,energy | commissioner | climate
+ep_BE_191126-23-19,plenary_ep,BE,Renew Europe Group,economy_tax_competitiveness,9.830669403076172,6.29959774017334,1,energy | commissioner | climate
+ep_BE_191126-23-1,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,9.889073371887207,6.432105541229248,1,energy | commissioner | climate
+ep_BE_220705-29-59,plenary_ep,BE,Identity and Democracy Group,economy_tax_competitiveness,12.123973846435547,6.635610580444336,1,energy | commissioner | climate
+ep_BE_221214-3-6,plenary_ep,BE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.808152198791504,6.414245128631592,1,energy | commissioner | climate
+ep_BE_220504-74-20,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.25660514831543,6.124515533447266,1,energy | commissioner | climate
+ep_BE_241218-21-51,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,11.60543441772461,6.3327555656433105,1,energy | commissioner | climate
+ep_BE_230913-22-5,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,9.829873085021973,6.259461879730225,1,energy | commissioner | climate
+ep_BE_260708-5-21,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.042344093322754,6.465642929077148,1,energy | commissioner | climate
+ep_BE_230118-6-6,plenary_ep,BE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.642796516418457,6.347790241241455,1,energy | commissioner | climate
+ep_BE_200212-7-16,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.072729110717773,6.164516925811768,1,energy | commissioner | climate
+ep_BE_200513-17-34,plenary_ep,BE,Group of the European United Left - Nordic Green Left,economy_tax_competitiveness,9.137612342834473,5.267189979553223,0,tax | money | corruption
+ep_BE_201006-11-27,plenary_ep,BE,Renew Europe Group,economy_tax_competitiveness,11.141254425048828,6.281423568725586,1,energy | commissioner | climate
+ep_BE_260707-2-24,plenary_ep,BE,Renew Europe Group,economy_tax_competitiveness,11.830821990966797,6.539637088775635,1,energy | commissioner | climate
+ep_BE_240314-6-16,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.65981388092041,8.646173477172852,1,energy | commissioner | climate
+ep_BE_241022-17-52,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.663725852966309,5.9517316818237305,1,energy | commissioner | climate
+ep_BE_211005-7-26,plenary_ep,BE,European Conservatives and Reformists Group,sovereignty_institutions_foreign,8.916845321655273,6.708041191101074,1,energy | commissioner | climate
+ep_BE_220215-20-9,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.847015380859375,5.093267917633057,1,energy | commissioner | climate
+ep_BE_260210-22-55,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.879169940948486,8.587831497192383,2,ukraine | war | russia
+ep_BE_230712-3-40,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,6.290995121002197,7.620232105255127,2,ukraine | war | russia
+ep_BE_240423-46-2,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,11.55317497253418,6.818756103515625,1,energy | commissioner | climate
+ep_BE_230912-25-17,plenary_ep,BE,European Conservatives and Reformists Group,sovereignty_institutions_foreign,7.295152187347412,8.388803482055664,2,ukraine | war | russia
+ep_BE_230601-2-19,plenary_ep,BE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.396334171295166,4.111851692199707,4,media | online | women
+ep_BE_200115-6-114,plenary_ep,BE,Group of the European United Left - Nordic Green Left,sovereignty_institutions_foreign,9.18583869934082,6.924962997436523,1,energy | commissioner | climate
+ep_BE_250211-2-31,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,economy_tax_competitiveness,10.167911529541016,7.704628944396973,1,energy | commissioner | climate
+ep_BE_250213-3-46,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.591018676757812,8.105472564697266,1,energy | commissioner | climate
+ep_BE_210429-8-9,plenary_ep,BE,The Left group in the European Parliament - GUE/NGL,sovereignty_institutions_foreign,6.207629203796387,6.75705623626709,2,ukraine | war | russia
+ep_BE_260428-41-27,plenary_ep,BE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.3394670486450195,7.149486064910889,2,ukraine | war | russia
+ep_BE_241024-4-30,plenary_ep,BE,Patriots for Europe Group,tech_regulation_ai,7.39704704284668,3.50864839553833,4,media | online | women
+ep_BE_240312-4-24,plenary_ep,BE,European Conservatives and Reformists Group,sovereignty_institutions_foreign,5.861427307128906,6.876340866088867,2,ukraine | war | russia
+ep_BE_240917-10-32,plenary_ep,BE,Patriots for Europe Group,economy_tax_competitiveness,11.98753547668457,6.744459629058838,1,energy | commissioner | climate
+ep_BE_250908-15-10,plenary_ep,BE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.998008728027344,6.8155012130737305,1,energy | commissioner | climate
+ep_BE_200915-7-45,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.222104072570801,8.798385620117188,2,ukraine | war | russia
+ep_BE_220215-17-7,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,8.077430725097656,5.028674125671387,0,tax | money | corruption
+ep_BE_251022-29-48,plenary_ep,BE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.850561141967773,6.998129844665527,1,energy | commissioner | climate
+ep_BE_260119-16-4,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,10.52419662475586,8.195805549621582,1,energy | commissioner | climate
+ep_BE_201123-21-1,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,8.331317901611328,6.646137237548828,1,energy | commissioner | climate
+ep_BE_210609-5-13,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,7.108731746673584,6.843972206115723,2,ukraine | war | russia
+ep_BE_260707-29-23,plenary_ep,BE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.602808952331543,8.103787422180176,1,energy | commissioner | climate
+ep_BE_190916-18-4,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,6.839129447937012,7.020873546600342,2,ukraine | war | russia
+ep_BE_250121-9-15,plenary_ep,BE,Renew Europe Group,sovereignty_institutions_foreign,8.570221900939941,7.296553611755371,1,energy | commissioner | climate
+ep_BE_211005-13-3,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,other,6.278876304626465,9.109046936035156,2,ukraine | war | russia
+ep_BE_201126-9-8,plenary_ep,BE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.411916732788086,8.60906982421875,2,ukraine | war | russia
+ep_AT_190115-39-11,plenary_ep,AT,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.324633598327637,6.109106063842773,1,energy | commissioner | climate
+ep_AT_210209-3-61,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.071942329406738,6.0975661277771,1,energy | commissioner | climate
+ep_AT_210520-8-11,plenary_ep,AT,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.216925621032715,3.1533656120300293,3,data | digital | artificial
+ep_AT_251218-4-70,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.310568809509277,3.574841022491455,4,media | online | women
+ep_AT_251126-29-21,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.313068389892578,4.100589752197266,-1,noise
+ep_AT_210428-5-24,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,8.926619529724121,4.418941974639893,0,tax | money | corruption
+ep_AT_230417-19-2,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.401987075805664,3.373171806335449,3,data | digital | artificial
+ep_AT_260120-25-11,plenary_ep,AT,Patriots for Europe Group,tech_regulation_ai,9.155285835266113,3.5861501693725586,3,data | digital | artificial
+ep_AT_260707-33-58,plenary_ep,AT,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.02155590057373,3.3809149265289307,3,data | digital | artificial
+ep_AT_210518-3-48,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.745121955871582,6.303208351135254,1,energy | commissioner | climate
+ep_AT_210324-20-4,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.063822746276855,6.12354040145874,1,energy | commissioner | climate
+ep_AT_251020-17-4,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,9.229499816894531,3.2531650066375732,-1,noise
+ep_AT_241024-4-26,plenary_ep,AT,Group of the Greens/European Free Alliance,tech_regulation_ai,7.320725917816162,3.4299986362457275,4,media | online | women
+ep_AT_220503-27-17,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,8.246196746826172,3.6487276554107666,3,data | digital | artificial
+ep_AT_230419-24-34,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.338642120361328,4.063045978546143,3,data | digital | artificial
+ep_AT_260618-5-3,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,other,9.110895156860352,7.318833351135254,1,energy | commissioner | climate
+ep_AT_230614-23-16,plenary_ep,AT,Identity and Democracy Group,tech_regulation_ai,9.3886137008667,2.755425214767456,3,data | digital | artificial
+ep_AT_221018-17-52,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.162652015686035,6.435661792755127,1,energy | commissioner | climate
+ep_AT_231108-19-4,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.251698017120361,3.9262423515319824,4,media | online | women
+ep_AT_201215-7-9,plenary_ep,AT,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.107498168945312,6.359099388122559,1,energy | commissioner | climate
+ep_AT_251020-16-20,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,7.9489850997924805,3.1000540256500244,4,media | online | women
+ep_AT_200212-39-8,plenary_ep,AT,Group of the Greens/European Free Alliance,other,6.759659290313721,5.538523197174072,4,media | online | women
+ep_AT_260121-20-39,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,8.497894287109375,3.1426455974578857,-1,noise
+ep_AT_240917-3-41,plenary_ep,AT,Patriots for Europe Group,tech_regulation_ai,7.3861846923828125,3.300558090209961,4,media | online | women
+ep_AT_200710-11-12,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.857880592346191,7.036594390869141,1,energy | commissioner | climate
+ep_AT_260121-19-69,plenary_ep,AT,Patriots for Europe Group,migration_demography_identity,7.866003513336182,8.834111213684082,2,ukraine | war | russia
+ep_AT_241008-11-13,plenary_ep,AT,Renew Europe Group,sovereignty_institutions_foreign,6.010633945465088,7.818851470947266,2,ukraine | war | russia
+ep_AT_241022-24-35,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.800543785095215,7.159933090209961,1,energy | commissioner | climate
+ep_AT_190212-51-6,plenary_ep,AT,Group of the Greens/European Free Alliance,sovereignty_institutions_foreign,6.90546989440918,8.73788070678711,2,ukraine | war | russia
+ep_AT_260119-13-36,plenary_ep,AT,Renew Europe Group,economy_tax_competitiveness,10.530941009521484,4.912176609039307,1,energy | commissioner | climate
+ep_AT_260311-36-6,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,6.39796781539917,8.7155122756958,2,ukraine | war | russia
+ep_AT_240917-14-28,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.131593227386475,4.212276458740234,2,ukraine | war | russia
+ep_AT_190213-57-8,plenary_ep,AT,Europe of Nations and Freedom Group,economy_tax_competitiveness,11.130044937133789,5.666203022003174,1,energy | commissioner | climate
+ep_AT_210119-6-13,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,7.463065147399902,9.176692008972168,2,ukraine | war | russia
+ep_AT_231213-4-35,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.681130409240723,7.6896820068359375,2,ukraine | war | russia
+ep_AT_201021-13-5,plenary_ep,AT,Group of the Greens/European Free Alliance,economy_tax_competitiveness,9.500335693359375,7.483726501464844,1,energy | commissioner | climate
+ep_AT_220308-9-74,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.792074680328369,8.947408676147461,2,ukraine | war | russia
+ep_AT_190327-8-34,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.5108060836792,8.073341369628906,1,energy | commissioner | climate
+ep_AT_240918-2-46,plenary_ep,AT,Renew Europe Group,other,8.100831985473633,8.545980453491211,2,ukraine | war | russia
+ep_AT_230418-26-20,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.780304431915283,9.073187828063965,2,ukraine | war | russia
+ep_AT_241021-14-4,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.52368450164795,6.159145355224609,1,energy | commissioner | climate
+ep_AT_190416-6-28,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.248978614807129,8.372591972351074,1,energy | commissioner | climate
+ep_AT_260310-3-13,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.854619026184082,8.902772903442383,1,energy | commissioner | climate
+ep_AT_241126-24-32,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.422591209411621,8.426165580749512,2,ukraine | war | russia
+ep_AT_230118-25-29,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.701493263244629,8.311205863952637,2,ukraine | war | russia
+ep_AT_221213-29-33,plenary_ep,AT,Group of the European People's Party (Christian Democrats),migration_demography_identity,7.669902324676514,8.77561092376709,2,ukraine | war | russia
+ep_AT_260211-22-17,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,other,9.914352416992188,7.625699520111084,1,energy | commissioner | climate
+ep_AT_221213-4-7,plenary_ep,AT,Renew Europe Group,economy_tax_competitiveness,11.899955749511719,6.5367279052734375,1,energy | commissioner | climate
+ep_AT_250211-19-18,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.635642051696777,8.030760765075684,2,ukraine | war | russia
+ep_AT_191009-18-27,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,6.727940082550049,8.830888748168945,2,ukraine | war | russia
+ep_AT_240919-3-26,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.08765697479248,5.137269020080566,0,tax | money | corruption
+ep_AT_220913-28-48,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.679315567016602,7.137287139892578,1,energy | commissioner | climate
+ep_AT_260310-3-17,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,other,9.927571296691895,8.936410903930664,1,energy | commissioner | climate
+ep_AT_260520-6-74,plenary_ep,AT,Patriots for Europe Group,economy_tax_competitiveness,10.7037353515625,4.943903923034668,1,energy | commissioner | climate
+ep_AT_230216-5-7,plenary_ep,AT,Group of the Greens/European Free Alliance,economy_tax_competitiveness,11.404946327209473,7.667783260345459,1,energy | commissioner | climate
+ep_AT_251113-3-23,plenary_ep,AT,Patriots for Europe Group,sovereignty_institutions_foreign,5.819034576416016,7.324472427368164,2,ukraine | war | russia
+ep_AT_220309-4-40,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.659879684448242,6.828102111816406,1,energy | commissioner | climate
+ep_AT_240207-4-43,plenary_ep,AT,Group of the Greens/European Free Alliance,economy_tax_competitiveness,11.024209976196289,7.705088138580322,1,energy | commissioner | climate
+ep_AT_190212-57-6,plenary_ep,AT,Group of the Alliance of Liberals and Democrats for Europe,other,6.688930988311768,5.504024982452393,4,media | online | women
+ep_AT_190213-6-67,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.89684772491455,7.005523681640625,1,energy | commissioner | climate
+ep_AT_240919-3-25,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.048107147216797,4.972375392913818,0,tax | money | corruption
+ep_AT_240917-8-55,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,10.162454605102539,6.332526683807373,1,energy | commissioner | climate
+ep_AT_211215-13-44,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,9.98610782623291,6.117598056793213,1,energy | commissioner | climate
+ep_AT_250122-16-51,plenary_ep,AT,Group of the European People's Party (Christian Democrats),other,9.274937629699707,6.034043788909912,1,energy | commissioner | climate
+ep_AT_220518-25-26,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.083263397216797,5.101806640625,0,tax | money | corruption
+ep_AT_190918-23-23,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.325239181518555,6.160459995269775,1,energy | commissioner | climate
+ep_AT_201007-13-9,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,9.959572792053223,4.91351318359375,0,tax | money | corruption
+ep_AT_220914-2-56,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.271444320678711,6.750667572021484,1,energy | commissioner | climate
+ep_AT_230711-41-16,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.493181228637695,5.824882984161377,1,energy | commissioner | climate
+ep_AT_201008-4-10,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,8.302902221679688,4.930014133453369,0,tax | money | corruption
+ep_AT_250911-5-18,plenary_ep,AT,Renew Europe Group,economy_tax_competitiveness,10.685612678527832,4.99575138092041,1,energy | commissioner | climate
+ep_AT_250908-14-24,plenary_ep,AT,Patriots for Europe Group,economy_tax_competitiveness,9.364274024963379,6.036870956420898,1,energy | commissioner | climate
+ep_AT_220216-9-23,plenary_ep,AT,Identity and Democracy Group,sovereignty_institutions_foreign,7.245260238647461,7.006875514984131,2,ukraine | war | russia
+ep_AT_231017-20-30,plenary_ep,AT,Identity and Democracy Group,economy_tax_competitiveness,10.69515323638916,6.007903575897217,1,energy | commissioner | climate
+ep_AT_191022-23-17,plenary_ep,AT,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,8.73599910736084,4.937047958374023,0,tax | money | corruption
+ep_AT_220406-16-37,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.114841461181641,7.026047229766846,2,ukraine | war | russia
+ep_AT_250708-22-4,plenary_ep,AT,Patriots for Europe Group,economy_tax_competitiveness,11.272796630859375,6.731601238250732,1,energy | commissioner | climate
+ep_AT_220503-25-9,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,9.227033615112305,6.857509613037109,1,energy | commissioner | climate
+ep_AT_220912-14-12,plenary_ep,AT,Group of the European People's Party (Christian Democrats),other,11.260597229003906,5.895588397979736,1,energy | commissioner | climate
+ep_AT_260120-30-20,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.999070644378662,7.033619403839111,2,ukraine | war | russia
+ep_AT_250507-3-56,plenary_ep,AT,Renew Europe Group,sovereignty_institutions_foreign,5.596138954162598,7.349595546722412,2,ukraine | war | russia
+ep_AT_250710-20-1,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,economy_tax_competitiveness,10.667866706848145,7.271424293518066,1,energy | commissioner | climate
+ep_AT_241023-22-24,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.661529541015625,6.843592643737793,2,ukraine | war | russia
+ep_AT_190327-50-14,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,9.036773681640625,6.619441986083984,1,energy | commissioner | climate
+ep_AT_201007-5-21,plenary_ep,AT,Identity and Democracy Group,sovereignty_institutions_foreign,6.572847843170166,8.476072311401367,2,ukraine | war | russia
+ep_AT_250401-26-30,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.360572814941406,3.821098566055298,4,media | online | women
+ep_AT_260310-33-23,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.838322162628174,7.841968059539795,2,ukraine | war | russia
+ep_AT_250909-3-51,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.791411399841309,8.689962387084961,2,ukraine | war | russia
+ep_AT_191113-23-2,plenary_ep,AT,Group of the European People's Party (Christian Democrats),other,8.563931465148926,6.749017715454102,1,energy | commissioner | climate
+ep_AT_220518-22-13,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.7998738288879395,7.883353233337402,2,ukraine | war | russia
+ep_AT_260310-36-54,plenary_ep,AT,Patriots for Europe Group,sovereignty_institutions_foreign,8.004322052001953,7.4427618980407715,2,ukraine | war | russia
+ep_AT_231212-39-20,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,7.475352764129639,6.749324798583984,1,energy | commissioner | climate
+ep_AT_231122-6-25,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.88140869140625,8.015080451965332,2,ukraine | war | russia
+ep_AT_250211-3-51,plenary_ep,AT,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.385794162750244,7.159977912902832,2,ukraine | war | russia
+ep_AT_241218-7-20,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.690715312957764,7.9850640296936035,2,ukraine | war | russia
+ep_AT_200115-6-83,plenary_ep,AT,Renew Europe Group,sovereignty_institutions_foreign,9.350981712341309,6.909037113189697,1,energy | commissioner | climate
+ep_AT_250507-35-22,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.727936267852783,7.255406379699707,2,ukraine | war | russia
+ep_AT_230509-7-16,plenary_ep,AT,Identity and Democracy Group,economy_tax_competitiveness,8.97467041015625,6.0097336769104,1,energy | commissioner | climate
+ep_AT_250708-30-19,plenary_ep,AT,Renew Europe Group,sovereignty_institutions_foreign,6.738738059997559,7.995236873626709,2,ukraine | war | russia
+ep_AT_240228-36-30,plenary_ep,AT,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.948726654052734,7.6897664070129395,2,ukraine | war | russia
+ep_EE_190130-19-20,plenary_ep,EE,Group of the Greens/European Free Alliance,other,7.381300449371338,3.0965895652770996,4,media | online | women
+ep_EE_230314-3-15,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,9.298504829406738,3.1215450763702393,3,data | digital | artificial
+ep_EE_260119-15-10,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,11.106372833251953,6.220883369445801,1,energy | commissioner | climate
+ep_EE_210609-13-12,plenary_ep,EE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,8.567342758178711,3.7033746242523193,3,data | digital | artificial
+ep_EE_210915-11-6,plenary_ep,EE,Renew Europe Group,other,6.685557842254639,5.3564629554748535,4,media | online | women
+ep_EE_240228-40-5,plenary_ep,EE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.33826732635498,3.739548921585083,3,data | digital | artificial
+ep_EE_210915-6-20,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,8.854537963867188,3.8736512660980225,3,data | digital | artificial
+ep_EE_191010-3-28,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.463277816772461,8.001202583312988,1,energy | commissioner | climate
+ep_EE_220503-3-5,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,9.522734642028809,2.611794948577881,3,data | digital | artificial
+ep_EE_231123-3-14,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,9.393092155456543,3.576633930206299,3,data | digital | artificial
+ep_EE_220503-3-20,plenary_ep,EE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.526773452758789,2.5551226139068604,3,data | digital | artificial
+ep_EE_200212-46-4,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,7.584432601928711,2.8048994541168213,4,media | online | women
+ep_EE_260616-2-42,plenary_ep,EE,Group of the European People's Party (Christian Democrats),tech_regulation_ai,9.354228019714355,2.7137274742126465,3,data | digital | artificial
+ep_EE_200916-5-19,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,8.75472354888916,3.93965744972229,-1,noise
+ep_EE_230613-19-64,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,9.42210865020752,2.607490062713623,3,data | digital | artificial
+ep_EE_201019-18-29,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,8.761401176452637,2.9168217182159424,-1,noise
+ep_EE_240228-40-2,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,9.307104110717773,3.852030038833618,3,data | digital | artificial
+ep_EE_201214-24-45,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.78695011138916,5.234706878662109,1,energy | commissioner | climate
+ep_EE_210120-4-42,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.887641906738281,6.5518903732299805,1,energy | commissioner | climate
+ep_EE_220308-3-76,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,7.712930679321289,3.7235419750213623,4,media | online | women
+ep_EE_210210-8-4,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,7.415764331817627,3.20853590965271,4,media | online | women
+ep_EE_211005-12-1,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,8.403735160827637,3.678311586380005,-1,noise
+ep_EE_210608-3-64,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.252123832702637,3.82912540435791,3,data | digital | artificial
+ep_EE_220503-3-39,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,9.534811019897461,2.5823583602905273,3,data | digital | artificial
+ep_EE_210520-8-3,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,tech_regulation_ai,9.273701667785645,3.1106526851654053,3,data | digital | artificial
+ep_EE_220608-35-8,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.275649070739746,7.890320777893066,2,ukraine | war | russia
+ep_EE_241217-2-45,plenary_ep,EE,European Conservatives and Reformists Group,migration_demography_identity,6.949204921722412,8.680164337158203,2,ukraine | war | russia
+ep_EE_190716-3-32,plenary_ep,EE,Identity and Democracy Group,migration_demography_identity,7.725929260253906,8.743961334228516,2,ukraine | war | russia
+ep_EE_240423-44-8,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.338683128356934,7.930193901062012,2,ukraine | war | russia
+ep_EE_190918-23-19,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,9.79958438873291,6.463031768798828,1,energy | commissioner | climate
+ep_EE_211123-7-21,plenary_ep,EE,Renew Europe Group,migration_demography_identity,6.571000099182129,7.109328746795654,2,ukraine | war | russia
+ep_EE_220215-3-80,plenary_ep,EE,Renew Europe Group,other,9.006758689880371,7.595357418060303,1,energy | commissioner | climate
+ep_EE_230913-2-39,plenary_ep,EE,Identity and Democracy Group,migration_demography_identity,10.84029769897461,7.143245220184326,1,energy | commissioner | climate
+ep_EE_230612-22-20,plenary_ep,EE,Renew Europe Group,migration_demography_identity,7.482568264007568,8.837403297424316,2,ukraine | war | russia
+ep_EE_250506-30-17,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.631880760192871,7.983316421508789,2,ukraine | war | russia
+ep_EE_200708-9-57,plenary_ep,EE,Renew Europe Group,,9.833256721496582,6.230935096740723,1,energy | commissioner | climate
+ep_EE_211110-12-8,plenary_ep,EE,Identity and Democracy Group,migration_demography_identity,7.486445426940918,8.753364562988281,2,ukraine | war | russia
+ep_EE_220324-7-11,plenary_ep,EE,Renew Europe Group,migration_demography_identity,5.4849534034729,7.419301509857178,2,ukraine | war | russia
+ep_EE_211123-7-34,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,migration_demography_identity,6.605705738067627,7.3187031745910645,2,ukraine | war | russia
+ep_EE_201008-11-5,plenary_ep,EE,Renew Europe Group,migration_demography_identity,6.582546234130859,9.113486289978027,2,ukraine | war | russia
+ep_EE_201215-11-4,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,6.151764869689941,7.966630458831787,2,ukraine | war | russia
+ep_EE_221123-2-31,plenary_ep,EE,Identity and Democracy Group,migration_demography_identity,7.794326305389404,8.94393253326416,2,ukraine | war | russia
+ep_EE_210309-18-9,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,6.1920552253723145,8.007774353027344,2,ukraine | war | russia
+ep_EE_241022-24-7,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.415157318115234,8.295686721801758,1,energy | commissioner | climate
+ep_EE_251216-38-17,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.462073802947998,6.9666337966918945,2,ukraine | war | russia
+ep_EE_221213-32-20,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,6.098006248474121,7.941976547241211,2,ukraine | war | russia
+ep_EE_250123-16-1,plenary_ep,EE,European Conservatives and Reformists Group,migration_demography_identity,7.712784767150879,8.79486083984375,2,ukraine | war | russia
+ep_EE_220119-10-38,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,7.178084850311279,7.195704936981201,2,ukraine | war | russia
+ep_EE_250212-16-22,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.754627704620361,6.834567070007324,2,ukraine | war | russia
+ep_EE_210520-11-8,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,6.0614423751831055,8.43083667755127,2,ukraine | war | russia
+ep_EE_241008-3-34,plenary_ep,EE,European Conservatives and Reformists Group,economy_tax_competitiveness,10.616114616394043,6.814275741577148,1,energy | commissioner | climate
+ep_EE_190211-13-19,plenary_ep,EE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,8.37127685546875,5.023313522338867,0,tax | money | corruption
+ep_EE_190313-74-15,plenary_ep,EE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,10.406397819519043,6.324487686157227,1,energy | commissioner | climate
+ep_EE_210916-5-1,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,8.19069766998291,4.941336631774902,0,tax | money | corruption
+ep_EE_190327-50-12,plenary_ep,EE,Group of the Greens/European Free Alliance,economy_tax_competitiveness,9.374143600463867,6.332743167877197,1,energy | commissioner | climate
+ep_EE_190716-3-100,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,8.714232444763184,6.19375467300415,1,energy | commissioner | climate
+ep_EE_260429-3-92,plenary_ep,EE,European Conservatives and Reformists Group,economy_tax_competitiveness,11.571636199951172,6.803934574127197,1,energy | commissioner | climate
+ep_EE_260310-30-60,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.748806953430176,7.1554951667785645,1,energy | commissioner | climate
+ep_EE_241022-17-65,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.07609748840332,6.509521007537842,1,energy | commissioner | climate
+ep_EE_200416-17-62,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.964762687683105,5.652533531188965,1,energy | commissioner | climate
+ep_EE_200513-17-86,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.929364204406738,5.581950664520264,1,energy | commissioner | climate
+ep_EE_220705-23-7,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,11.721905708312988,7.180739402770996,1,energy | commissioner | climate
+ep_EE_221213-28-34,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,8.265471458435059,5.07020378112793,0,tax | money | corruption
+ep_EE_200723-10-80,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.684993743896484,5.909184455871582,1,energy | commissioner | climate
+ep_EE_250522-2-32,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.10450553894043,6.769562721252441,1,energy | commissioner | climate
+ep_EE_201006-6-17,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,10.805923461914062,7.0472731590271,1,energy | commissioner | climate
+ep_EE_201006-7-49,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,11.314200401306152,5.86506462097168,1,energy | commissioner | climate
+ep_EE_201020-5-44,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,11.14067554473877,7.294760704040527,1,energy | commissioner | climate
+ep_EE_210706-4-27,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.702719688415527,5.914423942565918,1,energy | commissioner | climate
+ep_EE_210210-4-46,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,8.718387603759766,6.287308692932129,1,energy | commissioner | climate
+ep_EE_201123-15-12,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,11.171152114868164,5.500344753265381,1,energy | commissioner | climate
+ep_EE_201216-4-29,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,9.24815559387207,5.762070178985596,1,energy | commissioner | climate
+ep_EE_260211-26-8,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.533000946044922,8.015544891357422,1,energy | commissioner | climate
+ep_EE_250709-4-27,plenary_ep,EE,European Conservatives and Reformists Group,economy_tax_competitiveness,9.354510307312012,5.984175682067871,1,energy | commissioner | climate
+ep_EE_251022-27-50,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,11.06795883178711,6.350582599639893,1,energy | commissioner | climate
+ep_EE_190117-7-2,plenary_ep,EE,Group of the Alliance of Liberals and Democrats for Europe,sovereignty_institutions_foreign,8.330531120300293,5.4246134757995605,0,tax | money | corruption
+ep_EE_260616-33-5,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,6.710524559020996,7.928596019744873,2,ukraine | war | russia
+ep_EE_211005-2-88,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,8.002691268920898,6.583343029022217,1,energy | commissioner | climate
+ep_EE_220519-3-7,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,5.405571460723877,7.109623432159424,2,ukraine | war | russia
+ep_EE_190213-55-8,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.75928258895874,6.791446685791016,2,ukraine | war | russia
+ep_EE_221005-11-45,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.5168962478637695,3.9092519283294678,4,media | online | women
+ep_EE_251216-24-42,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,7.842296123504639,7.607194900512695,2,ukraine | war | russia
+ep_EE_210608-11-26,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,6.471865177154541,6.997460842132568,2,ukraine | war | russia
+ep_EE_260428-41-12,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,5.408223628997803,7.218636512756348,2,ukraine | war | russia
+ep_EE_190326-102-13,plenary_ep,EE,Group of the European People's Party (Christian Democrats),sovereignty_institutions_foreign,5.592803478240967,6.895543098449707,2,ukraine | war | russia
+ep_EE_260120-21-23,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,7.858081817626953,7.5765862464904785,2,ukraine | war | russia
+ep_EE_210325-7-12,plenary_ep,EE,Renew Europe Group,tech_regulation_ai,9.269341468811035,3.031968593597412,3,data | digital | artificial
+ep_EE_251008-3-123,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,5.6711015701293945,6.7967729568481445,2,ukraine | war | russia
+ep_EE_200708-9-48,plenary_ep,EE,Renew Europe Group,economy_tax_competitiveness,9.776681900024414,6.195560932159424,1,energy | commissioner | climate
+ep_EE_220607-17-13,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,5.648240566253662,6.840382099151611,2,ukraine | war | russia
+ep_EE_240423-41-15,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,5.3281450271606445,7.1707658767700195,2,ukraine | war | russia
+ep_EE_220310-10-14,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,5.851694583892822,7.935738563537598,2,ukraine | war | russia
+ep_EE_220518-18-26,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,6.089879512786865,7.9514031410217285,2,ukraine | war | russia
+ep_EE_230613-2-8,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,5.342700481414795,7.064295768737793,2,ukraine | war | russia
+ep_EE_250211-3-71,plenary_ep,EE,Renew Europe Group,sovereignty_institutions_foreign,5.462007522583008,7.250422477722168,2,ukraine | war | russia
+ep_EE_210609-5-21,plenary_ep,EE,Identity and Democracy Group,sovereignty_institutions_foreign,8.01509952545166,6.377833843231201,1,energy | commissioner | climate
+ep_EE_191009-19-11,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,5.433859825134277,7.123983860015869,2,ukraine | war | russia
+ep_EE_230510-5-39,plenary_ep,EE,Identity and Democracy Group,economy_tax_competitiveness,11.261465072631836,7.414180755615234,1,energy | commissioner | climate
+ep_EE_240228-4-63,plenary_ep,EE,Group of the Progressive Alliance of Socialists and Democrats in the European Parliament,sovereignty_institutions_foreign,7.937320709228516,7.497977256774902,2,ukraine | war | russia
+ep_EE_250506-3-72,plenary_ep,EE,Group of the European People's Party (Christian Democrats),economy_tax_competitiveness,10.480278968811035,7.890132427215576,1,energy | commissioner | climate

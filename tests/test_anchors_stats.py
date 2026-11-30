@@ -528,8 +528,10 @@ def test_aggregator_outputs_valid_non_nan_reports_and_csvs(tmp_path: Path) -> No
 
     assert val_report.n_total_docs == 60
     assert val_report.n_failed_classification == 1
+    assert val_report.convergent_validity_ep is not None
+    assert val_report.convergent_validity_ep.axis_x_vs_llm_reg.n == 50
     assert sum_report.hypotheses.H1.status == "supported"
-    assert 15 <= len(sum_report.top_quotes) <= 20
+    assert len(sum_report.top_quotes) == 24
 
     val_raw = (settings.outputs_dir / "validation_metrics.json").read_text(encoding="utf-8")
     sum_raw = (settings.outputs_dir / "summary_report.json").read_text(encoding="utf-8")
@@ -551,6 +553,12 @@ def test_aggregator_outputs_valid_non_nan_reports_and_csvs(tmp_path: Path) -> No
         "axis_y_mean",
         "axis_y_ci_low",
         "axis_y_ci_high",
+        "axis_x_ep_mean",
+        "axis_x_ep_ci_low",
+        "axis_x_ep_ci_high",
+        "axis_y_ep_mean",
+        "axis_y_ep_ci_low",
+        "axis_y_ep_ci_high",
         "llm_reg_mean",
         "llm_fed_mean",
     ]
@@ -561,15 +569,49 @@ def test_aggregator_outputs_valid_non_nan_reports_and_csvs(tmp_path: Path) -> No
         "doc_id",
         "source",
         "country",
+        "political_group",
+        "primary_domain",
         "umap_x",
         "umap_y",
         "cluster_id",
         "cluster_label",
     ]
-    assert clusters_df.height == 60
+    assert clusters_df.height == 50
+    assert set(clusters_df["source"].to_list()) == {"plenary_ep"}
 
     quotes_df = pl.read_csv(settings.tables_dir / "evidence_quotes.csv")
-    assert 15 <= quotes_df.height <= 20
+    assert quotes_df.height == 24
+    for grp_code in ("FR", "IE", "BE", "AT", "EE", "EU27_2020"):
+        assert quotes_df.filter(pl.col("country") == grp_code).height == 4
+
+    corpus_scored_df = pl.read_csv(settings.tables_dir / "corpus_scored.csv")
+    assert corpus_scored_df.height == 60
+    assert "text" not in corpus_scored_df.columns
+    assert "axis_x_z_ep" in corpus_scored_df.columns
+
+    stances_df = pl.read_csv(settings.tables_dir / "llm_stances_by_country.csv")
+    assert stances_df.columns == [
+        "field",
+        "country",
+        "stance",
+        "count",
+        "share_all_pct",
+        "share_applicable_pct",
+    ]
+    assert stances_df.height > 0
+
+    pg_df = pl.read_csv(settings.tables_dir / "ep_political_group_profile.csv")
+    assert pg_df.columns == [
+        "country",
+        "political_group",
+        "n_docs",
+        "share_country_pct",
+        "axis_x_ep_mean",
+        "axis_y_ep_mean",
+        "llm_reg_mean",
+        "llm_fed_mean",
+    ]
+    assert pg_df.height == 5
 
 
 def test_run_analysis_pipeline_fails_fast_when_inputs_missing(tmp_path: Path) -> None:
@@ -618,4 +660,33 @@ def test_classifier_ollama_provider_path(tmp_path: Path) -> None:
     assert "Classified 1/1 docs" in msg
     records = load_resumable_annotations(settings.data_processed_dir / "llm_annotations_raw.jsonl")
     assert records["ol_1"].primary_domain == "economy_tax_competitiveness"
+
+
+def test_dual_anchor_scores_ep_vs_all() -> None:
+    from eu_interests.nlp.anchors import build_dual_scores_from_raw
+
+    raw_x = np.array([-0.2, 0.0, 0.2, 1.5, 1.7])
+    raw_y = np.array([-0.1, 0.0, 0.1, 2.0, 2.2])
+    ep_mask = np.array([True, True, True, False, False])
+    dual = build_dual_scores_from_raw(raw_x, raw_y, ep_mask)
+
+    assert np.isclose(np.mean(dual.z_all_x), 0.0, atol=1e-12)
+    assert np.isclose(np.mean(dual.z_ep_x[ep_mask]), 0.0, atol=1e-12)
+    assert np.all(np.isnan(dual.z_ep_x[~ep_mask]))
+    assert np.all(np.isnan(dual.z_ep_y[~ep_mask]))
+
+
+def test_ctfidf_filters_procedural_stopwords_and_bigrams() -> None:
+    texts = [
+        "European Parliament president thank dear colleagues artificial intelligence data",
+        "European Parliament president thank dear colleagues artificial intelligence data",
+        "European Union member states border asylum security migration control",
+        "European Union member states border asylum security migration control",
+    ]
+    labels = compute_ctfidf_labels(texts, [0, 0, 1, 1], top_k=3)
+    assert "european" not in labels["0"]
+    assert "president" not in labels["0"]
+    assert "colleagues" not in labels["0"]
+    assert "artificial_intelligence" in labels["0"] or "data" in labels["0"]
+    assert "migration" in labels["1"] or "asylum" in labels["1"]
 
