@@ -52,25 +52,27 @@
 
 ---
 
-## Визуализации (превью графиков)
+## Визуализации: 4 главных графика для доклада и 5 в Приложении
 
 Все 9 графиков оформлены по академическому стандарту (*Political Analysis* / *Nature Research Figure Guide*: colorblind-safe палитра **Okabe–Ito / `cividis`**, `DejaVu Sans`, 300 DPI PNG + редактируемый SVG).
 
-![Дискурсивная карта стран ЕС](outputs/figures/01_discursive_axes_scatter.png)
-![Валидация NLP-шкал и попарные различия](outputs/figures/07_nlp_validation.png)
-![Коалиционная тепловая карта Совета ЕС](outputs/figures/08_council_clustermap.png)
-![Параллельные координаты 5 стран ЕС](outputs/figures/09_country_parallel_profile.png)
+### Основные графики для доклада (Main Figures)
 
-Полный перечень файлов в `outputs/figures/`:
-1. [01_discursive_axes_scatter.png](outputs/figures/01_discursive_axes_scatter.png) (`.svg`) — Позиционирование стран и актов `EU27` по осям H1/H2 (95% бутстрап-ДИ)
-2. [02_umap_clusters.png](outputs/figures/02_umap_clusters.png) (`.svg`) — Карта дискурсивных кластеров UMAP + HDBSCAN + c-TF-IDF
-3. [03_council_coalitions_network.png](outputs/figures/03_council_coalitions_network.png) (`.svg`) — Backbone-граф коалиций в Совете ЕС ($w \ge q_{0.85}$) и веса QMV
-4. [04_eu_budget_net_balances.png](outputs/figures/04_eu_budget_net_balances.png) (`.svg`) — Чистое бюджетное сальдо стран в ЕС (2015–2025) со структурными сдвигами
-5. [05_demography_migration_replacement.png](outputs/figures/05_demography_migration_replacement.png) (`.svg`) — Демографическое замещение: СКР vs. доля рождённых за рубежом и убежище
-6. [06_tech_tax_paradox.png](outputs/figures/06_tech_tax_paradox.png) (`.svg`) — Технологически-налоговый парадокс ЕС (`FR/IE/BE/AT/EE` vs. `USA/CHN/RUS`)
-7. [07_nlp_validation.png](outputs/figures/07_nlp_validation.png) (`.svg`) — Конвергентная валидация NLP-шкал и скобки значимости Холма по оси Y
-8. [08_council_clustermap.png](outputs/figures/08_council_clustermap.png) (`.svg`) — Иерархическая тепловая карта коалиций Совета ЕС (27×27, Ward, `cividis`)
-9. [09_country_parallel_profile.png](outputs/figures/09_country_parallel_profile.png) (`.svg`) — Многомерный профиль 5 стран ЕС (параллельные координаты, z-шкала)
+![Дискурсивная карта стран ЕС](outputs/figures/01_discursive_axes_scatter.png)
+![Многомерный профиль 5 стран ЕС (Small Multiples)](outputs/figures/09_country_parallel_profile.png)
+
+1. **[01_discursive_axes_scatter.png](outputs/figures/01_discursive_axes_scatter.png)** (`.svg`) — **Дискурсивная карта**: позиционирование 5 стран и законодательного ориентира `EU27` по осям H1/H2 (95% бутстрап-ДИ).
+2. **[04_eu_budget_net_balances.png](outputs/figures/04_eu_budget_net_balances.png)** (`.svg`) — **Бюджет ЕС (2015–2025)**: чистое операционное сальдо (млн EUR и % ВНД) со структурными сдвигами `Brexit / COVID-19` и `2022`.
+3. **[06_tech_tax_paradox.png](outputs/figures/06_tech_tax_paradox.png)** (`.svg`) — **Технологически-налоговый парадокс**: расходы на НИОКР (% ВВП) против цели ЕС-2030 и искажение ВВП/ВНД Ирландии (`1.40x`).
+4. **[09_country_parallel_profile.png](outputs/figures/09_country_parallel_profile.png)** (`.svg`) — **Профиль 5 стран (Small Multiples)**: сводное сравнение по осям X/Y, LLM-регуляторности, НИОКР и сальдо бюджета.
+
+### Приложение: диагностика и полные матрицы (Appendix)
+
+5. **[02_umap_clusters.png](outputs/figures/02_umap_clusters.png)** (`.svg`) — Семантическая карта UMAP + HDBSCAN (4 тематических кластера, 2.44% шума) + метки c-TF-IDF.
+6. **[03_council_coalitions_network.png](outputs/figures/03_council_coalitions_network.png)** (`.svg`) — Backbone-граф коалиций в Совете ЕС ($w \ge q_{0.85}$) и веса населения QMV.
+7. **[05_demography_migration_replacement.png](outputs/figures/05_demography_migration_replacement.png)** (`.svg`) — Демографическое замещение: СКР против доли рождённых за рубежом и прошения об убежище.
+8. **[07_nlp_validation.png](outputs/figures/07_nlp_validation.png)** (`.svg`) — Конвергентная валидация NLP-шкал (`n = 612`, $\rho = 0.436$) и скобки значимости Холма по оси Y.
+9. **[08_council_clustermap.png](outputs/figures/08_council_clustermap.png)** (`.svg`) — Иерархическая тепловая карта коалиций Совета ЕС (27×27, Ward, `cividis`).
 
 ---
 

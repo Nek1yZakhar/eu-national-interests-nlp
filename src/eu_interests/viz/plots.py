@@ -101,7 +101,14 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
     if df.empty:
         _draw_empty_notice(ax, "Недостаточно данных в country_nlp_profile.csv")
     else:
-        texts = []
+        country_offsets: dict[str, tuple[int, int]] = {
+            "AT": (-68, 16),
+            "EE": (14, 16),
+            "FR": (14, -14),
+            "BE": (-68, -18),
+            "IE": (14, -10),
+            "EU27_2020": (12, -26),
+        }
         for _idx, row in df.iterrows():
             country = str(row["country"])
             source = str(row["source"])
@@ -150,23 +157,25 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
             short_tag = (
                 f"EU27 ориентир (n={n_docs})" if is_eu else f"{country} (n={n_docs})"
             )
-            txt = ax.text(
-                x + (0.04 if is_eu else 0.025),
-                y + (-0.06 if is_eu else 0.03),
+            dx, dy = country_offsets.get(country, (12, 12))
+            ax.annotate(
                 short_tag,
-                fontsize=9.2,
+                (x, y),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                fontsize=9.0,
                 fontweight="bold" if is_eu else "normal",
                 color=color,
                 bbox={
                     "boxstyle": "round,pad=0.22",
                     "facecolor": "#FFFFFF",
-                    "alpha": 0.88,
-                    "edgecolor": color if is_eu else "#E5E7EB",
+                    "alpha": 0.92,
+                    "edgecolor": color if is_eu else "#D1D5DB",
                     "linewidth": 0.8,
                 },
+                arrowprops={"arrowstyle": "-", "color": color, "lw": 0.8, "alpha": 0.7},
                 zorder=6,
             )
-            texts.append(txt)
 
         x_vals = pd.concat(
             [df["axis_x_ci_low"], df["axis_x_ci_high"], pd.Series([0.0])],
@@ -178,15 +187,8 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
         )
         x_span = max(0.5, float(x_vals.max() - x_vals.min()))
         y_span = max(0.5, float(y_vals.max() - y_vals.min()))
-        ax.set_xlim(float(x_vals.min()) - 0.18 * x_span, float(x_vals.max()) + 0.18 * x_span)
-        ax.set_ylim(float(y_vals.min()) - 0.22 * y_span, float(y_vals.max()) + 0.22 * y_span)
-        if texts:
-            adjust_text(
-                texts,
-                ax=ax,
-                expand=(1.25, 1.35),
-                arrowprops={"arrowstyle": "-", "color": "#666666", "lw": 0.7, "alpha": 0.7},
-            )
+        ax.set_xlim(float(x_vals.min()) - 0.22 * x_span, float(x_vals.max()) + 0.20 * x_span)
+        ax.set_ylim(float(y_vals.min()) - 0.24 * y_span, float(y_vals.max()) + 0.22 * y_span)
 
     quadrants = (
         (0.98, 0.97, "right", "top", "Регулирование + Федерализм"),
@@ -240,7 +242,10 @@ def _plot_01_discursive_axes_scatter(settings: AppSettings) -> tuple[Path, Path]
         zorder=6,
     )
 
-    ax.set_title("Позиционирование стран ЕС и актов CELLAR по дискурсивным осям (H1/H2)")
+    ax.set_title(
+        "Позиционирование стран ЕС и актов CELLAR по дискурсивным осям (H1/H2)",
+        pad=14,
+    )
     ax.set_xlabel(
         "Ось X: Дерегулирование и рост (–)  ←→  Регулирование и комплаенс (+), z-оценка"
     )
@@ -337,10 +342,17 @@ def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
 
             cx = float(sub["umap_x"].median())
             cy = float(sub["umap_y"].median())
-            txt = ax.text(
-                cx,
-                cy,
+            # Place callouts outside dense point clouds so labels never obscure clusters.
+            if idx == 0:
+                tx, ty = cx, float(sub["umap_y"].max()) + 0.55
+            elif idx % 2 == 1:
+                tx, ty = float(sub["umap_x"].max()) + 0.85, cy + 0.35
+            else:
+                tx, ty = float(sub["umap_x"].min()) - 0.85, cy - 0.35
+            txt = ax.annotate(
                 f"C{cid}: {_short_text(raw_label, max_len=24)}",
+                xy=(cx, cy),
+                xytext=(tx, ty),
                 ha="center",
                 va="center",
                 fontsize=8.5,
@@ -350,20 +362,18 @@ def _plot_02_umap_clusters(settings: AppSettings) -> tuple[Path, Path]:
                     "boxstyle": "round,pad=0.25",
                     "facecolor": "#FFFFFF",
                     "edgecolor": color,
-                    "alpha": 0.90,
+                    "alpha": 0.94,
                     "linewidth": 1.0,
                 },
+                arrowprops={"arrowstyle": "->", "color": color, "lw": 1.0, "alpha": 0.85},
                 zorder=6,
             )
             texts.append(txt)
 
-        if texts:
-            adjust_text(
-                texts,
-                ax=ax,
-                expand=(1.2, 1.3),
-                arrowprops={"arrowstyle": "-", "color": "#555555", "lw": 0.7, "alpha": 0.7},
-            )
+        x_lo, x_hi = ax.get_xlim()
+        y_lo, y_hi = ax.get_ylim()
+        ax.set_xlim(x_lo - 0.8, x_hi + 0.8)
+        ax.set_ylim(y_lo - 0.6, y_hi + 0.7)
 
         handles, labels = ax.get_legend_handles_labels()
         if "source" in df.columns and (df["source"] == "cellar_eu_law").any():
@@ -659,25 +669,37 @@ def _plot_04_eu_budget_net_balances(settings: AppSettings) -> tuple[Path, Path]:
 
         ax_meur.annotate(
             "Brexit / COVID-19\n(2020)",
-            xy=(2020.08, 0.96),
+            xy=(2020.08, 0.36),
             xycoords=("data", "axes fraction"),
-            ha="left",
-            va="top",
+            ha="right",
+            va="center",
             fontsize=7.8,
             color="#374151",
-            xytext=(4, 0),
+            xytext=(-5, 0),
             textcoords="offset points",
+            bbox={
+                "boxstyle": "round,pad=0.2",
+                "facecolor": "#FFFFFF",
+                "alpha": 0.85,
+                "edgecolor": "none",
+            },
         )
         ax_meur.annotate(
             "Инфляционный шок\n(2022)",
-            xy=(2022.15, 0.96),
+            xy=(2022.15, 0.36),
             xycoords=("data", "axes fraction"),
             ha="left",
-            va="top",
+            va="center",
             fontsize=7.8,
             color="#374151",
-            xytext=(4, 0),
+            xytext=(5, 0),
             textcoords="offset points",
+            bbox={
+                "boxstyle": "round,pad=0.2",
+                "facecolor": "#FFFFFF",
+                "alpha": 0.85,
+                "edgecolor": "none",
+            },
         )
 
         has_gni = df["gni_share_pct"].notna().any()
@@ -1109,7 +1131,7 @@ def _plot_06_tech_tax_paradox(settings: AppSettings) -> tuple[Path, Path]:
             ax_paradox.set_title("Искажение ВВП/ВНД: соотношение B1GQ / B5GQ")
             ax_paradox.set_xlabel("Год")
             ax_paradox.set_ylabel("Индекс ВВП / ВНД (B1GQ / B5GQ)")
-            ax_paradox.legend(loc="upper left", fontsize=8.0)
+            ax_paradox.legend(loc="center left", bbox_to_anchor=(0.02, 0.48), fontsize=8.0)
 
     fig.suptitle(
         "Технологически-налоговый парадокс: НИОКР (% ВВП) и искажение ВВП/ВНД",
@@ -1157,14 +1179,24 @@ def _plot_07_nlp_validation(settings: AppSettings) -> tuple[Path, Path]:
 
     # Left panel: Document-level convergent validity if processed files exist, else country-level.
     doc_df = pd.DataFrame()
+    axes_cache = processed_dir / "doc_axes.parquet"
     if emb_path.exists() and llm_path.exists() and ep_path.exists():
         try:
             import json
 
-            from eu_interests.nlp.anchors import compute_anchor_scores
-            from eu_interests.nlp.embedder import HarrierEmbedder
+            from eu_interests.nlp.anchors import score_documents_on_axes
 
-            emb_df = pd.read_parquet(emb_path)
+            if axes_cache.exists():
+                axes_df = pd.read_parquet(axes_cache)
+            else:
+                emb_df = pd.read_parquet(emb_path)
+                doc_embs = np.vstack(emb_df["embedding"].to_numpy())
+                ax_x, ax_y = score_documents_on_axes(doc_embs, settings)
+                axes_df = pd.DataFrame(
+                    {"doc_id": emb_df["doc_id"], "axis_x": ax_x, "axis_y": ax_y}
+                )
+                axes_df.to_parquet(axes_cache, index=False)
+
             llm_rows = []
             for line in llm_path.read_text(encoding="utf-8").splitlines():
                 if line.strip():
@@ -1184,9 +1216,7 @@ def _plot_07_nlp_validation(settings: AppSettings) -> tuple[Path, Path]:
                             meta_rows.append(
                                 {"doc_id": rec["doc_id"], "country": rec["country"]}
                             )
-            if not emb_df.empty and llm_rows and meta_rows:
-                embedder = HarrierEmbedder(settings)
-                axes_df = compute_anchor_scores(emb_df, embedder)
+            if not axes_df.empty and llm_rows and meta_rows:
                 doc_df = (
                     axes_df[["doc_id", "axis_x"]]
                     .merge(pd.DataFrame(llm_rows), on="doc_id", how="inner")
@@ -1353,19 +1383,21 @@ def _plot_08_council_clustermap(settings: AppSettings) -> tuple[Path, Path]:
         index=mat.index,
         name="",
     )
+    off_diag = mat.values[~np.eye(len(mat), dtype=bool)]
+    q05 = float(np.quantile(off_diag, 0.05)) if off_diag.size else 0.85
     g = sns.clustermap(
         mat,
         method="ward",
         metric="euclidean",
         cmap="cividis",
-        vmin=max(0.50, float(mat.min().min()) - 0.02),
-        vmax=1.0,
+        vmin=max(0.82, min(0.90, q05)),
+        vmax=0.99,
         row_colors=row_colors,
         col_colors=row_colors,
         figsize=(9.2, 8.8),
         dendrogram_ratio=(0.13, 0.13),
         cbar_pos=(0.02, 0.80, 0.028, 0.16),
-        linewidths=0.25,
+        linewidths=0.35,
         linecolor="#FFFFFF",
         cbar_kws={"label": "Доля совместных\nголосований"},
     )
@@ -1375,10 +1407,11 @@ def _plot_08_council_clustermap(settings: AppSettings) -> tuple[Path, Path]:
     g.ax_heatmap.set_ylabel("")
     g.fig.suptitle(
         "Коалиционные блоки в Совете ЕС (27×27, кластеризация Ward, палитра cividis)",
-        y=0.99,
+        y=0.985,
         fontsize=12.0,
         fontweight="bold",
     )
+    g.fig.subplots_adjust(bottom=0.11, top=0.93)
     add_source_footer(
         g.fig,
         "Источник: EuropeScope Open API (матрица согласия 27×27); "
@@ -1388,7 +1421,7 @@ def _plot_08_council_clustermap(settings: AppSettings) -> tuple[Path, Path]:
 
 
 def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path]:
-    """09_country_parallel_profile: Z-scored multi-dimensional country profiles."""
+    """09_country_parallel_profile: 5-panel Small Multiples profile across 5 target countries."""
     prof_path = settings.tables_dir / "country_nlp_profile.csv"
     wb_path = settings.tables_dir / "worldbank_indicators.csv"
     budget_path = settings.tables_dir / "eu_budget_balance.csv"
@@ -1398,86 +1431,101 @@ def _plot_09_country_parallel_profile(settings: AppSettings) -> tuple[Path, Path
     bud_df = pd.read_csv(budget_path, encoding="utf-8") if budget_path.exists() else pd.DataFrame()
 
     sub = prof_df[prof_df["country"].isin(TARGET_COUNTRIES)].copy()
-    fig, ax = plt.subplots(figsize=(9.2, 5.0))
-
     if sub.empty or len(sub) < 2:
+        fig, ax = plt.subplots(figsize=(11.5, 4.2))
         _draw_empty_notice(ax, "Недостаточно данных в country_nlp_profile.csv")
-    else:
-        rows = []
-        for code in TARGET_COUNTRIES:
-            p_row = sub[sub["country"] == code]
-            if p_row.empty:
-                continue
-            r0 = p_row.iloc[0]
-            rd_val = np.nan
-            if not wb_df.empty:
-                wb_sub = wb_df[
-                    (wb_df["geo"] == code) & (wb_df["indicator"] == "GB.XPD.RSDV.GD.ZS")
-                ].sort_values("year")
-                if not wb_sub.empty:
-                    rd_val = float(wb_sub.iloc[-1]["value"])
-            bud_val = np.nan
-            if not bud_df.empty:
-                b_sub = bud_df[bud_df["geo"] == code]["gni_share_pct"].dropna()
-                if not b_sub.empty:
-                    bud_val = float(b_sub.mean())
-            rows.append(
-                {
-                    "country": code,
-                    "axis_x": float(r0["axis_x_mean"]),
-                    "axis_y": float(r0["axis_y_mean"]),
-                    "llm_reg": float(r0["llm_reg_mean"]),
-                    "rd_gdp": rd_val,
-                    "budget_gni": bud_val,
-                }
-            )
-        mat = pd.DataFrame(rows)
-        cols = ["axis_x", "axis_y", "llm_reg", "rd_gdp", "budget_gni"]
-        labels = [
-            "Ось X\n(Регулирование)",
-            "Ось Y\n(Федерализм)",
-            "LLM-индекс\n(Регуляторика)",
-            "НИОКР\n(% ВВП)",
-            "Сальдо бюджета\n(% ВНД, ср.)",
-        ]
-        for col in cols:
-            vals = pd.to_numeric(mat[col], errors="coerce")
-            std = float(vals.std(ddof=0)) if vals.notna().sum() > 1 else 0.0
-            mean = float(vals.mean()) if vals.notna().any() else 0.0
-            mat[col] = (vals.fillna(mean) - mean) / std if std > 1e-9 else 0.0
+        return _save_figure(fig, settings.figures_dir, "09_country_parallel_profile")
 
-        x = np.arange(len(cols))
-        for xi in x:
-            ax.axvline(xi, color="#CCCCCC", lw=0.9, zorder=1)
-        ax.axhline(0.0, color="#888888", lw=0.85, ls="--", zorder=1)
-
-        for _, row in mat.iterrows():
-            c = str(row["country"])
-            ax.plot(
-                x,
-                [float(row[col]) for col in cols],
-                color=COUNTRY_PALETTE[c],
-                linestyle=COUNTRY_LINESTYLES.get(c, "-"),
-                marker=COUNTRY_MARKERS.get(c, "o"),
-                markersize=6.8,
-                linewidth=2.1,
-                label=country_label_ru(c),
-                zorder=3,
-            )
-
-        ax.set_xticks(x)
-        ax.set_xticklabels(labels, fontsize=9.0)
-        ax.set_ylabel("Стандартизированное значение (z-score)")
-        ax.set_title("Многомерный профиль 5 стран ЕС (параллельные координаты, z-шкала)", pad=10)
-        ax.legend(
-            ncol=len(mat),
-            loc="upper center",
-            bbox_to_anchor=(0.5, -0.15),
-            frameon=False,
-            fontsize=8.5,
+    rows = []
+    for code in TARGET_COUNTRIES:
+        p_row = sub[sub["country"] == code]
+        if p_row.empty:
+            continue
+        r0 = p_row.iloc[0]
+        rd_val = 0.0
+        if not wb_df.empty:
+            wb_sub = wb_df[
+                (wb_df["geo"] == code) & (wb_df["indicator"] == "GB.XPD.RSDV.GD.ZS")
+            ].sort_values("year")
+            if not wb_sub.empty:
+                rd_val = float(wb_sub.iloc[-1]["value"])
+        bud_val = 0.0
+        if not bud_df.empty:
+            b_sub = bud_df[bud_df["geo"] == code]["gni_share_pct"].dropna()
+            if not b_sub.empty:
+                bud_val = float(b_sub.mean())
+        rows.append(
+            {
+                "country": code,
+                "axis_x": float(r0["axis_x_mean"]),
+                "axis_y": float(r0["axis_y_mean"]),
+                "llm_reg": float(r0["llm_reg_mean"]),
+                "rd_gdp": rd_val,
+                "budget_gni": bud_val,
+            }
         )
+    mat = pd.DataFrame(rows)
+    metrics = [
+        ("axis_x", "Ось X: Регул. (+)\nvs Рост (−)", "{:+.2f}"),
+        ("axis_y", "Ось Y: Федер. (+)\nvs Суверен. (−)", "{:+.2f}"),
+        ("llm_reg", "LLM-индекс\nрегуляторности", "{:+.2f}"),
+        ("rd_gdp", "Расходы на НИОКР\n(% ВВП, 2023)", "{:.2f}%"),
+        ("budget_gni", "Сальдо бюджета ЕС\n(% ВНД, ср.)", "{:+.2f}%"),
+    ]
+    countries = mat["country"].tolist()
+    y_pos = np.arange(len(countries))
+    colors = [COUNTRY_PALETTE[c] for c in countries]
 
-    fig.tight_layout(rect=(0.0, 0.12, 1.0, 0.96))
+    fig, axes = plt.subplots(1, 5, figsize=(13.6, 4.4), sharey=True)
+    for ax, (col, title, fmt) in zip(axes, metrics, strict=True):
+        vals = mat[col].to_numpy(dtype=float)
+        ax.axvline(0.0, color="#6B7280", linestyle="--", linewidth=0.9, zorder=1)
+        ax.hlines(y_pos, 0.0, vals, color=colors, linewidth=2.6, alpha=0.85, zorder=2)
+        ax.scatter(
+            vals,
+            y_pos,
+            color=colors,
+            s=70,
+            edgecolors="#FFFFFF",
+            linewidths=0.8,
+            zorder=4,
+        )
+        v_min = min(0.0, float(vals.min()))
+        v_max = max(0.0, float(vals.max()))
+        span = max(0.2, v_max - v_min)
+        ax.set_xlim(v_min - 0.55 * span, v_max + 0.45 * span)
+        for yi, val in zip(y_pos, vals, strict=True):
+            ha = "left" if val >= 0 else "right"
+            offset = 0.05 * span if val >= 0 else -0.05 * span
+            ax.text(
+                val + offset,
+                yi,
+                fmt.format(val),
+                va="center",
+                ha=ha,
+                fontsize=8.2,
+                fontweight="bold",
+                color="#1F2937",
+            )
+        ax.set_title(title, fontsize=9.2, pad=8)
+        ax.grid(axis="x", linestyle=":", alpha=0.55)
+        ax.tick_params(axis="x", labelsize=8.0)
+
+    axes[0].set_yticks(y_pos)
+    axes[0].set_yticklabels(
+        [country_label_ru(c) for c in countries],
+        fontsize=9.0,
+        fontweight="bold",
+    )
+    axes[0].invert_yaxis()
+
+    fig.suptitle(
+        "Многомерный профиль 5 стран ЕС (Small Multiples по ключевым показателям)",
+        fontsize=12.5,
+        fontweight="bold",
+        y=0.98,
+    )
+    fig.tight_layout(rect=(0.0, 0.10, 1.0, 0.90))
     add_source_footer(
         fig,
         "Источник: NLP-профили (PlenaryEP v2 / LLM), World Bank (НИОКР % ВВП), "
