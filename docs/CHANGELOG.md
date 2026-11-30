@@ -1,9 +1,8 @@
-# Changelog
+# Журнал изменений (Changelog)
 
-All notable changes to `eu-national-interests-nlp` are documented in this file.
+Все значимые изменения в проекте `eu-national-interests-nlp` фиксируются в этом файле.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-11-30
 
-### Added
-- Initial repository scaffolding (`TICKET-01`): `pyproject.toml` (`uv` + `pytorch-cu126`), `AppSettings` (`config.py`), Pydantic contracts (`schemas.py`), Typer CLI (`cli.py`) with module stubs, multi-tier agent rules, and five-file documentation suite.
-
+### Добавлено
+- Инициализирован базовый каркас репозитория (`TICKET-01`): `pyproject.toml` (`uv` + `pytorch-cu126`), конфигурация `AppSettings` (`config.py`), Pydantic-схемы (`schemas.py`), CLI на базе Typer (`cli.py`) со стабами модулей, многоуровневые правила и комплект русскоязычной документации.

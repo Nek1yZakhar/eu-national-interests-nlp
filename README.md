@@ -1,11 +1,11 @@
-# EU National Interests NLP (`eu-national-interests-nlp`)
+# Исследование национальных интересов в ЕС (`eu-national-interests-nlp`)
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
+[![uv](https://img.shields.io/badge/uv-управление%20зависимостями-DE5FE9?logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
 [![CUDA](https://img.shields.io/badge/CUDA-PyTorch%20cu126-76B900?logo=nvidia&logoColor=white)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Лицензия: MIT](https://img.shields.io/badge/Лицензия-MIT-yellow.svg)](LICENSE)
 
-> **English Abstract**: *eu-national-interests-nlp* is a fully reproducible quantitative and local-NLP research pipeline examining national interests of five EU member states (**France, Ireland, Belgium, Austria, Estonia**) alongside `EU27_2020` and external benchmarks (`USA`, `CHN`, `RUS`). Combining EUR-Lex CELLAR legislation (2020–2026), PlenaryEP parliamentary speeches, EuropeScope Council/EP10 voting networks (646 acts, 17,415 votes), Eurostat/World Bank macro-demographics, and European Commission budget balances (2000–2025), it tests two hypotheses: (**H1**) regulatory risk-control rhetoric dominates core EU law and `FR`/`BE` speeches versus deregulation/growth in `IE`/`EE`; (**H2**) embedding clusters (`Harrier` / `Qwen3` + `UMAP` + `HDBSCAN`) separate supranational federalism, tax/market pragmatism, and fiscal/migration skepticism, with convergent validation against local structured LLM annotations (`Ollama`).
+> **Аннотация**: `eu-national-interests-nlp` — полностью воспроизводимый количественный и локальный NLP-пайплайн для анализа национальных интересов пяти государств-членов ЕС (**Франция, Ирландия, Бельгия, Австрия, Эстония**), агрегата `EU27_2020` и внешних ориентиров (`USA`, `CHN`, `RUS`). Проект объединяет законодательство ЕС (EUR-Lex CELLAR, 2020–2026), стенограммы выступлений в Европарламенте (PlenaryEP v2), голосования в Совете ЕС и ЕП 10-го созыва (EuropeScope, 646 актов и 17 415 страновых голосований), макроэкономическую и демографическую статистику Eurostat/World Bank, а также официальный бюджет ЕС (2000–2025).
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## Цель исследования и гипотезы (H1 / H2)
 
-Проект разработан для академического доклада в ИГУ (Международные отношения) и операционализирует расхождение национальных интересов внутри Европейского союза на пересечении дискурсивного (NLP), институционального (Совет ЕС / Европарламент / QMV) и макроэкономического (бюджет ЕС, R&D, ИИ, демография) измерений.
+Проект подготовлен к научному докладу в ИГУ (направление «Международные отношения») и операционализирует расхождение национальных интересов внутри Европейского союза на пересечении дискурсивного (NLP), институционального (Совет ЕС / Европарламент / QMV) и макроэкономического (бюджет ЕС, НИОКР, ИИ, демография) измерений.
 
 - **H1 (Регуляторная сверхдержава vs. Инновационный рост)**: В законодательстве ЕС (EUR-Lex CELLAR, 2020–2026) и выступлениях ядра ЕС (`FR`, `BE`) риторика регулирования, контроля рисков и комплаенса статистически доминирует над риторикой дерегулирования и экономического роста; обратный профиль ожидается для `IE` и `EE`.
 - **H2 (Дискурсивный раскол по миграции и суверенитету)**: В пространстве текстовых эмбеддингов (UMAP + косинусные якорные оси) выступления депутатов ЕП образуют устойчивые кластеры, разделяющие наднациональный федерализм (`BE`, центристская `FR`), налогово-рыночный прагматизм (`IE`, `EE`) и фискально-миграционный скептицизм (`AT`, правая `FR`).
@@ -37,8 +37,8 @@ flowchart LR
     subgraph Sources["Верифицированные открытые источники (без API-ключей)"]
         S1["PlenaryEP v2 (Zenodo)"]
         S2["EUR-Lex CELLAR (SPARQL + XHTML)"]
-        S3["EuropeScope API (Council + EP10)"]
-        S4["Eurostat + World Bank + EC Budget"]
+        S3["EuropeScope API (Совет ЕС + ЕП10)"]
+        S4["Eurostat + World Bank + Бюджет ЕС"]
     end
 
     subgraph Raw["data/raw/ (Идемпотентный кэш)"]
@@ -49,13 +49,13 @@ flowchart LR
     end
 
     subgraph NLP["Локальный Open-Source NLP (CUDA)"]
-        E1["Embedder (Harrier / Qwen3-Emb)"]
+        E1["Эмбеддер (Harrier / Qwen3-Emb)"]
         L1["Ollama LLM (qwen3 + Pydantic JSON)"]
-        M1["Anchor Axes + UMAP + HDBSCAN + Stats"]
+        M1["Якорные оси + UMAP + HDBSCAN + Статистика"]
     end
 
     subgraph Outputs["outputs/ (Артефакты для GitHub)"]
-        T1["tables/*.csv & summary_report.json"]
+        T1["tables/*.csv и summary_report.json"]
         V1["validation_metrics.json"]
         F1["figures/01..06 (.png 300 DPI + .svg)"]
     end
@@ -105,11 +105,11 @@ uv run ruff check .
 
 | Страна | Код | Ось X: Регулирование (+) / Рост (-) | Ось Y: Федерализм (+) / Суверенитет (-) | Чистое сальдо бюджета ЕС (2015–2025) | Расходы на НИОКР (% ВВП) | Примечание / Роль в ЕС |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Франция | `FR` | `TBD (TICKET-05)` | `TBD (TICKET-05)` | `TBD (TICKET-02)` | `TBD (TICKET-02)` | Регуляторное ядро, раскол центр/правые |
-| Ирландия | `IE` | `TBD (TICKET-05)` | `TBD (TICKET-05)` | `TBD (TICKET-02)` | `TBD (TICKET-02)` | Налогово-инвестиционный хаб, парадокс ВВП/ВНД |
-| Бельгия | `BE` | `TBD (TICKET-05)` | `TBD (TICKET-05)` | `TBD (TICKET-02)` | `TBD (TICKET-02)` | Наднациональный институциональный центр |
-| Австрия | `AT` | `TBD (TICKET-05)` | `TBD (TICKET-05)` | `TBD (TICKET-02)` | `TBD (TICKET-02)` | Фискальный консерватизм и миграционный скепсис |
-| Эстония | `EE` | `TBD (TICKET-05)` | `TBD (TICKET-05)` | `TBD (TICKET-02)` | `TBD (TICKET-02)` | Цифровой прагматизм и дерегулирование |
+| Франция | `FR` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-02)` | `Ожидается (TICKET-02)` | Регуляторное ядро, раскол центр/правые |
+| Ирландия | `IE` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-02)` | `Ожидается (TICKET-02)` | Налогово-инвестиционный хаб, парадокс ВВП/ВНД |
+| Бельгия | `BE` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-02)` | `Ожидается (TICKET-02)` | Наднациональный институциональный центр |
+| Австрия | `AT` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-02)` | `Ожидается (TICKET-02)` | Фискальный консерватизм и миграционный скепсис |
+| Эстония | `EE` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-05)` | `Ожидается (TICKET-02)` | `Ожидается (TICKET-02)` | Цифровой прагматизм и дерегулирование |
 
 ---
 
@@ -130,15 +130,15 @@ uv run ruff check .
 
 Все данные получены исключительно из открытых верифицированных API и академических репозиториев без обхода защит и без API-ключей:
 
-1. **PlenaryEP v2 (Речи в Европарламенте, CC BY 4.0)**: Zenodo Record [`24506727`](https://zenodo.org/records/24506727) · DOI: `10.5281/zenodo.24506727` · [Прямой архив JSONL](https://zenodo.org/api/records/24506727/files/plenaryep_26-10-20.jsonl.zip/content).
-   - Fallback-корпусы: [`unimelb-nlp/EuroParlVote`](https://huggingface.co/datasets/unimelb-nlp/EuroParlVote), [`RJuro/eu_debates`](https://huggingface.co/datasets/RJuro/eu_debates), [EP REST API v2](https://data.europarl.europa.eu/api/v2), [SkatAI/eu-parliament-verbatim](https://github.com/SkatAI/eu-parliament-verbatim).
-2. **EUR-Lex CELLAR (Законодательство ЕС 2020–2026)**: [SPARQL Endpoint](https://publications.europa.eu/webapi/rdf/sparql) и XHTML Content Negotiation (`https://publications.europa.eu/resource/celex/{CELEX}`).
-3. **EuropeScope Open API (Голосования Совета ЕС и ЕП 10-го созыва, ODC-By)**: [OpenAPI Spec](https://api.europescope.eu/openapi.json) (`https://api.europescope.eu/v1/*`).
-   - Fallback-источники: [HowTheyVote/data](https://api.github.com/repos/HowTheyVote/data/releases/latest), [OpenRCV](https://openrcv.eu/daten/votes.csv).
+1. **PlenaryEP v2 (Речи в Европарламенте, CC BY 4.0)**: Запись Zenodo [`24506727`](https://zenodo.org/records/24506727) · DOI: `10.5281/zenodo.24506727` · [Прямой архив JSONL](https://zenodo.org/api/records/24506727/files/plenaryep_26-10-20.jsonl.zip/content).
+   - Резервные корпусы: [`unimelb-nlp/EuroParlVote`](https://huggingface.co/datasets/unimelb-nlp/EuroParlVote), [`RJuro/eu_debates`](https://huggingface.co/datasets/RJuro/eu_debates), [EP REST API v2](https://data.europarl.europa.eu/api/v2), [SkatAI/eu-parliament-verbatim](https://github.com/SkatAI/eu-parliament-verbatim).
+2. **EUR-Lex CELLAR (Законодательство ЕС 2020–2026)**: [SPARQL-эндпоинт](https://publications.europa.eu/webapi/rdf/sparql) и XHTML Content Negotiation (`https://publications.europa.eu/resource/celex/{CELEX}`).
+3. **EuropeScope Open API (Голосования Совета ЕС и ЕП 10-го созыва, ODC-By)**: [Спецификация OpenAPI](https://api.europescope.eu/openapi.json) (`https://api.europescope.eu/v1/*`).
+   - Резервные источники: [HowTheyVote/data](https://api.github.com/repos/HowTheyVote/data/releases/latest), [OpenRCV](https://openrcv.eu/daten/votes.csv).
 4. **Eurostat Statistics API v1.0 (JSON-stat 2.0)**: `https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{DATASET_CODE}` (`demo_find`, `migr_pop3ctb`, `migr_asyappctza`, `rd_e_gerdtot`, `gov_10a_taxag`, `nasa_10_nf_tr`, `nama_10_pc`, `demo_gind`, `isoc_eb_ai`).
 5. **World Bank Open Data API v2**: `https://api.worldbank.org/v2/country/FRA;IRL;BEL;AUT;EST;EUU;USA;CHN;RUS/indicator/{INDICATOR}` (`GB.XPD.RSDV.GD.ZS`, `SP.DYN.TFRT.IN`, `IP.PAT.RESD`, `TX.VAL.TECH.MF.ZS`, `NY.GDP.PCAP.CD`).
-6. **European Commission — EU Budget (2000–2025)**: [Официальный отчёт Excel](https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx).
+6. **Европейская комиссия — Бюджет ЕС (2000–2025)**: [Официальный отчёт Excel](https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx).
 
 ---
 
-**Автор**: Захар (`Захар`) · Лицензия: [MIT](LICENSE)
+**Автор**: Захар · Лицензия: [MIT](LICENSE)

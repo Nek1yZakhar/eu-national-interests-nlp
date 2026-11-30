@@ -1,41 +1,40 @@
-# Project State & Roadmap (`eu-national-interests-nlp`)
+# Состояние проекта и дорожная карта (`eu-national-interests-nlp`)
 
-**Author**: Zakhar (`Захар`)  
-**Current Phase**: `TICKET-01` (Core Scaffolding)
+**Автор**: Захар  
+**Текущий этап**: `TICKET-01` (Базовый каркас репозитория)
 
-## Active Ticket
+## Активный тикет
 
-### `TICKET-01` — Core Scaffolding, Config, Schemas, CLI & Docs
-- **Status**: `done`
-- **Scope**: `pyproject.toml` (`uv` + `pytorch-cu126`), `.env.example`, `.gitignore`, `LICENSE`, `AGENTS.md`, `.agents/rules/*`, `docs/*`, `README.md`, `src/eu_interests/{config,schemas,cli}.py`, module stubs, `tests/test_schemas.py`.
-- **Done when**: `uv sync` succeeds with CUDA PyTorch, `uv run pytest` passes, `uv run ruff check .` passes with 0 errors, `uv run python -m eu_interests.cli --help` renders all 8 commands cleanly.
+### `TICKET-01` — Каркас, конфигурация, схемы, CLI и документация
+- **Статус**: `done`
+- **Состав работ**: `pyproject.toml` (`uv` + `pytorch-cu126`), `.env.example`, `.gitignore`, `LICENSE`, `AGENTS.md`, `.agents/rules/*`, `docs/*`, `README.md`, `src/eu_interests/{config,schemas,cli}.py`, стабы модулей, `tests/test_schemas.py`.
+- **Критерий готовности**: `uv sync` устанавливает PyTorch CUDA, `uv run pytest` (4/4) и `uv run ruff check .` проходят без ошибок, `uv run python -m eu_interests.cli --help` выводит все 8 команд, `torch.cuda.is_available()` возвращает `True`.
 
 ---
 
-## Upcoming Tickets
+## Запланированные тикеты
 
-### `TICKET-02` — Macro & Budget Ingestion (`fetch-macro`)
-- **Status**: `pending`
-- **Scope**: `http_client.py`, `eurostat.py` (9 JSON-stat 2.0 datasets + 27-state QMV population), `worldbank.py` (5 indicators), `budget.py` (EC 2000–2025 Excel Operating Budgetary Balance).
-- **Done when**: Cached raw files populate `data/raw/` idempotently, normalized macro/budget CSVs export to `outputs/tables/`, and `tests/test_eurostat_parser.py` passes.
+### `TICKET-02` — Загрузка макроданных и бюджета ЕС (`fetch-macro`)
+- **Статус**: `pending`
+- **Состав работ**: `http_client.py`, `eurostat.py` (9 датасетов JSON-stat 2.0 + население 27 стран ЕС для QMV), `worldbank.py` (5 индикаторов), `budget.py` (Excel-отчёт Еврокомиссии 2000–2025, операционное сальдо за 2015–2025).
+- **Критерий готовности**: Сырые файлы идемпотентно кэшируются в `data/raw/`, нормализованные таблицы выгружены в `outputs/tables/`, тесты `tests/test_eurostat_parser.py` проходят.
 
-### `TICKET-03` — Voting & Coalitions Ingestion (`fetch-votes`)
-- **Status**: `pending`
-- **Scope**: `europescope.py` (Council summary, 27×27 alliances, country stats, paginated votes, EP10 CSVs, QMV 55%/65% weights).
-- **Done when**: Council coalition networks and EP10 delegation cohesion tables are generated and validated without missing country codes.
+### `TICKET-03` — Голосования и коалиции (`fetch-votes`)
+- **Статус**: `pending`
+- **Состав работ**: `europescope.py` (сводка Совета ЕС, матрица альянсов 27×27, статистика по странам, пагинированные голосования, CSV ЕП 10-го созыва, расчёт весов QMV 55% государств / 65% населения).
+- **Критерий готовности**: Построены таблицы коалиционных сетей Совета ЕС и сплочённости делегаций ЕП10 без пропущенных кодов стран.
 
-### `TICKET-04` — Text Corpus Ingestion (`fetch-corpus`)
-- **Status**: `pending`
-- **Scope**: `plenary_ep.py` (streaming Zenodo zip + `schema_probe` + stratified 400–500 speeches across 4 domains for `FR, IE, BE, AT, EE`) and `cellar.py` (SPARQL + XHTML preamble/recitals extractor for 100–120 EU acts).
-- **Done when**: `data/raw/plenaryep_subset.jsonl` and `data/raw/cellar_acts.jsonl` validate 100% against `CorpusDocument`.
+### `TICKET-04` — Загрузка текстовых корпусов (`fetch-corpus`)
+- **Статус**: `pending`
+- **Состав работ**: `plenary_ep.py` (потоковое чтение архива Zenodo + `schema_probe` + стратифицированная выборка 400–500 речей по 4 доменам для `FR, IE, BE, AT, EE`) и `cellar.py` (SPARQL-запрос + извлечение преамбул и рециталов 100–120 актов ЕС в XHTML).
+- **Критерий готовности**: `data/raw/plenaryep_subset.jsonl` и `data/raw/cellar_acts.jsonl` на 100% проходят валидацию `CorpusDocument`.
 
-### `TICKET-05` — Local CUDA NLP & Statistical Validation (`embed`, `classify`, `analyze`)
-- **Status**: `pending`
-- **Scope**: `embedder.py` (CUDA-enforced `sentence-transformers` / Ollama + `.parquet`/`.npy` cache), `classifier.py` (Ollama `qwen3:8b` + `llm_annotations_raw.jsonl`), `anchors.py`, `clustering.py` (UMAP + HDBSCAN + c-TF-IDF), `stats.py` (Spearman/Pearson, 1,000 bootstrap CIs, Kruskal-Wallis/Mann-Whitney U), `aggregator.py`.
-- **Done when**: `outputs/validation_metrics.json`, `outputs/summary_report.json`, and `tests/test_anchors_stats.py` pass.
+### `TICKET-05` — Локальный CUDA NLP и статистическая валидация (`embed`, `classify`, `analyze`)
+- **Статус**: `pending`
+- **Состав работ**: `embedder.py` (эмбеддинги строго на CUDA + кэш `.parquet`/`.npy`), `classifier.py` (Ollama `qwen3:8b` + `llm_annotations_raw.jsonl`), `anchors.py`, `clustering.py` (UMAP + HDBSCAN + c-TF-IDF), `stats.py` (корреляции Спирмена/Пирсона, 1 000 бутстрап-ДИ, Краскел–Уоллис / Манн–Уитни), `aggregator.py`.
+- **Критерий готовности**: Сформированы `outputs/validation_metrics.json`, `outputs/summary_report.json` и проходят тесты `tests/test_anchors_stats.py`.
 
-### `TICKET-06` — Publication Plots & GitHub Showcase (`plot`)
-- **Status**: `pending`
-- **Scope**: `theme.py` and `plots.py` generating `01`..`06` in `outputs/figures/` (300 DPI PNG + SVG, Russian labels, source footers) + populating `README.md` empirical summary table.
-- **Done when**: All 6 PNG+SVG pairs render cleanly and `README.md` embeds verified results.
-
+### `TICKET-06` — Публикационные графики и витрина GitHub (`plot`)
+- **Статус**: `pending`
+- **Состав работ**: `theme.py` и `plots.py` — генерация 6 графиков `01`..`06` в `outputs/figures/` (PNG 300 DPI + SVG, русские подписи, источники в футере) + заполнение таблицы эмпирических результатов в `README.md`.
+- **Критерий готовности**: Все 6 пар PNG+SVG отрисованы корректно, а `README.md` содержит актуальные вычисленные метрики.
