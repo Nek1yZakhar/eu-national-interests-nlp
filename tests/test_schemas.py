@@ -363,7 +363,49 @@ def test_build_http_client_defaults() -> None:
         assert client.timeout.read == 60.0
 
 
-def test_cli_force_and_all_pass_bool_not_optioninfo() -> None:
+def test_cli_force_and_all_pass_bool_not_optioninfo(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    recorded_force_calls: list[tuple[str, bool]] = []
+    recorded_stage_calls: list[str] = []
+
+    def _make_force_stub(name: str):
+        def _stub(_settings: AppSettings, force: bool = False) -> str:
+            assert type(force) is bool, f"{name} received non-bool force={force!r}"
+            assert "OptionInfo" not in repr(force)
+            recorded_force_calls.append((name, force))
+            return f"{name}(force={force})"
+
+        return _stub
+
+    def _make_stage_stub(name: str, marker: str):
+        def _stub(_settings: AppSettings) -> str:
+            recorded_stage_calls.append(name)
+            return marker
+
+        return _stub
+
+    force_targets = (
+        "fetch_eurostat_datasets",
+        "fetch_worldbank_indicators",
+        "fetch_ec_budget",
+        "fetch_votes_and_coalitions",
+        "fetch_plenary_speeches",
+        "fetch_cellar_acts",
+    )
+    for target in force_targets:
+        monkeypatch.setattr(f"eu_interests.cli.{target}", _make_force_stub(target))
+
+    stage_targets = {
+        "run_embedding_pipeline": "embed:ok",
+        "run_llm_classification": "classify:ok",
+        "run_analysis_pipeline": "analyze:ok",
+        "render_all_figures": "plot:figures",
+        "build_perplexity_brief": "outputs/PERPLEXITY_BRIEF.md",
+    }
+    for target, marker in stage_targets.items():
+        monkeypatch.setattr(f"eu_interests.cli.{target}", _make_stage_stub(target, marker))
+
     runner = CliRunner()
     res_all = runner.invoke(cli_app, ["all", "--force"])
     assert res_all.exit_code == 0, res_all.output
@@ -371,9 +413,19 @@ def test_cli_force_and_all_pass_bool_not_optioninfo() -> None:
     assert "OptionInfo" not in flat_all
     assert "force=True" in flat_all
     assert "PERPLEXITY_BRIEF.md" in flat_all
+    assert recorded_force_calls == [(name, True) for name in force_targets]
+    assert recorded_stage_calls == list(stage_targets.keys())
 
+    recorded_force_calls.clear()
+    recorded_stage_calls.clear()
     res_macro = runner.invoke(cli_app, ["fetch-macro"])
     assert res_macro.exit_code == 0, res_macro.output
     flat_macro = res_macro.output.replace("\n", "")
     assert "force=False" in flat_macro
     assert "OptionInfo" not in flat_macro
+    assert recorded_force_calls == [
+        ("fetch_eurostat_datasets", False),
+        ("fetch_worldbank_indicators", False),
+        ("fetch_ec_budget", False),
+    ]
+    assert recorded_stage_calls == []
