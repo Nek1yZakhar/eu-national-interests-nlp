@@ -1,0 +1,1 @@
+"""Publication visualization subpackage."""

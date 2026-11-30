@@ -1,0 +1,42 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Secrets & Environment
+.env
+
+# Large Raw & Processed Data (keep .gitkeep and lightweight showcase outputs)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+*.npy
+*.parquet
+*.jsonl
+*.xlsx
+
+# Explicitly track showcase outputs for GitHub QR-code viewing
+!outputs/
+!outputs/tables/
+!outputs/tables/*.csv
+!outputs/figures/
+!outputs/figures/*.png
+!outputs/figures/*.svg
+!outputs/summary_report.json
+!outputs/validation_metrics.json
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.bak
+*.old
+*.tmp
+
