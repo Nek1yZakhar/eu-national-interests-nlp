@@ -13,6 +13,8 @@
 
 | Документ / Раздел | Назначение |
 | :--- | :--- |
+| [seminars/seminar-4-eurobarometer/](seminars/seminar-4-eurobarometer/) | **Семинар 4 (Евробарометр 2005–2026)**: презентация v2 (18 слайдов), доклад DOCX, 9 графиков по 5 странам |
+| [seminars/seminar-6-national-interests/](seminars/seminar-6-national-interests/) | **Семинар 6 (Национальные интересы: Совет ЕС vs ЕП)**: презентация v2 (18 слайдов), доклад DOCX, 9 графиков |
 | [docs/FINDINGS.md](docs/FINDINGS.md) | **Ключевые выводы исследования** (на русском, готово для доклада и статьи) |
 | [outputs/PERPLEXITY_BRIEF.md](outputs/PERPLEXITY_BRIEF.md) | Аналитический дайджест с 24 стратифицированными цитатами и таблицами |
 | [docs/STATE.md](docs/STATE.md) | Текущий статус тикетов (`TICKET-01`–`TICKET-07` выполнены) |
